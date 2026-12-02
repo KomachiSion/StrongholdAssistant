@@ -141,6 +141,10 @@ public sealed class ChessStats
     [JsonPropertyName("skillHp")] public double SkillHp { get; set; }
     [JsonPropertyName("skillBlock")] public int SkillBlock { get; set; }
     /// <summary>Damage per second (× attack) to every enemy in its reach while the skill runs (zones, fields).</summary>
+    [JsonPropertyName("slashes")] public SlashSeries? Slashes { get; set; }
+    [JsonPropertyName("groundField")] public GroundField? GroundField { get; set; }
+    [JsonPropertyName("areaBurst")] public double AreaBurst { get; set; }
+    /// <summary>Damage per second (× attack) to every enemy in its reach while it runs (zones, fields, vortices).</summary>
     [JsonPropertyName("skillZone")] public double SkillZone { get; set; }
     /// <summary>Enemies in its reach move this much slower while the skill runs (0.5 = −50 %).</summary>
     [JsonPropertyName("skillSlow")] public double SkillSlow { get; set; }
@@ -224,11 +228,13 @@ public sealed class TalentAura : TalentEffect
 /// <summary>The talents in force from potential <see cref="Pot"/> on: own stats, attack riders, auras.</summary>
 public sealed class TalentLevel : TalentEffect
 {
+    [JsonPropertyName("targets")] public int Targets { get; set; }
     [JsonPropertyName("pot")] public int Pot { get; set; }
     /// <summary>Expected extra attack from chance-based empowered hits (0.15 = × 1.15 on average).</summary>
     [JsonPropertyName("crit")] public double Crit { get; set; }
     /// <summary>Damage dealt + this.</summary>
     [JsonPropertyName("dmg")] public double Dmg { get; set; }
+    [JsonPropertyName("elementBurstRegen")] public double ElementBurstRegen { get; set; }
     [JsonPropertyName("defIgnore")] public double DefIgnore { get; set; }
     [JsonPropertyName("defIgnoreRatio")] public double DefIgnoreRatio { get; set; }
     [JsonPropertyName("resIgnore")] public double ResIgnore { get; set; }
@@ -274,16 +280,25 @@ public sealed class SummonData
     [JsonIgnore] public AttackRange? RangeShape { get; set; }
 }
 
+internal sealed record OutputCalibration(string Skill, double Scale, int Fields);
+
+internal sealed record DeployStats(int[] Cost, int[] Seconds);
+
 public class OperatorProfile
 {
     [JsonPropertyName("skills")] public Dictionary<string, ProfileChoices<SkillChoice>> Skills { get; set; } = [];
     [JsonPropertyName("modules")] public Dictionary<string, ProfileChoices<ModuleChoice>> Modules { get; set; } = [];
     [JsonPropertyName("defaultModule")] public string DefaultModule { get; set; } = "";
 
+    [JsonIgnore] internal Dictionary<string, OutputCalibration>? Calibration { get; set; }
+    [JsonIgnore] internal ProfileChoices<DeployStats>? Deployment { get; set; }
+    [JsonIgnore] internal string? SelectedModule { get; private set; }
+
     // 每次计算使用独立面板，不能修改共享目录或其他副本。
     public OperatorProfile Select(string? skill, string? module)
     {
         var result = (OperatorProfile)MemberwiseClone();
+        result.SelectedModule = module ?? DefaultModule;
         foreach (bool elite in new[] { false, true })
         {
             var original = StatsFor(elite)!;
@@ -339,6 +354,7 @@ public class OperatorProfile
         Potential.Take(Math.Clamp(potential, 0, 5)).Sum(p => p.GetValueOrDefault(stat));
     public ChessStats? StatsFor(bool elite) => elite ? EliteStats ?? NormalStats : NormalStats;
     [JsonPropertyName("roles")] public List<string> Roles { get; set; } = [];
+    [JsonPropertyName("eliteStack")] public OperatorStackInfo? EliteStack { get; set; }
     [JsonPropertyName("stack")] public OperatorStackInfo? Stack { get; set; }
     /// <summary>Covenants whose layers make this operator stronger (吃层核心).</summary>
     [JsonPropertyName("consumes")] public List<string> Consumes { get; set; } = [];

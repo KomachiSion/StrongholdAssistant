@@ -34,7 +34,8 @@ export const menu = $state<{ open: MenuState | null; at: number }>({ open: null,
 export function openMenu(e: MouseEvent, m: Omit<MenuState, 'x' | 'y'>) {
   e.preventDefault()
   e.stopPropagation()
-  // 侧栏收起时窗口只有一条或很矮，菜单放不下会被截掉（v1.2.7 群友反馈）：先展开侧栏，菜单在展开后的窗口里重新定位
+  // 向上收起时窗口很矮，菜单放不下会被截掉（v1.2.7 群友反馈）：先展开侧栏，菜单在展开后的窗口里重新定位。
+  // 收成窄条时窄条上不弹菜单（CollapsedStrip 不接右键，v1.2.8）
   if (app.collapsed) app.setCollapsed(false)
   menu.open = { ...m, x: e.clientX, y: e.clientY }
   menu.at = performance.now()
@@ -80,7 +81,7 @@ export function textMenu(e: MouseEvent, el: TextField) {
 
 const tierName = (t: number) => `${['', 'I', 'II', 'III', 'IV', 'V', 'VI'][t]} 阶`
 
-export function operatorMenu(name: string): Omit<MenuState, 'x' | 'y'> {
+export function operatorMenu(name: string, showDetail = () => { app.detail = { kind: 'operator', name } }): Omit<MenuState, 'x' | 'y'> {
   const o = app.op(name)
   const inTarget = !!app.active?.members.some((m) => m.name === name)
   const items: MenuEntry[] = []
@@ -92,7 +93,7 @@ export function operatorMenu(name: string): Omit<MenuState, 'x' | 'y'> {
       'sep',
     )
   items.push(
-    { label: '查看详情', icon: 'arrowRight', run: () => (app.detail = { kind: 'operator', name }) },
+    { label: '查看详情', icon: 'arrowRight', run: showDetail },
     'sep',
     { label: '追踪', icon: 'star', on: app.tracked.has(name), run: () => app.toggleTracked(name) },
   )
@@ -111,10 +112,10 @@ export function equipmentMenu(name: string): Omit<MenuState, 'x' | 'y'> {
   return { title: name, sub: `装备 · ${tierName(e.tier)}`, items }
 }
 
-export function covenantMenu(id: string): Omit<MenuState, 'x' | 'y'> {
+export function covenantMenu(id: string, showDetail = () => { app.detail = { kind: 'covenant', id } }): Omit<MenuState, 'x' | 'y'> {
   const c = app.cov(id)
   const mc = app.matchCovenant(id)
-  const items: MenuEntry[] = [{ label: '查看详情', icon: 'arrowRight', run: () => (app.detail = { kind: 'covenant', id }) }, 'sep']
+  const items: MenuEntry[] = [{ label: '查看详情', icon: 'arrowRight', run: showDetail }, 'sep']
   if (mc) items.push({ label: '本局阵容不完整', icon: 'forbid', on: mc.incomplete, tone: 'danger', run: () => app.toggleCovenantIncomplete(id) })
   items.push({ label: '特别关注', icon: 'heart', on: app.focusCovs.has(id), run: () => app.toggleFocusCov(id) })
   return { title: c.name, sub: c.kind === 'core' ? '核心盟约' : '附加盟约', items }

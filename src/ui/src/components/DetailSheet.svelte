@@ -1,22 +1,41 @@
 <script lang="ts">
   import { sheet } from '../lib/sheet'
   import { fade } from 'svelte/transition'
-  import { app } from '../lib/state.svelte'
+  import { app, type Detail } from '../lib/state.svelte'
+  import { covenantMenu, openMenu, operatorMenu } from '../lib/menu.svelte'
   import { asset, ROMAN, fmtHp } from '../lib/assets'
   import BondIcon from './BondIcon.svelte'
   import TierBadge from './TierBadge.svelte'
   import OpTile from './OpTile.svelte'
   import GameText from './GameText.svelte'
+  import BossRoutes from './BossRoutes.svelte'
   import Icon from './Icon.svelte'
   import { effective, defaultsFor, setMyDefault } from '../lib/opconfig'
   import { api, type Enemy, type Operator } from '../lib/api'
   import { roster, diyPool } from '../lib/roster.svelte'
 
-  // 底部详情面板：点击打开，固定不随鼠标消失；Esc 或点遮罩关闭
+  // 底部详情面板：点击打开，固定不随鼠标消失。面板里再点开的详情叠在上面（SA-14）：
+  // ×、Esc、鼠标后退键只关最上面一层，回到下面那层；点遮罩整叠关掉
   const d = $derived(app.detail)
-  const close = () => (app.detail = null)
-  const showEq = (name: string) => (app.detail = { kind: 'equipment', name })
-  const showOp = (name: string) => (app.detail = { kind: 'operator', name })
+  const depth = $derived(app.detailStack.length)
+  const closeAll = () => (app.detail = null)
+  const close = () => app.popDetail()
+  const title = (x: Detail) =>
+    x.kind === 'covenant' ? app.cov(x.id).name
+    : x.kind === 'boss' ? app.catalog.bosses.find((b) => b.id === x.id)!.name
+    : x.kind === 'enemy' ? enemyById(x.id).name
+    : x.name
+  const below = $derived(depth > 1 ? title(app.detailStack[depth - 2]) : null)
+  function sideBack(e: MouseEvent) {
+    if (!d || e.button !== 3) return
+    e.preventDefault()
+    close()
+  }
+  const showEq = (name: string) => app.pushDetail({ kind: 'equipment', name })
+  const showOp = (name: string) => app.pushDetail({ kind: 'operator', name })
+  const showCov = (id: string) => app.pushDetail({ kind: 'covenant', id })
+  const showOpMenu = (event: MouseEvent, name: string) => openMenu(event, operatorMenu(name, () => showOp(name)))
+  const showCovMenu = (event: MouseEvent, id: string) => openMenu(event, covenantMenu(id, () => showCov(id)))
   // 我的默认（v0.7.0）：加干员进阵容时按这个预填，已存的阵容不变
   const my = $derived(app.settings.operatorDefaults)
   function setDef(o: Operator, patch: { skill?: string; module?: string } | null) {
@@ -51,15 +70,16 @@
   }
 </script>
 
-<svelte:window onkeydown={(e) => e.key === 'Escape' && close()} />
+<svelte:window onkeydown={(e) => d && e.key === 'Escape' && close()} onmouseup={sideBack} />
 
 {#if d}
-  <div class="scrim dock" transition:fade={{ duration: 160 }} onclick={close} role="presentation"></div>
-  <aside class="sheet win" transition:sheet={{ y: 320, duration: 240 }}>
+  <div class="scrim dock" transition:fade={{ duration: 160 }} onclick={closeAll} role="presentation"></div>
+  <!-- 叠了几层：顶上露出一两道窄边，像压着的卡片 -->
+  <aside class="sheet win" class:l2={depth === 2} class:l3={depth > 2} transition:sheet={{ y: 320, duration: 240 }}>
     <!-- 详情的标题块：拖动条、关闭和头像、名字一起固定在上面，下面的说明自己滚；可露希尔下顶上是窗口标题栏 -->
     <header class="bar">
       <span class="grip"></span>
-      <button class="x" onclick={close} aria-label="关闭">
+      <button class="x" onclick={close} aria-label={below ? `关闭，回到${below}` : '关闭'} title={below ? `关闭，回到${below}` : undefined}>
         <Icon name="close" size={16} />
       </button>
     {#if d.kind === 'operator'}
@@ -73,8 +93,12 @@
         <div class="meta">
           <div class="nm"><TierBadge tier={o.tier} size={20} /><h3>{o.name}</h3></div>
           <div class="bonds">
-            {#each o.core as c (c)}<span class="bchip core"><BondIcon id={c} size={18} on />{app.cov(c).name}</span>{/each}
-            {#each o.extra as c (c)}<span class="bchip"><BondIcon id={c} size={18} />{app.cov(c).name}</span>{/each}
+            {#each o.core as c (c)}
+              <BondIcon id={c} size={18} badge on onclick={() => showCov(c)} oncontext={(event) => showCovMenu(event, c)} />
+            {/each}
+            {#each o.extra as c (c)}
+              <BondIcon id={c} size={18} badge onclick={() => showCov(c)} oncontext={(event) => showCovMenu(event, c)} />
+            {/each}
           </div>
           {#if o.obtain}<span class="obtain">不可招募 · {o.obtain}</span>{/if}
           {#if o.diy}<span class="obtain">自选干员 · 开局选好后会在商店刷出</span>{/if}
@@ -101,7 +125,7 @@
       {@const mc = app.matchCovenant(c.id)}
       {@const members = app.catalog.operators.filter((o) => o.core.includes(c.id) || o.extra.includes(c.id)).sort((a, b) => a.tier - b.tier)}
       <div class="hero">
-        <BondIcon id={c.id} size={56} on={!mc?.incomplete} incomplete={mc?.incomplete} />
+        <BondIcon id={c.id} size={56} on={!mc?.incomplete} incomplete={mc?.incomplete} oncontext={(event) => showCovMenu(event, c.id)} />
         <div class="meta">
           <div class="nm"><h3>{c.name}</h3><span class="kind">{c.kind === 'core' ? '核心盟约' : '附加盟约'}</span></div>
           <div class="sub">激活：{c.thresholds.map((t) => `${t} 人`).join(' / ')}</div>
@@ -268,15 +292,16 @@
           </div>
         {/if}
         {#if e.transformBond}
+          {@const id = e.transformBond}
           <div class="rel">
             <span class="tt">变形</span>
-            <span class="rr"><i>+</i><span class="tag">变形同构体</span><i>→</i><button class="eqc" onclick={() => (app.detail = { kind: 'covenant', id: e.transformBond! })}><BondIcon id={e.transformBond} size={16} on />{app.cov(e.transformBond).name}</button></span>
+            <span class="rr"><i>+</i><span class="tag">变形同构体</span><i>→</i><BondIcon {id} size={16} badge on onclick={() => showCov(id)} oncontext={(event) => showCovMenu(event, id)} /></span>
           </div>
         {/if}
         {#if e.sources?.length}
           <div class="rel">
             <span class="tt">来源</span>
-            <span class="rr">{#each e.sources as n (n)}<OpTile name={n} size={32} onclick={() => showOp(n)} />{/each}</span>
+            <span class="rr">{#each e.sources as n (n)}<OpTile name={n} size={32} onclick={() => showOp(n)} oncontext={(event) => showOpMenu(event, n)} />{/each}</span>
           </div>
         {/if}
       </div>
@@ -309,7 +334,7 @@
           {#if grp.label}<div class="mgh" class:bad={grp.bad}>{grp.label}<b class="term">{grp.list.length}</b></div>{/if}
           <div class="members">
             {#each grp.list as o (o.name)}
-              <OpTile name={o.name} size={40} onclick={() => (app.detail = { kind: 'operator', name: o.name })} />
+              <OpTile name={o.name} size={40} tier onclick={() => showOp(o.name)} oncontext={(event) => showOpMenu(event, o.name)} />
             {:else}
               <span class="mnone">全被禁用了</span>
             {/each}
@@ -364,6 +389,7 @@
           <div class="trait"><span class="tt term">{String(i + 1).padStart(2, '0')}</span><GameText text={a} /></div>
         {/each}
       </div>
+      <BossRoutes bossId={b.id} />
       <!-- 血量：单人按规程等级排成网格，联机四档一行；本局模式高亮 -->
       {#each [['single', '单人'], ['multi', '联机']] as [g, label] (g)}
         {@const rows = b.hp.filter((h) => h.group === g)}
@@ -408,7 +434,35 @@
       linear-gradient(180deg, var(--sheet-top), var(--sheet-bottom) 120px);
     box-shadow:
       0 -1px 0 var(--line),
+      var(--stack),
       0 -12px 30px rgb(var(--shade-rgb) / 0.6);
+  }
+  /* 叠层：下面每压着一层，顶上多露一道窄边（往里收、颜色更暗），和面板之间隔一道深缝。
+     三种皮肤的面板阴影里都接了 --stack */
+  .sheet {
+    --stack: 0 0 #0000;
+    --stack-gap: var(--bg-0);
+    --stack-bg: var(--bg-3);
+    --stack-bg2: var(--bg-2);
+    --stack-line: var(--line-strong);
+    --card1: 0 -1px 0 var(--stack-gap), 0 -19px 0 -14px var(--stack-bg), 0 -20px 0 -14px var(--stack-line);
+    --card2: 0 -36px 0 -26px var(--stack-bg2), 0 -37px 0 -26px var(--stack-line);
+  }
+  :global([data-skin='closure']) .sheet {
+    --stack-bg: var(--win-bar-shade);
+    --stack-bg2: #171c7a;
+    --stack-line: var(--win-frame);
+  }
+  :global([data-skin='ursus']) .sheet {
+    --stack-bg: #3a2f28;
+    --stack-bg2: #2c241f;
+    --stack-line: rgb(var(--rust-rgb) / 0.8);
+  }
+  .l2 {
+    --stack: var(--card1);
+  }
+  .l3 {
+    --stack: var(--card1), var(--card2);
   }
   .sheet::before {
     content: '';
@@ -503,19 +557,6 @@
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
-  }
-  .bchip {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: var(--fs-base);
-    padding: 1px 7px 1px 2px;
-    background: var(--bg-3);
-    color: var(--fg-2);
-    border-radius: var(--r-pill);
-  }
-  .bchip.core {
-    color: var(--fg-1);
   }
   .warn {
     font-size: var(--fs-sm);

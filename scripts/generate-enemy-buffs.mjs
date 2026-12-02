@@ -1,12 +1,13 @@
 // 来源：Kengxxiao/ArknightsGameData 的效果参数；路标档案馆的联机回合表
 // 经 CarlosDJY 的 garrison_spawns.json 提供。只读取本地数据，不执行来源脚本。
 // node scripts/generate-enemy-buffs.mjs <activity_table.json> <garrison_spawns.json> [--mock]
+import selectSeason from './gamedata/season.cjs';
 import fs from 'node:fs';
 
 const [activityFile, spawnsFile] = process.argv.slice(2);
 if (!activityFile || !spawnsFile) throw new Error('请指定 activity_table.json 和 garrison_spawns.json');
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
-const activity = read(activityFile).activity.AUTOCHESS.act3autochess.V3_1;
+const activity = selectSeason(read(activityFile)).data;
 const schedules = read(spawnsFile).buffs;
 const identity = [1, 1, 0, 1];
 const equal = (a, b) => a.every((value, i) => Math.abs(value - b[i]) < 1e-8);

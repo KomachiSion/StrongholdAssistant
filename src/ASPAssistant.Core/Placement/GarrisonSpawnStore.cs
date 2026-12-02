@@ -8,8 +8,7 @@ namespace ASPAssistant.Core.Placement;
 
 /// <summary>
 /// data/garrison_spawns.json (路标档案馆 卫戍协议出怪预览 + enemy_database): which enemies each round actually brings.
-/// A run draws 3 of the 9 enemy types; every round brings one of them, as one of that type's groups (normal / elite /
-/// special enemies filling the round's template), on the upper and lower gates, flying or on the ground.
+/// 每局由开局抽到的三类特训敌人与常驻的特异怪组组成出怪池，难度禁用表仍然生效。
 /// </summary>
 public sealed class GarrisonSpawnStore
 {
@@ -22,10 +21,13 @@ public sealed class GarrisonSpawnStore
 
     private const string DefaultMode = "mode_multi_normal";
 
+    // 敌人表的 moveSpeed 是面板值；每个战斗秒走过的格数为面板值的一半。
+    public static double TilesPerSecond(double moveSpeed) => moveSpeed * 0.5;
+
     private sealed record Enemy(string Name, double Hp, double Atk, double Def, double Res, double Speed, double Interval,
         double Range, bool Flying, bool Arts, string Rank, int LifePoints, TraitsDto? Traits, int? Weight);
     private sealed record EmberDto(int Hits, double Seconds);
-    private sealed record SpawnDto(string Enemy, int Count, double Delay);
+    private sealed record SpawnDto(string Enemy, int Count, double Delay, bool? CountsOnLeak);
     private sealed record ElementDto(string Kind, double Ratio);
     private sealed record BleedDto(double Dps, double Seconds);
     private sealed record CloudDto(double Dps, double AtkScale, double Range, double Seconds, bool AtSource);
@@ -39,7 +41,7 @@ public sealed class GarrisonSpawnStore
     private sealed record TraitsDto(bool Invisible, double? Refraction, double? RefractionHp, int? Shield, int? DeathShieldAura,
         EmberDto? Ember, double? Reborn, SpawnDto[]? OnDeath, ElementDto? Element, BleedDto? Bleed, CloudDto? Cloud,
         CritDto? Crit, AuraDto? Aura, SlowDto? SlowOperators, double? UnblockedTaken, int? BlockCost, int? MinBlock, double? Regen,
-        StunDto? Stun, SplashDto? Splash, ChainDto? Chain, LineDto? Line);
+        StunDto? Stun, SplashDto? Splash, ChainDto? Chain, LineDto? Line, DefenseDecay? DefenseDecay);
     private sealed record Act(string Gate, string? Slot, string Enemy, int Count, double? Pre, double? Interval);
     private sealed record Group(string Key, string Name, string Type, double Weight, double Prob, bool Flying, Act[] Acts);
     private sealed record Endgame(string? Id, string? BossKey, string? Name, Act[] Actions);
@@ -49,8 +51,25 @@ public sealed class GarrisonSpawnStore
 
     private static readonly JsonSerializerOptions Options = new() { PropertyNameCaseInsensitive = true };
     private readonly Data _data;
+    private sealed record AttackData(EnemyAttackClip? Clip, bool? Arts, bool NoAttack);
+    private sealed record AttackFile(Dictionary<string, AttackData> Entries);
+    private Dictionary<string, AttackData> _attackData = [];
+    internal EnemyNameCatalog Names { get; }
 
-    private GarrisonSpawnStore(Data data) => _data = data;
+    private GarrisonSpawnStore(Data data, EnemyNameCatalog.Entry[]? catalog = null)
+    {
+        _data = data;
+        catalog ??= data.Enemies.Select(e => new EnemyNameCatalog.Entry(e.Key, e.Value.Name)).ToArray();
+        // 同 ID 的属性表名称与图鉴名可能不同。候选与模拟采用图鉴名，面板可用两种名字识别。
+        var aliases = new List<(string, string)>();
+        foreach (var entry in catalog)
+        {
+            if (!data.Enemies.TryGetValue(entry.Id, out var enemy) || enemy.Name == entry.Name) continue;
+            aliases.Add((enemy.Name, entry.Name));
+            data.Enemies[entry.Id] = enemy with { Name = entry.Name };
+        }
+        Names = new(catalog, aliases);
+    }
 
     public static GarrisonSpawnStore Parse(string json) => new(JsonSerializer.Deserialize<Data>(json, Options)!);
 
@@ -58,7 +77,13 @@ public sealed class GarrisonSpawnStore
     {
         var path = Path.Combine(dataDirectory, "garrison_spawns.json");
         if (!File.Exists(path)) return null;
-        var store = Parse(File.ReadAllText(path));
+        var catalogPath = Path.Combine(dataDirectory, "enemies.json");
+        var catalog = File.Exists(catalogPath)
+            ? JsonSerializer.Deserialize<EnemyNameCatalog.Entry[]>(File.ReadAllText(catalogPath), Options) : null;
+        var store = new GarrisonSpawnStore(JsonSerializer.Deserialize<Data>(File.ReadAllText(path), Options)!, catalog);
+        var attackPath = Path.Combine(dataDirectory, "enemy_attack_parameters.json");
+        if (File.Exists(attackPath))
+            store._attackData = JsonSerializer.Deserialize<AttackFile>(File.ReadAllText(attackPath), Options)!.Entries;
         // 与参照逐项比较一致，统一使用本项目 166 敌人加成表。
         using var buffs = JsonDocument.Parse(File.ReadAllText(Path.Combine(dataDirectory, "enemy_buffs.json")));
         foreach (var mode in buffs.RootElement.EnumerateObject())
@@ -89,10 +114,17 @@ public sealed class GarrisonSpawnStore
         return (b[0], b[1], b[2], b[3]);
     }
 
+    private IEnumerable<Group> AvailableGroups(Group[] groups, string? mode, IReadOnlyCollection<string> types)
+    {
+        var codes = types.Select(TypeCode).OfType<string>().ToHashSet();
+        if (codes.Count > 0) codes.Add("SPECIAL");
+        var off = _data.Inactive?.GetValueOrDefault(ModeId(mode)) ?? [];
+        return groups.Where(g => !off.Contains(g.Key) && (codes.Count == 0 || codes.Contains(g.Type)));
+    }
+
     /// <summary>
-    /// The streams the round may bring: for each type the run drew (all types when none are known), each of that type's
-    /// groups this round, weighted so each type counts the same and its groups by their draw chance. Rounds 14 / 15 bring
-    /// their endgame stage (the boss when known). Enemies carry the mode's buff for the round.
+    /// 各可出现的类型均分权重，同类型内部按怪组概率分配。特训类型未读到时考虑全部类型。
+    /// 第 14、15 回合使用终局关卡；敌人均带有对应模式与回合的加成。
     /// </summary>
     public IReadOnlyList<RoundStream> Streams(int round, string? mode, IReadOnlyCollection<string> types, string? bossKey = null)
     {
@@ -100,18 +132,13 @@ public sealed class GarrisonSpawnStore
         var result = new List<RoundStream>();
         if (_data.Rounds.TryGetValue(round.ToString(), out var groups) && groups.Length > 0)
         {
-            var codes = types.Select(TypeCode).OfType<string>().Distinct().ToList();
-            // Groups whose special enemy the mode leaves out never come (easier modes drop the harder ones).
-            var off = _data.Inactive?.GetValueOrDefault(ModeId(mode)) is { } keys ? keys.ToHashSet() : [];
-            groups = [.. groups.Where(g => !off.Contains(g.Key))];
-            var pick = codes.Count > 0 ? groups.Where(g => codes.Contains(g.Type)).ToList() : [.. groups];
-            if (pick.Count == 0) pick = [.. groups];
-            foreach (var type in pick.GroupBy(g => g.Type))
+            var byType = AvailableGroups(groups, mode, types).GroupBy(g => g.Type).ToArray();
+            foreach (var type in byType)
             {
                 double total = type.Sum(g => g.Prob);
                 foreach (var g in type)
                     result.Add(new RoundStream($"{TypeNames.GetValueOrDefault(g.Type, g.Type)}·{g.Name}", g.Type,
-                        g.Prob / Math.Max(1e-9, total) / pick.Select(x => x.Type).Distinct().Count(), g.Flying,
+                        g.Prob / Math.Max(1e-9, total) / byType.Length, g.Flying,
                         Spawns(g.Acts, buff)));
             }
         }
@@ -126,7 +153,30 @@ public sealed class GarrisonSpawnStore
         return result;
     }
 
+    public string[] PossibleEnemies(int round, string mode, string[] types, string[] bosses, string? selectedBoss)
+    {
+        IEnumerable<Act> acts;
+        if (_data.Endgame.TryGetValue(round.ToString(), out var stages))
+        {
+            var available = stages.Where(s => s.BossKey != null &&
+                bosses.Any(b => s.BossKey == b || s.BossKey == b + "_2"));
+            var selected = available.Where(s => selectedBoss != null &&
+                (s.BossKey == selectedBoss || s.BossKey == selectedBoss + "_2")).ToArray();
+            acts = (selected.Length > 0 ? selected.AsEnumerable() : available).SelectMany(s => s.Actions);
+        }
+        else
+        {
+            acts = AvailableGroups(_data.Rounds.GetValueOrDefault(round.ToString()) ?? [], mode, types)
+                .SelectMany(g => g.Acts);
+        }
+        return acts.Select(a => _data.Enemies.GetValueOrDefault(a.Enemy)?.Name).OfType<string>()
+            .Distinct().Order(StringComparer.Ordinal).ToArray();
+    }
+
     /// <summary>An enemy with the round's buff and its mechanics (what it spawns on death too).</summary>
+    public EnemyProfile? Profile(string key, double atk, double hp, double move) =>
+        Profile(key, (atk, hp, 0, move));
+
     private EnemyProfile? Profile(string key, (double Atk, double Hp, double AttackSpeedAdd, double Move) buff, int depth = 0)
     {
         if (!_data.Enemies.TryGetValue(key, out var e)) return null;
@@ -136,13 +186,14 @@ public sealed class GarrisonSpawnStore
             Invisible = t.Invisible,
             RefractionRes = t.Refraction ?? 0,
             Shield = t.Shield ?? 0,
+            DefenseDecay = t.DefenseDecay,
             DeathShieldAura = t.DeathShieldAura ?? 0,
             EmberHits = t.Ember?.Hits ?? 0,
             EmberSeconds = t.Ember?.Seconds ?? 0,
             RebornSeconds = t.Reborn ?? 0,
             OnDeath = depth > 2 || t.OnDeath is null ? []
                 : [.. t.OnDeath.Select(d => (d, p: Profile(d.Enemy, buff, depth + 1))).Where(x => x.p is not null)
-                    .Select(x => new DeathSpawn(x.p!, Math.Max(1, x.d.Count), x.d.Delay))],
+                    .Select(x => new DeathSpawn(x.p! with { CountsOnLeak = x.d.CountsOnLeak ?? true }, Math.Max(1, x.d.Count), x.d.Delay))],
             Element = t.Element?.Kind switch
             {
                 "burning" => ElementKind.Burning, "apoptosis" => ElementKind.Apoptosis,
@@ -179,11 +230,12 @@ public sealed class GarrisonSpawnStore
             LineCooldown = t.Line?.Cooldown ?? 0,
             LineScale = t.Line?.Scale ?? 0,
         };
+        var attack = _attackData.GetValueOrDefault(key);
         return new EnemyProfile(e.Hp * buff.Hp * (t?.RefractionHp ?? 1), e.Def, e.Res, e.Atk * buff.Atk,
-            e.Interval / (1 + buff.AttackSpeedAdd / 100), e.Speed * buff.Move)
+            e.Interval / (1 + buff.AttackSpeedAdd / 100), TilesPerSecond(e.Speed * buff.Move))
         {
-            Name = e.Name, Range = e.Range, Arts = e.Arts, Rank = e.Rank, LifePoints = Math.Max(1, e.LifePoints), Traits = traits,
-            Weight = e.Weight ?? 1,
+            Name = e.Name, Range = e.Range, Arts = attack?.Arts ?? e.Arts, Rank = e.Rank, LifePoints = Math.Max(1, e.LifePoints), Traits = traits,
+            Weight = e.Weight ?? 1, AttackClip = attack?.Clip, NoAttack = attack?.NoAttack == true,
         };
     }
 

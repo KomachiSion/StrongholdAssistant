@@ -30,6 +30,15 @@
   const eqs = $derived(lineupEquipment(lineup))
   const pri = $derived(new Set(members.flatMap((m) => m.equipment?.filter((x) => x.priority).map((x) => x.name) ?? [])))
   const risk = $derived(app.lineupRisk(lineup))
+  const banNotices = $derived([
+    { severity: 'key', label: '关键', names: risk.keyBans },
+    { severity: 'recommended', label: '推荐', names: risk.recommendedBans },
+    { severity: 'ordinary', label: '普通', names: risk.otherBans },
+  ].map(({ severity, label, names }) => ({
+    severity, label,
+    confirmed: names.filter(name => !risk.inferredOnly.has(name)),
+    inferred: names.filter(name => risk.inferredOnly.has(name)),
+  })))
   const strat = $derived(lineup.strategyId ? app.catalog.strategies.find((s) => s.id === lineup.strategyId) : null)
   const progress = $derived(goalProgress(lineup.goals, members, members.map((m) => m.name), lineup.groups))
 </script>
@@ -54,11 +63,14 @@
   </header>
   <div class="risk" aria-live="polite">
     <b>{risk.label}</b>
-    {#if risk.keyBans.length}<span>关键被禁：{risk.keyBans.join('、')}</span>{/if}
-    {#if risk.recommendedBans.length}<span>推荐被禁：{risk.recommendedBans.join('、')}</span>{/if}
-    {#if risk.otherBans.length}<span>普通被禁：{risk.otherBans.join('、')}</span>{/if}
+    {#each banNotices as notice (notice.severity)}
+      {#if notice.confirmed.length}<span data-ban-severity={notice.severity}>{notice.label}被禁：{notice.confirmed.join('、')}</span>{/if}
+      {#if notice.inferred.length}<span>{notice.label}疑似被禁：{notice.inferred.join('、')}</span>{/if}
+    {/each}
     {#if risk.affectedGoals.length}<span>目标盟约受限：{risk.affectedGoals.map(id => app.cov(id)?.name ?? id).join('、')}</span>{/if}
-    {#each risk.groupWarnings as warning}<span>{warning}</span>{/each}
+    {#each risk.groupWarnings as warning (warning.text)}
+      <span data-ban-severity={warning.provisional ? undefined : warning.severity}>{warning.text}{warning.provisional ? '（含推测）' : ''}</span>
+    {/each}
     {#each risk.substitutes as note}<small>{note}</small>{/each}
     {#if !risk.hasKeys}<small>未配置关键干员，无法判断核心完整性</small>{/if}
     <small>{risk.uncertain ? '禁用信息尚未核验完整，请补充识别' : '按已知禁用信息评估，不保证可用'}</small>
@@ -108,6 +120,9 @@
 
 <style>
   .risk { display:flex; flex-direction:column; gap:3px; font-size:var(--fs-sm); }
+  .risk [data-ban-severity='key'] { color: var(--red-fg); font-weight: var(--fw-bold); }
+  .risk [data-ban-severity='recommended'] { color: var(--ban-recommended-fg); }
+  .risk [data-ban-severity='ordinary'] { color: var(--fg-1); }
   .risk small { color:var(--text-3); }
   .ew {
     display: inline-flex;

@@ -1,4 +1,5 @@
 // 2026-11-12：参考上游 PR #5，共享连接来源与内部画面区域。
+// 2026-11-19：显卡重置期间游戏仍可报告为前台，丢弃实际显示桌面的 BitBlt 画面。
 // Modified for ASP Assistant Regulation on 2026-11-09; see NOTICE.
 // 2026-11-11：信息页截屏允许指定侧栏处于前台，避免不遮挡时切换窗口。
 using System.Drawing;
@@ -29,11 +30,11 @@ public class ScreenCaptureService
     /// <summary>
     /// 优先捕获游戏客户区；失败时沿用前台 BitBlt，缩放和编码保持一致。
     /// </summary>
-    public byte[]? CaptureScreen(IntPtr allowedForeground = default, Action<Bitmap>? inspect = null)
+    public byte[]? CaptureScreen(IntPtr allowedForeground = default, Action<Bitmap>? inspect = null, bool scanPixels = false)
     {
         if (Connection.IsAdb) return Connection.CaptureAdbScreen(MaxCaptureWidth, RequestedNativeFrame);
         using var window = CaptureWindowFrame();
-        return window is not null ? EncodeCapture(window, inspect) : CaptureBitBltScreen(allowedForeground, inspect);
+        return window is not null ? EncodeCapture(window, inspect, scanPixels) : CaptureBitBltScreen(allowedForeground, inspect, scanPixels);
     }
 
     // 信息识别先尝试本路径，失败后由宿主隐藏侧栏，再调用 BitBlt。
@@ -50,11 +51,16 @@ public class ScreenCaptureService
         return Connection.IsAdb ? null : Connection.WindowCapture.Capture(hwnd);
     }
 
-    public byte[]? CaptureBitBltScreen(IntPtr allowedForeground = default, Action<Bitmap>? inspect = null)
+    public byte[]? CaptureBitBltScreen(IntPtr allowedForeground = default, Action<Bitmap>? inspect = null, bool scanPixels = false)
     {
         if (Connection.IsAdb) return Connection.CaptureAdbScreen(MaxCaptureWidth, RequestedNativeFrame);
         var hwnd = Connection.FindGameWindow();
         if (Connection.IsAdb) return Connection.CaptureAdbScreen(MaxCaptureWidth, RequestedNativeFrame);
+        return CaptureBitBltWindow(hwnd, allowedForeground, inspect, scanPixels);
+    }
+
+    internal byte[]? CaptureBitBltWindow(IntPtr hwnd, IntPtr allowedForeground = default, Action<Bitmap>? inspect = null, bool scanPixels = false)
+    {
         if (hwnd == IntPtr.Zero)
         {
             if (!_windowMissing) AppLogger.Warn("ScreenCapture", "Arknights window not found");
@@ -119,7 +125,10 @@ public class ScreenCaptureService
                 return null;
             }
 
-            return EncodeCapture(raw, inspect);
+            var center = User32.WindowFromPoint(new() { X = rect.Left + captureWidth / 2, Y = rect.Top + captureHeight / 2 });
+            if (User32.GetWindowClass(User32.GetAncestor(center, 2)) is "Progman" or "WorkerW") return null;
+
+            return EncodeCapture(raw, inspect, scanPixels);
         }
         catch (System.ComponentModel.Win32Exception ex)
         {
@@ -174,8 +183,19 @@ public class ScreenCaptureService
         return (image, Math.Min(rect.Width / 1920d, rect.Height / 1080d));
     }
 
+    // PC 后台帧以未压缩位图传递；仅在保留现场时压成 PNG。
+    public static byte[] AsPng(byte[] frame)
+    {
+        if (frame[0] != 'B' || frame[1] != 'M') return frame;
+        using var input = new MemoryStream(frame);
+        using var bitmap = new Bitmap(input);
+        using var output = new MemoryStream();
+        bitmap.Save(output, ImageFormat.Png);
+        return output.ToArray();
+    }
+
     // 合成图验收与真实截屏共享缩小、编码路径。
-    public byte[] EncodeCapture(Bitmap raw, Action<Bitmap>? inspect = null)
+    public byte[] EncodeCapture(Bitmap raw, Action<Bitmap>? inspect = null, bool scanPixels = false)
     {
         RequestedNativeFrame?.Invoke(raw);
         using var resized = raw.Width > MaxCaptureWidth
@@ -190,7 +210,7 @@ public class ScreenCaptureService
         // 识别循环直接用缩放后的截图生成指纹，避免编码后再解码同一张 PNG。
         inspect?.Invoke(resized ?? raw);
         using var stream = new MemoryStream();
-        (resized ?? raw).Save(stream, ImageFormat.Png);
+        (resized ?? raw).Save(stream, scanPixels ? ImageFormat.Bmp : ImageFormat.Png);
         return stream.ToArray();
     }
 

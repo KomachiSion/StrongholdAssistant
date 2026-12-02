@@ -27,6 +27,8 @@ public sealed record LineupStageDto(string Name, int FromRound, int ToRound,
 public sealed record LineupDto(string Id, string Name, LineupMember[] Members, string Source,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Note, DateTime UpdatedAt)
 {
+    [JsonIgnore]
+    internal bool GoalsInferred { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public LineupGroupDto[]? Groups { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -54,10 +56,14 @@ public sealed record SettingsDto(string GameTheme, bool ShopMarkers, bool AutoCh
     // TODO(design): 将 placementGoal 加入前端云同步 PREF_KEYS 和 CloudPrefsData。
     public string PlacementGoal { get; init; } = "balanced";
     public bool Collect { get; init; }
+    public bool ShopAdvice { get; init; }
     public bool FieldAuto { get; init; }
+    public ControlSettings Control { get; init; } = new();
     public string FieldHotkey { get; init; } = "Alt+F";
     public MarkerStyles MarkerStyles { get; init; } = new();
     public bool GameThemeAuto { get; init; } = true;
+    public bool MultiInstance { get; init; }
+    public bool HideFromTaskbar { get; init; }
     public bool RunAsAdmin { get; init; } = true;
     public RouteOverlaySettings Routes { get; init; } = new();
     public OverlayLayerSettings OverlayLayers { get; init; } = new();
@@ -71,6 +77,7 @@ public sealed record SettingsDto(string GameTheme, bool ShopMarkers, bool AutoCh
     public string ShopScanSpeed { get; init; } = "normal";
     public string UpdateSource { get; init; } = "github";
     public string UpdateProxy { get; init; } = "";
+    public bool AutoDownloadUpdate { get; init; } = true;
     public string MirrorChyanCdk { get; init; } = "";
     /// <summary>GitHub Token（可选，2026-11-16 加，对位 MAA 的 GitHubToken）。落盘加密，不进备份和诊断包</summary>
     [JsonPropertyName("githubToken")]
@@ -79,8 +86,10 @@ public sealed record SettingsDto(string GameTheme, bool ShopMarkers, bool AutoCh
     [JsonPropertyName("githubTokenExpiresAt")]
     public string GitHubTokenExpiresAt { get; init; } = "";
     public Dictionary<string, OperatorDefaults> OperatorDefaults { get; init; } = [];
+    public bool HideCaptureBorder { get; init; }
     public string GameSource { get; init; } = "auto";
     public string EmulatorSerial { get; init; } = "";
+    public string AdbAddress { get; init; } = "";
     public bool AlwaysOnTop { get; init; }
     public bool FollowGame { get; init; } = true;
     public string DockSide { get; init; } = "auto";
@@ -100,11 +109,16 @@ public sealed record SettingsDto(string GameTheme, bool ShopMarkers, bool AutoCh
 public sealed record OperatorDefaults(
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Skill = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Module = null);
-public sealed record CovenantState(string Id, bool Incomplete);
+public sealed record CovenantState(string Id, bool Incomplete)
+{
+    [JsonIgnore]
+    internal string? SelectionSource { get; init; } = "read";
+}
 public sealed record MatchInfo(string Source, string? StrategyId, CovenantState[] Covenants,
     string[] BannedOperators, string? BossId, string[] EnemyTypes,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? RecognizedAt = null)
 {
+    public StrategyAdvice? StrategyAdvice { get; init; }
     public BanGroup[] BanGroups { get; init; } = [];
     public bool BansScanned { get; init; }
     public bool Solo { get; init; }
@@ -115,6 +129,7 @@ public sealed record MatchInfo(string Source, string? StrategyId, CovenantState[
     public RoundEnemies? RoundEnemies { get; init; }
     public Dictionary<int, string[]>? CustomPicks { get; init; }
     public CovenantBarItem[] CovenantBar { get; init; } = [];
+    public AdaptAdvice? AdaptAdvice { get; init; }
 }
 public sealed record CovenantBarItem(string Id, int? Level, int? Layers, int? Round, string At);
 public sealed record RoundEnemy(string? Id, string Name, string Source = "read");

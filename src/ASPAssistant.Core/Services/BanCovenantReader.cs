@@ -25,6 +25,7 @@ public sealed record BanCovenantReadResult(
     public static readonly BanCovenantReadResult Empty = new([], [], [], []);
     // 网格漏行时，OCR 名称不能悄悄丢弃后再被判为完整。
     internal bool HasUnmatchedNames { get; init; }
+    internal bool UsedLineOcr { get; init; }
 }
 
 /// <summary>
@@ -50,7 +51,7 @@ public static class BanCovenantReader
     /// Reads both covenant panels. Falls back to name-box measurement when the icon grid
     /// cannot be detected at all.
     /// </summary>
-    public static async Task<BanCovenantReadResult> ReadAsync(
+    public static Task<BanCovenantReadResult> ReadAsync(
         IOcrEngine ocr,
         IOcrStrategy ocrStrategy,
         byte[] screenshot,
@@ -59,6 +60,18 @@ public static class BanCovenantReader
         IReadOnlyList<string> coreCovenantNames,
         IReadOnlyList<string> additionalCovenantNames,
         double greenThreshold = BanIconBrightness.BannedThreshold)
+        => ReadAsync(ocr, ocrStrategy, screenshot, imgWidth, imgHeight, coreCovenantNames,
+            additionalCovenantNames, matchSmallIcons: false, greenThreshold);
+
+    internal static async Task<BanCovenantReadResult> ReadAsync(
+        IOcrEngine ocr,
+        IOcrStrategy ocrStrategy,
+        byte[] screenshot,
+        int imgWidth,
+        int imgHeight,
+        IReadOnlyList<string> coreCovenantNames,
+        IReadOnlyList<string> additionalCovenantNames,
+        bool matchSmallIcons, double greenThreshold = BanIconBrightness.BannedThreshold)
     {
         var regions = ocrStrategy.GetScanRegions();
         var coreRegion = regions.FirstOrDefault(r => r.Name == CoreRegionName);
@@ -77,10 +90,42 @@ public static class BanCovenantReader
         coreRegion = GameUiScale.InformationRegion(coreRegion, k, imgWidth, imgHeight);
         additionalRegion = GameUiScale.InformationRegion(additionalRegion, k, imgWidth, imgHeight);
 
+        // 详情页轻微上滚时标题仍完整可见，但会落在固定区域的上缘之外。
+        // 只向上扩展标题余量，保留原来的下边界，避免读入后续禁用干员区。
+        if ((double)imgWidth / imgHeight >= 1.7)
+        {
+            double margin = 40 * k * GameUiScale.InformationBaseScale(imgWidth, imgHeight) / imgHeight;
+            coreRegion = coreRegion with { YPercent = coreRegion.YPercent - margin,
+                HeightPercent = coreRegion.HeightPercent + margin };
+            additionalRegion = additionalRegion with { YPercent = additionalRegion.YPercent - margin,
+                HeightPercent = additionalRegion.HeightPercent + margin };
+        }
+
+        // 高画面的开局页可将核心盟约分成两行，对局详情仍是一行；按标题分段。
+        if ((double)imgWidth / imgHeight < 1.7)
+        {
+            var headings = await ocr.RecognizeRegionAsync(screenshot,
+                (int)(imgWidth * .07), (int)(imgHeight * .1),
+                (int)(imgWidth * .18), (int)(imgHeight * .9));
+            double? HeaderY(string title) => headings
+                .Where(t => NormalizeHeader(t.Text).Contains(title))
+                .Select(t => (double?)(t.Box.Y - 16 * GameUiScale.InformationBaseScale(imgWidth, imgHeight)))
+                .FirstOrDefault();
+            var coreTop = HeaderY(CoreHeaderText);
+            var additionalTop = HeaderY(AdditionalHeaderText);
+            var bansTop = HeaderY("本局禁用");
+            if (coreTop is not null && additionalTop > coreTop)
+                coreRegion = coreRegion with { YPercent = coreTop.Value / imgHeight,
+                    HeightPercent = (additionalTop.Value - coreTop.Value) / imgHeight };
+            if (additionalTop is not null)
+                additionalRegion = additionalRegion with { YPercent = additionalTop.Value / imgHeight,
+                    HeightPercent = ((bansTop ?? imgHeight) - additionalTop.Value) / imgHeight };
+        }
+
         var coreTask = ReadSectionAsync(ocr, screenshot, pixels, imgWidth, imgHeight, coreRegion,
-            CoreHeaderText, coreCovenantNames, "Core", greenThreshold);
+            CoreHeaderText, coreCovenantNames, "Core", greenThreshold, matchSmallIcons);
         var additionalTask = ReadSectionAsync(ocr, screenshot, pixels, imgWidth, imgHeight, additionalRegion,
-            AdditionalHeaderText, additionalCovenantNames, "Additional", greenThreshold);
+            AdditionalHeaderText, additionalCovenantNames, "Additional", greenThreshold, matchSmallIcons);
 
         await Task.WhenAll(coreTask, additionalTask);
         var core = await coreTask;
@@ -90,18 +135,19 @@ public static class BanCovenantReader
             core.Covenants, additional.Covenants, core.Unnamed, additional.Unnamed,
             core.Slots, additional.Slots, core.SawHeader, additional.SawHeader)
         {
-            HasUnmatchedNames = core.HasUnmatchedNames || additional.HasUnmatchedNames
+            HasUnmatchedNames = core.HasUnmatchedNames || additional.HasUnmatchedNames,
+            UsedLineOcr = core.UsedLineOcr || additional.UsedLineOcr
         };
     }
 
     private sealed record SectionRead(
         IReadOnlyList<CovenantBanState> Covenants, IReadOnlyList<BanIconPosition> Unnamed,
-        int Slots = 0, bool SawHeader = false, bool HasUnmatchedNames = false);
+        int Slots = 0, bool SawHeader = false, bool HasUnmatchedNames = false, bool UsedLineOcr = false);
 
     private static async Task<SectionRead> ReadSectionAsync(
         IOcrEngine ocr, byte[] screenshot, BanScreenPixels? pixels, int imgWidth, int imgHeight,
         OcrRegionDefinition region, string headerText,
-        IReadOnlyList<string> knownNames, string group, double greenThreshold)
+        IReadOnlyList<string> knownNames, string group, double greenThreshold, bool matchSmallIcons)
     {
         int rx = (int)(region.XPercent * imgWidth);
         int ry = (int)(region.YPercent * imgHeight);
@@ -119,11 +165,6 @@ public static class BanCovenantReader
             $"{group} raw OCR ({ocrResults.Count}): [{string.Join(", ", ocrResults.Select(r => r.Text))}]");
 
         var sawHeader = ocrResults.Any(r => NormalizeHeader(r.Text).Contains(headerText));
-        if (!sawHeader)
-        {
-            AppLogger.Warn("BanAnalyzer",
-                $"{group}: header '{headerText}' missing from region {region.Name} (page may be scrolled)");
-        }
 
         var slots = pixels is null
             ? BanIconGrid.Detect(screenshot, imgWidth, imgHeight, region.YPercent, region.YPercent + region.HeightPercent)
@@ -131,17 +172,59 @@ public static class BanCovenantReader
 
         var candidates = MatchCandidates(ocrResults, knownNames, imgWidth);
 
+        // 区域检测全空但仍找到图标时，按实际列距和首个图标定位标题，确认分组。
+        if (ocrResults.Count == 0 && slots.Count >= 2)
+        {
+            var first = slots[0];
+            var scale = (slots[1].CenterX - first.CenterX) / 117;
+            var x = (int)(first.CenterX + 15 * scale);
+            var y = (int)(first.CenterY - 142 * scale);
+            int w = (int)(140 * scale), h = (int)(40 * scale);
+            if (x >= 0 && y >= 0 && x + w <= imgWidth && y + h <= imgHeight)
+            {
+                var title = await ocr.RecognizeLineAsync(screenshot, x, y, w, h);
+                sawHeader = title.Any(t => NormalizeHeader(t.Text).Contains(headerText));
+            }
+        }
+        bool readLines = ocrResults.Count == 0 && sawHeader;
+        if (!sawHeader)
+            AppLogger.Warn("BanAnalyzer", $"{group}: header '{headerText}' missing from region {region.Name} (page may be scrolled)");
+
         // 整行 OCR 偶尔读不出名字（缩放过、被暗化、字体发糊），但图标位置是稳定的。
         // 这时逐个槽位裁剪名字框，只做“候选名匹配”，比整行识别稳得多。
-        if (slots.Count > 0 && candidates.Count < slots.Count)
-        {
-            candidates = await FillNamesBySlotAsync(ocr, screenshot, imgWidth, imgHeight, slots, knownNames, candidates);
-            AppLogger.Info("BanAnalyzer", $"{group}: slot OCR recovered {candidates.Count}/{slots.Count} names");
-        }
-
         if (slots.Count > 0)
-            return BindToSlots(candidates, slots, group, greenThreshold)
-                with { Slots = slots.Count, SawHeader = sawHeader };
+        {
+            var bound = AssignSlots(candidates, slots);
+            var filled = new HashSet<BanIconSlot>();
+            // 补读可能把已有名字定位到更合适的槽；让刚腾出的槽也得到一次独立补读。
+            while (true)
+            {
+                var pending = slots.Where(s => s.StateKnown && !bound.ContainsKey(s) && filled.Add(s)).ToList();
+                if (pending.Count == 0) break;
+                var recovered = await FillNamesBySlotAsync(ocr, screenshot, imgWidth, imgHeight, slots, pending,
+                    knownNames, readLines);
+                candidates.AddRange(recovered);
+                bound = AssignSlots(candidates, slots);
+            }
+            if (filled.Count > 0)
+                AppLogger.Info("BanAnalyzer", $"{group}: slot OCR recovered {bound.Count}/{slots.Count} names");
+            // 文字须先独立确认本组过半的槽；严重模糊、整组名称缺失的画面继续拒识。
+            if (matchSmallIcons && sawHeader && pixels is not null && bound.Count > slots.Count / 2)
+            {
+                foreach (var row in slots.GroupBy(s => s.Row))
+                {
+                    double pitch = (row.Last().CenterX - row.First().CenterX) / (row.Count() - 1);
+                    foreach (var slot in row.Where(s => s.StateKnown && !bound.ContainsKey(s)))
+                    {
+                        var name = CovenantIconReader.Match(pixels, slot, pitch, knownNames, greenThreshold);
+                        if (name is not null && !bound.Values.Any(c => c.Name == name))
+                            bound[slot] = new(new(name, default), name, 3);
+                    }
+                }
+            }
+            return ReadBoundSlots(bound, candidates, slots, group, greenThreshold)
+                with { Slots = slots.Count, SawHeader = sawHeader, UsedLineOcr = readLines };
+        }
 
         if (candidates.Count == 0)
             return new SectionRead([], [], 0, sawHeader);
@@ -159,9 +242,9 @@ public static class BanCovenantReader
     /// </summary>
     private static async Task<List<Candidate>> FillNamesBySlotAsync(
         IOcrEngine ocr, byte[] screenshot, int imgWidth, int imgHeight,
-        IReadOnlyList<BanIconSlot> slots, IReadOnlyList<string> knownNames, List<Candidate> existing)
+        IReadOnlyList<BanIconSlot> slots, IReadOnlyList<BanIconSlot> missing, IReadOnlyList<string> knownNames, bool readLines)
     {
-        if (slots.Count == 0 || knownNames.Count == 0) return existing;
+        var recovered = new List<Candidate>();
 
         double pitch = slots.Count > 1
             ? slots.Zip(slots.Skip(1), (a, b) => Math.Abs(b.CenterX - a.CenterX)).Where(d => d > 1).DefaultIfEmpty(0).Min()
@@ -169,11 +252,8 @@ public static class BanCovenantReader
         if (pitch <= 1) pitch = Math.Max(40, imgWidth * 0.06);
 
         var pending = new List<(BanIconSlot Slot, int X, int Y, int W, int H)>();
-        foreach (var slot in slots)
+        foreach (var slot in missing)
         {
-            if (existing.Any(c => Math.Abs(CenterX(c.Ocr) - slot.CenterX) < pitch * 0.35))
-                continue;
-
             int iconHeight = Math.Max(24, slot.Bottom - slot.Top);
             int boxWidth = (int)(pitch * 0.95);
             int boxHeight = (int)(iconHeight * 0.45);
@@ -182,15 +262,18 @@ public static class BanCovenantReader
             if (boxX < 0 || boxY < 0 || boxX + boxWidth > imgWidth || boxY + boxHeight > imgHeight)
                 continue;
 
-            pending.Add((slot, boxX, boxY, boxWidth, boxHeight));
+            if (readLines)
+            {
+                var line = await ocr.RecognizeLineAsync(screenshot, boxX, boxY, boxWidth, boxHeight);
+                var name = line.Select(t => MatchLineInText(t.Text, knownNames)).FirstOrDefault(n => n is not null);
+                if (name is not null)
+                    recovered.Add(new(new(name, (boxX, boxY, boxWidth, boxHeight)), name, 3));
+            }
+            else pending.Add((slot, boxX, boxY, boxWidth, boxHeight));
         }
 
-        if (pending.Count == 0) return existing;
-
-        var recovered = await RecognizeCompositeAsync(ocr, screenshot, pending, knownNames);
-        if (recovered.Count == 0) return existing;
-
-        return [.. existing, .. recovered];
+        return pending.Count == 0 ? recovered
+            : await RecognizeCompositeAsync(ocr, screenshot, pending, knownNames);
     }
 
     /// <summary>把多个名字框拼成一张竖图，一次 OCR，再按纵向带回到各自的槽。</summary>
@@ -278,15 +361,14 @@ public static class BanCovenantReader
     /// Primary path: every name is snapped to the nearest icon slot and the ban state is read
     /// from the icon itself. Slots without a name are returned as unnamed icons.
     /// </summary>
-    private static SectionRead BindToSlots(
-        List<Candidate> candidates, IReadOnlyList<BanIconSlot> slots, string group, double greenThreshold)
+    private static Dictionary<BanIconSlot, Candidate> AssignSlots(
+        List<Candidate> candidates, IReadOnlyList<BanIconSlot> slots)
     {
         var tolerances = slots
             .GroupBy(s => s.Row)
             .ToDictionary(g => g.Key, g => SlotTolerance(g.Select(s => s.CenterX).ToList()));
 
         var bound = new Dictionary<BanIconSlot, Candidate>();
-        var unbound = new List<Candidate>();
 
         foreach (var candidate in candidates)
         {
@@ -296,6 +378,7 @@ public static class BanCovenantReader
             // Rows share X positions, so the vertical distance decides which row a name
             // belongs to (the label always sits below its own icon).
             var slot = slots
+                .Where(s => s.StateKnown)
                 .Where(s => Math.Abs(s.CenterX - cx) <= tolerances[s.Row])
                 // 2026-11-14：名字在图标下方；漏掉第二行时不能绑定到第一行同列。
                 .Where(s => cy >= s.CenterY && cy <= s.Bottom + (s.Bottom - s.Top) * 0.8)
@@ -304,15 +387,27 @@ public static class BanCovenantReader
                 .FirstOrDefault();
 
             if (slot == null)
-            {
-                unbound.Add(candidate);
                 continue;
-            }
 
-            if (!bound.TryGetValue(slot, out var existing) || IsBetter(candidate, existing))
+            if (!bound.TryGetValue(slot, out var existing) || candidate.Score > existing.Score
+                || (candidate.Score == existing.Score
+                    && Math.Abs(cx - slot.CenterX) < Math.Abs(CenterX(existing.Ocr) - slot.CenterX)))
                 bound[slot] = candidate;
         }
 
+        // 同名只能占一个槽；先看名字框与槽中心的距离，再按匹配质量破同分。
+        foreach (var duplicates in bound.GroupBy(p => p.Value.Name).Where(g => g.Count() > 1).ToList())
+        {
+            foreach (var other in duplicates.OrderBy(p => Math.Abs(CenterX(p.Value.Ocr) - p.Key.CenterX))
+                         .ThenByDescending(p => p.Value.Score).Skip(1))
+                bound.Remove(other.Key);
+        }
+        return bound;
+    }
+
+    private static SectionRead ReadBoundSlots(Dictionary<BanIconSlot, Candidate> bound, List<Candidate> candidates,
+        IReadOnlyList<BanIconSlot> slots, string group, double greenThreshold)
+    {
         var states = new List<CovenantBanState>(bound.Count);
         foreach (var (slot, candidate) in bound)
         {
@@ -329,13 +424,6 @@ public static class BanCovenantReader
             .OrderBy(p => p.Y)
             .ThenBy(p => p.X)
             .ToList();
-
-        if (unbound.Count > 0)
-        {
-            AppLogger.Warn("BanAnalyzer",
-                $"{group}: {unbound.Count} name(s) matched no icon slot: " +
-                $"[{string.Join(", ", unbound.Select(c => $"{c.Name}@{CenterX(c.Ocr):F0}"))}]");
-        }
 
         if (unnamed.Count > 0)
         {
@@ -374,7 +462,8 @@ public static class BanCovenantReader
             states.Add(new CovenantBanState(candidates[i].Name, banned, cx));
         }
 
-        return new SectionRead(states.OrderBy(s => s.X).ToList(), []);
+        var unique = states.DistinctBy(s => s.Name).OrderBy(s => s.X).ToList();
+        return new SectionRead(unique, [], HasUnmatchedNames: unique.Count != states.Count);
     }
 
     /// <summary>
@@ -500,6 +589,18 @@ public static class BanCovenantReader
         var contained = FindContainedNames(clean, knownNames);
         if (contained.Count > 0)
         {
+            // 整框只含相邻名字时，名字中心按列距等分，不能按字数分配列宽。
+            if (contained.Count > 1 && contained.Sum(c => c.Name.Length) == clean.Count(c => !char.IsWhiteSpace(c)))
+            {
+                double first = ocr.Box.X + ocr.Box.H * contained[0].Name.Length / 2.0;
+                double last = ocr.Box.X + ocr.Box.W - ocr.Box.H * contained[^1].Name.Length / 2.0;
+                return contained.Select((c, i) =>
+                {
+                    int width = ocr.Box.H * c.Name.Length;
+                    int x = (int)Math.Round(first + (last - first) * i / (contained.Count - 1) - width / 2.0);
+                    return new Candidate(ocr with { Box = (x, ocr.Box.Y, width, ocr.Box.H) }, c.Name, 2);
+                }).ToList();
+            }
             return contained
                 .Select(c => new Candidate(
                     contained.Count == 1 && c.Name.Length == clean.Length
@@ -546,7 +647,7 @@ public static class BanCovenantReader
             string? bestName = null;
             foreach (var name in knownNames)
             {
-                if (name.Length < 2) continue;
+                if (name.Length == 0) continue;
                 if (text.AsSpan(index).StartsWith(name, StringComparison.Ordinal)
                     && (bestName == null || name.Length > bestName.Length))
                 {
@@ -564,6 +665,8 @@ public static class BanCovenantReader
             index += bestName.Length;
         }
 
+        if (found.Sum(c => c.Name.Length) != text.Count(c => !char.IsWhiteSpace(c)))
+            found.RemoveAll(c => c.Name.Length == 1);
         return found;
     }
 

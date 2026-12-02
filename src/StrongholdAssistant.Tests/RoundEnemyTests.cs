@@ -55,6 +55,25 @@ public sealed class RoundEnemyTests
     }
 
     [Fact]
+    public async Task RecognizedNamesUseCatalogSpellingAndKeepVariantsDistinct()
+    {
+        var api = await Api();
+        api.ApplyRecognizedMatch(api.Match with { EnemyTypes = ["REBORN", "DOT", "FLY"] }, []);
+        Round(api, 5);
+        api.ApplyRoundEnemies(5, ["变异沙地兽", "变异 岩\u200B蛛", "變異巨巖蛛", "变异岩蛛",
+            "变异岩蛛 α", "变异岩蛛β", "炫目刀技厨师\r\n", "萨卡茲大剑手", "假想敌:淤困", "深池方阵步兵"]);
+        var seen = api.Match.RoundEnemies!.Enemies;
+        Assert.Equal(new[] { "变异沙地兽", "变异岩蛛", "变异巨岩蛛", "变异岩蛛α", "变异岩蛛β",
+            "炫目刀技厨师", "萨卡兹大剑手", "假想敌：淤困", "深池方阵战士" }, seen.Select(e => e.Name));
+        Assert.All(seen.Where(e => e.Name != "变异岩蛛β"), e => Assert.NotNull(e.Id));
+        Assert.Null(seen.Single(e => e.Name == "变异岩蛛β").Id);
+        Assert.Equal("enemy_1132_sarchn_2", seen.Single(e => e.Name == "变异岩蛛α").Id);
+        var group = Assert.Single(api.GetRoundEnemyOptions()!.Groups, g => g.Label == "复苏·变异巨岩蛛");
+        Assert.Equal(seen.Take(3).Select(e => (e.Id, e.Name)).OrderBy(e => e.Name),
+            group.Enemies.Select(e => (e.Id, e.Name)).OrderBy(e => e.Name));
+    }
+
+    [Fact]
     public async Task RoundAndMatchChangesClearManualAndRemovedEntries()
     {
         var api = await Api();
@@ -137,7 +156,7 @@ public sealed class RoundEnemyTests
             .First(n => streams.Any(s => s.Spawns.All(e => e.Profile.Name != n)));
         var matching = streams.Where(s => s.Spawns.Any(e => e.Profile.Name == name)).Select(s => s.Label).ToArray();
         var input = new PlacementInput(new("m10", "now", [new("board", 2, 2, "塔露拉", "sure", false, [])]),
-            5, "mode_multi_normal", false, null, [], [name, bounty], null, null, null,
+            5, "mode_multi_normal", false, null, [], [name.Insert(1, "\u200b"), bounty], null, null, null,
             new Dictionary<string, string?>(), "balanced");
         var result = adapter.Compute(input)!;
         Assert.NotNull(result);

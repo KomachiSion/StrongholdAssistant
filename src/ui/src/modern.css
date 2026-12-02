@@ -141,6 +141,7 @@ html:root[data-skin='glass'][data-scheme='light'] {
 
   --gold-rgb: 184 120 0;
   --gold-ink: #ffffff;
+  --ban-recommended-fg: #935000;
   --red-rgb: 200 40 48;
   --red-fg-rgb: 190 30 40;
   --red-fg-hi: #9e1018;
@@ -249,6 +250,7 @@ html:root[data-skin='round'][data-scheme='light'] {
 
   --gold-rgb: 196 128 0;
   --gold-ink: #ffffff;
+  --ban-recommended-fg: #935000;
   --red-rgb: 214 48 72;
   --red-fg-rgb: 196 34 58;
   --red-fg-hi: #a01530;
@@ -393,7 +395,7 @@ html:root[data-modern] aside.win {
   background: var(--glass-strong);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
-  box-shadow: var(--pop-shadow);
+  box-shadow: var(--stack, 0 0 #0000), var(--pop-shadow);
 }
 html:root[data-modern] :is(.tip, .menu, .toast) {
   background: var(--glass-strong);

@@ -122,10 +122,13 @@ public sealed partial class HostApi
                 slot.Inferred = false;
                 slot.Candidates = [];
             }
+            // 旧录像可能包含已经离开本组的干员。保留读到的名字，避免用新赛季顺序补旧格位。
+            bool currentGroup = group.Slots.Values.All(s => s.Name is null || ranks.ContainsKey(s.Name));
             bool changed;
             do
             {
                 changed = false;
+                if (!currentGroup) break;
                 foreach (var (index, slot) in group.Slots.Where(p => p.Value.Name is null))
                 {
                     var used = group.Slots.Values.Select(s => s.Name).OfType<string>().ToHashSet();

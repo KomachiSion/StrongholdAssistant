@@ -39,6 +39,24 @@ public class PlacementCovenantTests
         PlacementPlanner.PerLayer("协防干员").Should().Be(0);
     }
 
+    [Theory]
+    [InlineData(false, 3)]
+    [InlineData(true, 6)]
+    public async Task ThornsStacksByTheSellPriceOfDeployedOperators(bool eliteThorns, int difference)
+    {
+        var (planner, map) = await LoadAsync();
+        var placed = At(("棘刺", 3, 1, Facing.Right), ("艾丽妮", 3, 2, Facing.Right),
+            ("引星棘刺", 2, 3, Facing.Right), ("温蒂", 4, 3, Facing.Right));
+        double Layers(bool eliteWeedy)
+        {
+            PlacementCandidate[] pool = [new("棘刺", eliteThorns), new("艾丽妮", false),
+                new("引星棘刺", false), new("温蒂", eliteWeedy)];
+            return planner.Evaluate(map, pool, placed, new PlacementOptions()).LayerGains["伊比利亚"];
+        }
+        // 温蒂售价从 3 变为 6。棘刺普通按原价叠层，精锐按双倍。
+        (Layers(true) - Layers(false)).Should().Be(difference);
+    }
+
     [Fact]
     public async Task AegirDevoursTheOperatorInFrontAndStacksItsTier()
     {

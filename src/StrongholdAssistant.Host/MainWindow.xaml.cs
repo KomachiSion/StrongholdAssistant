@@ -1,6 +1,8 @@
 ﻿using System.Diagnostics;
 using System.Text.Json;
 using System.Windows;
+using System.Windows.Interop;
+using ASPAssistant.Core.Interop;
 using Microsoft.Web.WebView2.Core;
 
 namespace StrongholdAssistant.Host;
@@ -15,6 +17,8 @@ public partial class MainWindow : Window
     private readonly bool _connectGame;
     private readonly string? _userDirectory;
     private Task _initialization = Task.CompletedTask;
+    private bool _hiddenByMinimize;
+    private readonly Queue<long> _rendererReloads = new();
 
     public MainWindow() : this(true) { }
 
@@ -25,13 +29,23 @@ public partial class MainWindow : Window
         _userDirectory = userDirectory;
         _tracker = new(findWindow: _capture.Connection.FindGameWindow, getViewport: _capture.Connection.GetViewport);
         InitializeComponent();
-        ApplySplashTheme();
+        var directory = _userDirectory ?? AssistantProfile.Current.DirectoryPath;
+        var settings = new HostSettingsStore(Path.Combine(directory, "settings.json")).LoadSettings();
+        ShowInTaskbar = !settings.HideFromTaskbar;
+        if (settings.HideFromTaskbar) SourceInitialized += (_, _) => SetToolWindow(true);
+        ApplySplashTheme(settings);
     }
 
-    private void ApplySplashTheme()
+    private void SetToolWindow(bool hide)
     {
-        var directory = _userDirectory ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "StrongholdAssistant");
-        var settings = new HostSettingsStore(Path.Combine(directory, "settings.json")).LoadSettings();
+        var hwnd = new WindowInteropHelper(this).Handle;
+        var style = User32.GetWindowLong(hwnd, User32.GWL_EXSTYLE);
+        User32.SetWindowLong(hwnd, User32.GWL_EXSTYLE,
+            hide ? style | User32.WS_EX_TOOLWINDOW : style & ~User32.WS_EX_TOOLWINDOW);
+    }
+
+    private void ApplySplashTheme(SettingsDto settings)
+    {
         var light = settings.UiScheme == "light";
         if (settings.UiScheme == "system")
         {
@@ -53,14 +67,33 @@ public partial class MainWindow : Window
         Browser.DefaultBackgroundColor = System.Drawing.Color.FromArgb(background.R, background.G, background.B);
     }
 
+    private void MinimizeAssistant()
+    {
+        if (ShowInTaskbar) WindowState = WindowState.Minimized;
+        else
+        {
+            _hiddenByMinimize = true;
+            Hide();
+        }
+    }
+
+    internal void ShowAfterMinimize()
+    {
+        _hiddenByMinimize = false;
+        if (!IsVisible) Show();
+    }
+
     private async void OnLoaded(object sender, RoutedEventArgs e)
         => await (_initialization = InitializeAsync());
 
     private async Task InitializeAsync()
     {
-        var userDirectory = _userDirectory ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "StrongholdAssistant");
+        var userDirectory = _userDirectory ?? AssistantProfile.Current.DirectoryPath;
         Trace.Listeners.Add(new HostTraceListener());
-        _api = await HostApi.CreateAsync(Path.Combine(AppContext.BaseDirectory, "data"), userDirectory);
+        var dataDirectory = Path.Combine(ASPAssistant.Core.PackageLayout.Root, "data");
+        await HostApi.CheckStartupDataAsync(dataDirectory, App.StartupResult.IsPending
+            || Environment.GetCommandLineArgs().Contains("--keep-identity"));
+        _api = await HostApi.CreateAsync(dataDirectory, userDirectory);
         _ = _api.DownloadIncomeTableAsync();
         _api.DialogOwner = this;
         _api.UpdateReady += () => Dispatcher.BeginInvoke(LaunchPreparedUpdate);
@@ -74,9 +107,15 @@ public partial class MainWindow : Window
         var web = Browser.CoreWebView2;
         web.ProcessFailed += (_, args) =>
         {
+            var action = "";
+            var rendererFailed = args.ProcessFailedKind is CoreWebView2ProcessFailedKind.RenderProcessExited
+                or CoreWebView2ProcessFailedKind.RenderProcessUnresponsive;
+            var reload = rendererFailed && TryReserveRendererReload(_rendererReloads, Environment.TickCount64);
+            if (rendererFailed) action = reload ? "；自动重载界面" : "；一分钟内已重载三次，跳过本次重载";
             ASPAssistant.Core.AppLogger.Error("WebView2",
                 $"ProcessFailed: ProcessFailedKind={args.ProcessFailedKind}; Reason={args.Reason}; " +
-                $"ExitCode={args.ExitCode}; ProcessDescription={args.ProcessDescription}");
+                $"ExitCode={args.ExitCode}; ProcessDescription={args.ProcessDescription}{action}");
+            if (reload) web.Reload();
             if (args.ProcessFailedKind == CoreWebView2ProcessFailedKind.GpuProcessExited) ASPAssistant.Core.Services.CrashGuard.GpuCrashed();
         };
         ApplyScale(null);
@@ -115,16 +154,19 @@ public partial class MainWindow : Window
             if (!args.IsSuccess) App.StartupResult.ReportFailure("界面加载失败");
         };
         if (!dev)
-            web.SetVirtualHostNameToFolderMapping("app.local", Path.Combine(AppContext.BaseDirectory, "ui"), CoreWebView2HostResourceAccessKind.DenyCors);
+            web.SetVirtualHostNameToFolderMapping("app.local", Path.Combine(ASPAssistant.Core.PackageLayout.Root, "ui"), CoreWebView2HostResourceAccessKind.DenyCors);
+        Directory.CreateDirectory(_api.ControlDirectory);
+        web.SetVirtualHostNameToFolderMapping("control.local", _api.ControlDirectory, CoreWebView2HostResourceAccessKind.DenyCors);
         web.Navigate(dev ? origin + "/" : origin + "/index.html");
         InitializeGameTracking();
         if (_connectGame && !_closing) _tracker.Start();
         await InitializeGameAsync();
+        if (!_closing) _api.ConfigureLocalApi();
         if (_connectGame && !_closing)
         {
             // 初始化完成后再按已连接窗口定位，避免停留在启动尺寸与位置。
             RefreshScale();
-            _scanner.Start();
+            _scanner?.Start();
         }
     }
 
@@ -217,7 +259,7 @@ public partial class MainWindow : Window
             resizeEdge = null;
         }
         finally { if (locked) _requests.Release(); }
-        if (windowCommand == "minimize") WindowState = WindowState.Minimized;
+        if (windowCommand == "minimize") MinimizeAssistant();
         if (windowCommand == "close") Close();
         if (windowCommand == "collapse") SetCollapsed(true);
         if (windowCommand == "expand") SetCollapsed(false);
@@ -225,6 +267,9 @@ public partial class MainWindow : Window
         {
             ShowUi();
             ReportStartupReady(windowCommand, App.StartupResult);
+            await _requests.WaitAsync();
+            try { await _api.RecoverUpdateOnStartupAsync(); }
+            finally { _requests.Release(); }
         }
         if (windowCommand == "workbench") SetWorkbench(true);
         if (windowCommand == "sidebar") SetWorkbench(false);
@@ -233,12 +278,30 @@ public partial class MainWindow : Window
         if (resizeEdge is not null) ResizeWindow(resizeEdge);
     }
 
-    private void LaunchPreparedUpdate()
+    private bool _installing;
+    private async void LaunchPreparedUpdate()
     {
-        if (_api.UpdatePrepared)
+        if (_api.UpdatePrepared && !_installing)
         {
+            _installing = true;
             try
             {
+                try { using var check = ASPAssistant.Core.Services.UpdateService.OpenProfileLock(FileShare.None); }
+                catch (IOException ex) when ((ex.HResult & 0xffff) == 32)
+                {
+                    if (MessageBox.Show(this, "安装更新需要关闭这个安装目录的所有助手窗口。现在关闭并安装吗？",
+                            Title, MessageBoxButton.YesNo) != MessageBoxResult.Yes) return;
+                    try
+                    {
+                        await InstanceRecovery.CloseProfilesForUpdateAsync();
+                        using var check = ASPAssistant.Core.Services.UpdateService.OpenProfileLock(FileShare.None);
+                    }
+                    catch (Exception closeError) when (closeError is IOException or OperationCanceledException or System.ComponentModel.Win32Exception)
+                    {
+                        MessageBox.Show(this, "还有助手未能关闭。请手动关闭其他配置后再点安装更新。");
+                        return;
+                    }
+                }
                 if (!_api.Updater.LaunchPendingUpdateScript()) throw new IOException("更新脚本不存在");
                 Close();
             }
@@ -250,6 +313,7 @@ public partial class MainWindow : Window
                     @event = "update", data = new { state = "failed", message = "无法启动更新程序，请重试。" }
                 }, HostApi.JsonOptions));
             }
+            finally { _installing = false; }
         }
     }
 
@@ -265,6 +329,7 @@ public partial class MainWindow : Window
         Browser.Visibility = Visibility.Visible;
         Splash.Visibility = Visibility.Collapsed;
         _uiReady = true;
+        PublishRecognitionError();
         PublishMaximized();
         while (_pendingDeepLinks.TryDequeue(out var url)) ReceiveDeepLink(url);
     }
@@ -284,21 +349,30 @@ public partial class MainWindow : Window
         Browser.CoreWebView2.PostWebMessageAsJson(JsonSerializer.Serialize(new { @event = "window", data = e }, HostApi.JsonOptions));
 
     private void OnSplashDrag(object sender, System.Windows.Input.MouseButtonEventArgs e) => DragMove();
-    private void OnSplashMinimize(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+    private void OnSplashMinimize(object sender, RoutedEventArgs e) => MinimizeAssistant();
     private void OnSplashClose(object sender, RoutedEventArgs e) => Close();
 
     protected override void OnClosed(EventArgs e)
     {
         _tracker.Dispose();
-        _scanner.Dispose();
+        _scanner?.Dispose();
+        _api?.CloseShopAdvice();
         _capture.Connection.Dispose();
-        _ocr.Dispose();
-        _iconMatcher.Dispose();
+        _ocr?.Dispose();
+        _iconMatcher?.Dispose();
         Browser.Dispose();
         base.OnClosed(e);
     }
 
     private sealed record BridgeRequest(int Id, string Method, JsonElement[] Params);
+
+    internal static bool TryReserveRendererReload(Queue<long> reloads, long now)
+    {
+        while (reloads.TryPeek(out var oldest) && now - oldest >= 60_000) reloads.Dequeue();
+        if (reloads.Count >= 3) return false;
+        reloads.Enqueue(now);
+        return true;
+    }
 
     private sealed class HostTraceListener : TraceListener
     {

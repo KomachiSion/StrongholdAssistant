@@ -12,6 +12,79 @@ public sealed class HostApiTests : IDisposable
     private Task<HostApi> CreateApi() => HostApi.CreateAsync(Path.Combine(AppContext.BaseDirectory, "data"), _directory);
 
     [Fact]
+    public async Task BossRouteCatalogListsMapsAndStandardRounds()
+    {
+        var api = await CreateApi();
+        var catalog = Assert.IsType<JsonElement>(await api.InvokeAsync("catalog", []));
+        var maps = catalog.GetProperty("maps");
+        Assert.Equal(10, maps.GetArrayLength());
+        Assert.Equal("m01", maps[0].GetProperty("id").GetString());
+        Assert.Equal("沙漠（中央木箱）", maps[0].GetProperty("name").GetString());
+        var ids = maps.EnumerateArray().Select(m => m.GetProperty("id").GetString()).ToArray();
+        Assert.Equal(ids.Order(StringComparer.Ordinal), ids);
+        var bosses = catalog.GetProperty("bosses").EnumerateArray().ToDictionary(
+            b => b.GetProperty("id").GetString()!, b => b.GetProperty("routeRounds").Deserialize<int[]>());
+        Assert.Equal(new[] { 14, 15 }, bosses["enemy_9017_achunt"]);
+        Assert.Equal(new[] { 14 }, bosses["enemy_2124_dyjsfg"]);
+    }
+
+    [Theory]
+    [InlineData(false, "h07_02")]
+    [InlineData(true, "h07_02_s")]
+    public async Task BossRouteBoardReturnsFullLevel(bool solo, string levelId)
+    {
+        var api = await CreateApi();
+        var query = JsonSerializer.SerializeToElement(new { bossId = "enemy_9017_achunt", mapId = "m01", solo, round = 14 });
+        var board = Assert.IsType<BoardView>(await api.InvokeAsync("bossBoard", [query]));
+        Assert.Equal("m01", board.MapId);
+        Assert.Equal(14, board.Round);
+        Assert.Equal(solo, board.Solo);
+        Assert.True(board.BossRound);
+        Assert.Null(board.Side);
+        Assert.Equal(6, board.BossWalkable.Length);
+        Assert.All(board.BossWalkable, row => Assert.Equal(17, row.Length));
+
+        var data = Path.Combine(AppContext.BaseDirectory, "data");
+        using var maps = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(data, "garrison_maps.json")));
+        var map = maps.RootElement.GetProperty("maps").EnumerateArray().Single(m => m.GetProperty("id").GetString() == "m01");
+        Assert.Equal(map.GetProperty("cells").Deserialize<string[]>(), board.Cells);
+        using var routes = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(data, "garrison_routes.json")));
+        var level = routes.RootElement.GetProperty("maps").GetProperty("m01").GetProperty("levels").GetProperty(levelId);
+        var expected = level.GetProperty("routes").Deserialize<EnemyRoute[]>(HostApi.JsonOptions);
+        Assert.Equal(JsonSerializer.Serialize(expected), JsonSerializer.Serialize(board.Routes));
+        var sides = board.Routes.Where(r => r.Boss).Select(r => r.Side).Order(StringComparer.Ordinal);
+        Assert.Equal(solo ? new string?[] { null } : ["left", "right"], sides);
+    }
+
+    [Theory]
+    [InlineData("enemy_2124_dyjsfg", "m01", 15)]
+    [InlineData("enemy_9017_achunt", "missing", 14)]
+    public async Task BossRouteBoardReturnsNullForMissingLevelOrMap(string bossId, string mapId, int round)
+    {
+        var api = await CreateApi();
+        var query = JsonSerializer.SerializeToElement(new { bossId, mapId, solo = false, round });
+        Assert.Null(await api.InvokeAsync("bossBoard", [query]));
+    }
+
+    [Fact]
+    public async Task StartupDataReportsMissingFileAndAcceptsCompletedUpdate()
+    {
+        var data = Path.Combine(_directory, "data");
+        var missing = await Assert.ThrowsAsync<InvalidDataException>(() => HostApi.CheckStartupDataAsync(data, false));
+        Assert.Contains(@"安装文件不完整（缺 data\strategies.json）", missing.Message);
+
+        Directory.CreateDirectory(data);
+        var source = Path.Combine(AppContext.BaseDirectory, "data");
+        foreach (var path in Directory.EnumerateFiles(source, "*.json"))
+            if (Path.GetFileName(path) != "operators.json") File.Copy(path, Path.Combine(data, Path.GetFileName(path)));
+        missing = await Assert.ThrowsAsync<InvalidDataException>(() => HostApi.CheckStartupDataAsync(data, false));
+        Assert.Contains(@"缺 data\operators.json", missing.Message);
+        var startup = HostApi.CheckStartupDataAsync(data, true);
+        File.Copy(Path.Combine(source, "operators.json"), Path.Combine(data, "operators.json"));
+        await startup;
+    }
+
+    [Fact]
     public async Task ListFontsReturnsDistinctNonVerticalFamilies()
     {
         var api = await CreateApi();

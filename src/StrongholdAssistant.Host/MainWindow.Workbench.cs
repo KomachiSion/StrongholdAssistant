@@ -3,6 +3,7 @@ using System.Windows.Interop;
 using System.Runtime.InteropServices;
 using System.Text.Json;
 using ASPAssistant.Core.Interop;
+using ASPAssistant.Core.Services;
 
 namespace StrongholdAssistant.Host;
 
@@ -37,9 +38,9 @@ public partial class MainWindow
                 _workbench = true;
                 _overlayMode = false;
                 // 首次打开时先进入游戏所在屏幕，让 WPF 应用目标屏幕的 DPI。
-                if (_dock.WorkbenchBounds is null && _lastGameRect is { } game)
+                if (_dock.WorkbenchBounds is null && _lastClientRect is { } viewport)
                 {
-                    var work = User32.GetMonitorGeometry(game.Left + game.Width / 2, game.Top + game.Height / 2).WorkArea;
+                    var work = WindowGeometry.GameMonitor(viewport, User32.GetMonitorGeometry).WorkArea;
                     var hwnd = new WindowInteropHelper(this).Handle;
                     var rect = User32.ReadWindowRect(hwnd);
                     User32.SetWindowBounds(hwnd, new RECT { Left = work.Left, Top = work.Top,
@@ -62,7 +63,7 @@ public partial class MainWindow
                 ApplyScale(_lastClientRect?.Height);
                 ApplyBounds(_api.Settings.FollowGame ? _sidebarBounds! : _dock.FreeBounds ?? _sidebarBounds!);
                 if (_api.Settings.FollowGame && _lastGameRect is { } game) UpdateGame(game);
-                if (_api.Settings.FollowGame && _tracker.IsGameMinimized) WindowState = WindowState.Minimized;
+                if (_api.Settings.FollowGame && _tracker.IsGameMinimized) MinimizeAssistant();
             }
         }
         finally { _switchingLayout = false; }
@@ -134,6 +135,7 @@ public partial class MainWindow
             info.MinTrackSize = new()
             {
                 X = _workbench ? (int)Math.Ceiling(MinWidth * dpi) : Math.Min((int)Math.Ceiling(320 * _uiScale * dpi), monitor.WorkArea.Width),
+                // TODO(design): 480 像素高的客户区在高 DPI 下小于手动拖动的最小高度，需确认覆盖模式的布局。
                 Y = _workbench ? (int)Math.Ceiling(MinHeight * dpi) : Math.Min((int)Math.Ceiling(480 * _uiScale * dpi), monitor.WorkArea.Height)
             };
             if (!_workbench)

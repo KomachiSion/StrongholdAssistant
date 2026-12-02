@@ -27,7 +27,8 @@ public sealed class LineupGoalsTests : IDisposable
         await File.WriteAllTextAsync(path, json.ToJsonString());
         var api = await CreateApi();
         var loaded = Assert.Single(await api.LineupsAsync());
-        Assert.Equal(new[] { new CovenantGoal("siracusa", 2), new CovenantGoal("empty", 1) }, loaded.Goals);
+        Assert.Equal(new[] { new CovenantGoal("siracusa", 2), new CovenantGoal("empty", 1),
+            new CovenantGoal("doc", 1), new CovenantGoal("swift", 1) }, loaded.Goals);
         Assert.False(JsonNode.Parse(await File.ReadAllTextAsync(path))!.AsObject().ContainsKey("goals"));
         await api.SaveLineupAsync(loaded);
         Assert.Equal(loaded.Goals, Assert.Single(await store.LoadAllAsync()).Goals);

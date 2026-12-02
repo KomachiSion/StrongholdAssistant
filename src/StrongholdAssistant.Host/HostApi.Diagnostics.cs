@@ -38,6 +38,7 @@ public sealed partial class HostApi
     internal object ReadDiagnosticSystem()
     {
         var hwnd = DialogOwner is null ? nint.Zero : new WindowInteropHelper(DialogOwner).Handle;
+        using var host = System.Diagnostics.Process.GetCurrentProcess();
         return new
         {
             version = typeof(HostApi).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion,
@@ -46,8 +47,8 @@ public sealed partial class HostApi
             configuredTheme = Settings.GameTheme,
             dpi = hwnd == 0 ? 96 : User32.GetWindowDpiScale(hwnd) * 96,
             monitors = DiagnosticMonitors.Read(),
-            dpiAwareness = User32.DescribeDpiAwareness(User32.GetDpiAwarenessContextForProcess(
-                System.Diagnostics.Process.GetCurrentProcess().Handle)),
+            dpiAwareness = User32.DescribeDpiAwareness(User32.GetDpiAwarenessContextForProcess(host.Handle)),
+            memory = DiagnosticMemory.Read(host),
             windowSnapshot = (DialogOwner as MainWindow)?.ReadDiagnosticWindows(),
             roundEnemyPanel = EnemyPanelStats,
             capture = (DialogOwner as MainWindow)?.ReadDiagnosticCapture(),

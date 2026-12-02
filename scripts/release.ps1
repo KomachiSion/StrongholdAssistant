@@ -31,6 +31,18 @@ try {
     # 续跑也核对基本身份，但不重复构建或上传。
     Measure-Step Preflight {
         Run { powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export-public.ps1 -ScanOnly }
+        # 干净工作树首次导出时，宿主项目要求先有界面产物。
+        if (!(Test-Path 'src/ui/dist/index.html')) {
+            if (!(Test-Path 'src/ui/node_modules')) { Run { npm --prefix src/ui ci } }
+            Run { npm --prefix src/ui run build }
+        }
+        $catalogCheck = Join-Path $release 'catalog-check/catalog.json'
+        & "$PSScriptRoot/export-plaza-catalog.ps1" -OutputPath $catalogCheck
+        # Git 在 Windows 检出时可能转换换行符。
+        $expected = [IO.File]::ReadAllText((Join-Path $root 'src/plaza/data/catalog.json')).Replace("`r`n", "`n")
+        if ([IO.File]::ReadAllText($catalogCheck).Replace("`r`n", "`n") -cne $expected) {
+            throw '广场目录与宿主数据不一致，请先运行 scripts/export-plaza-catalog.ps1，提交目录并部署广场。'
+        }
         [xml]$props = Get-Content Directory.Build.props -Raw
         $declared = [string]@($props.Project.PropertyGroup.Version)[0]
         if ($Version -notmatch '^\d+\.\d+\.\d+$' -or $Version -ne $declared) { throw '版本必须与 Directory.Build.props 一致。' }
@@ -118,7 +130,40 @@ try {
     if ($first -le 5) {
         Measure-Step Release {
             if (!(Test-Path -LiteralPath $body)) { throw "缺少 $body。" }
-            Run { gh release create "v$Version" --repo $repo --verify-tag --title "高效雅雅·卫戍协议助手 v$Version" --notes-file $body $setup $zip (Join-Path $release 'SHA256SUMS.txt') (Join-Path $release 'release-notes.json') }
+            $previous = & gh release list --repo $repo --exclude-drafts --exclude-pre-releases --limit 4 --json tagName
+            if ($LASTEXITCODE -ne 0) { throw '读取已发布版本失败。' }
+            $tags = @($previous | ConvertFrom-Json | ForEach-Object { $_ } | Where-Object {
+                # 只给 1.3.7 起的版本出差量包：1.3.3～1.3.6 的更新脚本在宿主刚退出时文件还被占用就放弃（400），
+                # 不给它们差量包，它们会直接下全量包；更早的版本用老更新器，本来就用不上差量包
+                $_.tagName -match '^v\d+\.\d+\.\d+$' -and [version]$_.tagName.Substring(1) -lt [version]$Version -and [version]$_.tagName.Substring(1) -ge [version]'1.3.7'
+            } | Select-Object -First 3 -ExpandProperty tagName)
+            $deltas = @()
+            foreach ($tag in $tags) {
+                $baseDir = Join-Path $release "bases/$tag"
+                New-Item -ItemType Directory -Force -Path $baseDir | Out-Null
+                $baseName = "StrongholdAssistant-$tag-win-x64.zip"
+                # 本地留着当时发布的 zip 就直接用（GitHub 下载常常很慢），仍按线上 SHA256SUMS 核对；没有才下载
+                $local = Join-Path $release $baseName
+                Run { gh release download $tag --repo $repo --dir $baseDir --pattern SHA256SUMS.txt --clobber }
+                $sums = Get-Content -LiteralPath (Join-Path $baseDir 'SHA256SUMS.txt')
+                $base = $local
+                if (!(Test-Path -LiteralPath $local) -or "$((Get-FileHash -LiteralPath $local).Hash)  $baseName" -notin $sums) {
+                    $base = Join-Path $baseDir $baseName
+                    Run { gh release download $tag --repo $repo --dir $baseDir --pattern $baseName --clobber }
+                    if ("$((Get-FileHash -LiteralPath $base).Hash)  $baseName" -notin $sums) { throw "旧版校验失败：$tag" }
+                }
+                $delta = Join-Path $release "StrongholdAssistant-v$Version-from-$tag-delta.zip"
+                & "$PSScriptRoot/package-delta.ps1" -Previous $base -Current $zip -Output $delta
+                if ($base -ne $local) { Remove-Item -LiteralPath $base }
+                $deltas += $delta
+            }
+            $sums = Join-Path $release 'SHA256SUMS.txt'
+            $lines = @(Get-Content -LiteralPath $sums | Where-Object { $_ -notmatch '-delta\.zip$' })
+            $lines += @(foreach ($delta in $deltas) {
+                "$((Get-FileHash -LiteralPath $delta).Hash.ToLowerInvariant())  $([IO.Path]::GetFileName($delta))"
+            })
+            [IO.File]::WriteAllLines($sums, [string[]]$lines, [Text.Encoding]::ASCII)
+            Run { gh release create "v$Version" --repo $repo --verify-tag --title "高效雅雅·卫戍协议助手 v$Version" --notes-file $body $setup $zip @deltas (Join-Path $release 'SHA256SUMS.txt') (Join-Path $release 'release-notes.json') }
         }
     }
     Measure-Step Verify {

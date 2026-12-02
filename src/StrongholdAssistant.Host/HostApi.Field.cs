@@ -32,7 +32,7 @@ public sealed partial class HostApi
     }
 
     public void PublishFieldHotkey() => Changed?.Invoke("fieldHotkey", null!);
-    private readonly FieldTracker _fieldTracker = new();
+    private readonly FieldTracker _fieldTracker = new() { RecognitionLog = line => ASPAssistant.Core.AppLogger.Info("Field", line) };
     private FieldReader? _fieldReader;
     private int _fieldGeneration;
     private int _fieldReaderGeneration;
@@ -64,6 +64,33 @@ public sealed partial class HostApi
 
     public FieldState? Field { get { lock (_fieldGate) return _fieldTracker.State; } }
 
+    private static readonly TimeSpan FirstFieldWait = TimeSpan.FromSeconds(4);
+    private const string FieldTimeout = "等待场上识别超时，尚未取得本回合的棋盘结果";
+    private TaskCompletionSource<FieldState?>? _nextField;
+    private int _fieldWaiters;
+
+    private async Task<FieldState?> WaitForFieldAsync(int? round, TimeSpan timeout, CancellationToken token)
+    {
+        TaskCompletionSource<FieldState?> next;
+        lock (_fieldGate)
+        {
+            if (Field is { } field && (round == null || field.Round == round)) return field;
+            next = _nextField ??= new(TaskCreationOptions.RunContinuationsAsynchronously);
+            _fieldWaiters++;
+        }
+        try
+        {
+            var field = await next.Task.WaitAsync(timeout, token);
+            return round == null || field?.Round == round ? field : null;
+        }
+        catch (TimeoutException) { return null; }
+        finally
+        {
+            lock (_fieldGate)
+                if (--_fieldWaiters == 0) _nextField = null;
+        }
+    }
+
     public void InitializeField(string directory, IOcrEngine ocr)
     {
         _fieldReader?.Dispose();
@@ -82,18 +109,36 @@ public sealed partial class HostApi
         }, _fieldSpriteModel, (patch, foreground) =>
         {
             var skins = FieldAppearances();
-            return _fieldSprites.WithNeighbors(_fieldSprites.WithOcclusion(patch, foreground, skins), foreground, skins);
-        }, (patch, tier, names) => _fieldSprites.MaskNeighbors(patch, tier, names,
+            return _fieldSprites.WithOcclusion(patch, foreground, skins);
+        }, (patch, tier, names) => _fieldSprites.CropModelInput(patch, tier, names,
             FieldAppearances()));
         InitializeFieldPrototypes(directory);
         _shopReader!.ReadUntracked = true;
     }
 
-    public async Task ObserveFieldAsync(byte[] frame, DateTimeOffset at, EconomyReading? economy,
-        bool mainScreen, bool shopVisible, IReadOnlyList<ShopItem> shop)
+    public Task ObserveFieldAsync(byte[] frame, DateTimeOffset at, EconomyReading? economy,
+        bool mainScreen, bool shopVisible, IReadOnlyList<ShopItem> shop) =>
+        ObserveFieldAsync(frame, at, economy, mainScreen, shopVisible, shop, true);
+
+    internal async Task ObserveFieldAsync(byte[] frame, DateTimeOffset at, EconomyReading? economy,
+        bool mainScreen, bool shopVisible, IReadOnlyList<ShopItem> shop, bool adviceSurface)
     {
+        if (economy is { IsFinalRound: true, Round: null } && Match.Mode is { } mode)
+            economy = economy with { Round = _boardRouteStore.LastRound(Match.Solo, mode.Id) };
+        bool advice = AdviceMode && adviceSurface && mainScreen && shopVisible && economy is { IsRest: true };
+        shopVisible |= _shopReader?.EmptySlots.Length == 6;
+        await ObserveBoardTurn(frame, at, economy, mainScreen, shopVisible, shop);
+        // 命令等待首份结果时消费下一张正常扫描的休整帧；自动认人设置可以保持关闭。
+        bool requested;
+        lock (_fieldGate) requested = _fieldReader != null && _nextField != null && economy is { IsRest: true } && mainScreen;
+        if (!advice) LeaveAdviceShop();
+        if (!Settings.FieldAuto && !Settings.Collect && !requested && !advice) return;
         if (!await _fieldScanGate.WaitAsync(0)) return;
-        try { await ReadFieldCoreAsync(frame, at, economy, mainScreen, shopVisible, shop, false); }
+        try
+        {
+            await ReadFieldCoreAsync(frame, at, economy, mainScreen, shopVisible, shop, false, requested);
+            if (advice) _ = UpdateShopAdviceAsync();
+        }
         finally { _fieldScanGate.Release(); }
     }
 
@@ -112,9 +157,10 @@ public sealed partial class HostApi
     }
 
     private async Task ReadFieldCoreAsync(byte[] frame, DateTimeOffset at, EconomyReading? economy,
-        bool mainScreen, bool shopVisible, IReadOnlyList<ShopItem> shop, bool force)
+        bool mainScreen, bool shopVisible, IReadOnlyList<ShopItem> shop, bool force, bool requested = false)
     {
         var collectionClock = Settings.Collect ? System.Diagnostics.Stopwatch.StartNew() : null;
+        var capturedEconomy = economy;
         ObserveFieldPhase(economy);
         if (economy is { IsRest: true, Round: null })
             economy = economy with { Round = _fieldRestRound };
@@ -122,7 +168,9 @@ public sealed partial class HostApi
         lock (_fieldGate) generation = _fieldGeneration;
         if (_fieldReaderGeneration != generation) { _fieldReader!.Reset(); _fieldReaderGeneration = generation; }
         _fieldReader!.Theme = Theme(Settings.GameTheme);
-        _fieldReader.KnownMap = Field?.MapId;
+        var fieldMap = Field?.MapId;
+        lock (_boardGate) _fieldReader.KnownMap = fieldMap ?? _boardMap;
+        _fieldReader.HasPithStrategy = Match.StrategyId is { } strategyId ? strategyId == "band_pith" : null;
         _fieldReader.BossRound = economy?.IsFinalRound == true || economy?.Round is { } round
             && _boardRouteStore?.IsBossRound(round, Match.Solo, Match.Mode?.Id) == true;
         var cursor = FieldCursorRegion();
@@ -134,24 +182,33 @@ public sealed partial class HostApi
         var custom = match.CustomPicks?.Values.SelectMany(v => v).ToArray() ?? [];
         // 169：问号和推荐框的锚点用这一帧读到的角标和投影，随定人结果一起推给覆盖层
         var geometry = _fieldReader.OverlayGeometry;
+        var rest = !force && Settings.Collect && observation is { IsRest: true, MainScreen: true }
+            ? await ReadCollectionRest(frame, capturedEconomy, shopVisible, shop, match) : null;
         _fieldIdentityWork = Task.Run(() =>
         {
             FieldState? changed = null;
             lock (_fieldGate)
             {
-                if (generation != _fieldGeneration) return;
+                if (generation != _fieldGeneration || at < _actionsAppliedAt) return;
+                if (observation.MainScreen && observation.IsRest && (force || requested || Settings.FieldAuto)) _inferredState = null;
                 _fieldTracker.ConfigureCandidatePool(match.BannedOperators, match.CustomPicks is null ? null : custom);
                 _fieldTracker.SeedRoster(strategy, custom, observation.Round, at);
                 var before = Settings.Collect ? _fieldTracker.State : null;
                 _comparingObservation = observation;
                 _collectionComparisons = Settings.Collect ? [] : null;
                 using (FieldRecognitionTiming.Measure("tracker"))
-                    if (_fieldTracker.Observe(observation, Settings.FieldAuto || force, force)) changed = _fieldTracker.State;
+                    if (_fieldTracker.Observe(observation, Settings.FieldAuto || AdviceMode || force || requested, force || requested)) changed = _fieldTracker.State;
+                if (observation.MainScreen && observation.IsRest && _fieldTracker.State is { } current && current.Round == observation.Round)
+                {
+                    _nextField?.TrySetResult(current);
+                    _nextField = null;
+                }
                 if (Settings.Collect) CollectObservation(frame, observation, before, _fieldTracker.State,
-                    _collectionComparisons?.ToArray() ?? [], force, collectionClock?.Elapsed.TotalMilliseconds ?? 0);
+                    _collectionComparisons?.ToArray() ?? [], force, collectionClock?.Elapsed.TotalMilliseconds ?? 0, rest);
                 _collectionComparisons = null; _comparingObservation = null;
                 if (Settings.FieldAuto || force) _fieldOverlayGeometry = geometry;
             }
+            if (fieldMap != Field?.MapId) ScheduleStrategyAdvice(mapOnly: true);
             using var publishTiming = FieldRecognitionTiming.Measure("publish");
             if (Settings.FieldAuto || force) FieldOverlayChanged?.Invoke(Field, geometry);
             if (changed is not null && (Settings.FieldAuto || force))
@@ -201,6 +258,20 @@ public sealed partial class HostApi
         lock (_fieldGate)
         {
             _fieldGeneration++;
+            _nextField?.TrySetResult(null);
+            _nextField = null;
+            _inferredState = null;
+            _actionsAppliedAt = default;
+            _matchRest = null;
+            _coveredHud = null;
+            _matchHp = null;
+            ResetShopHistory();
+            _lastRound = null;
+            _battleRound = null;
+            _turnShop.Reset();
+            _decision = null;
+            _turnId = null;
+            SetPhase("unknown");
             hadState = _fieldTracker.State is not null;
             _fieldTracker.Reset();
         }

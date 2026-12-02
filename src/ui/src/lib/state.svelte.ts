@@ -8,7 +8,7 @@ import { cloud } from './sync.svelte'
 import { untrack } from 'svelte'
 import { currentStage, stageView, editStage } from './stages'
 import { ELITE_COVENANT, fillDefaults, defaultsFromLineup } from './opconfig'
-import type { AppInfo, Catalog, Connection, Covenant, CovenantGoal, Equipment, Lineup, LineupGroup, LineupMember, MatchInfo, Operator, ScanStatus, Session, Settings, UpdateStatus } from './api'
+import type { AppInfo, Catalog, Connection, Covenant, CovenantGoal, Equipment, Lineup, LineupGroup, LineupMember, MatchInfo, Operator, ScanStatus, Session, Settings, ShopAdvice, UpdateStatus } from './api'
 
 export type Tab = 'match' | 'lineup' | 'codex' | 'history'
 export type LineupView = 'target' | 'mine' | 'plaza' | 'skland'
@@ -18,7 +18,8 @@ export type Detail =
   | { kind: 'covenant'; id: string }
   | { kind: 'boss'; id: string }
   | { kind: 'enemy'; id: string }
-  | null
+
+const detailKey = (detail: Detail) => 'id' in detail ? detail.id : detail.name
 
 const [catalog, connection, match, lineups, session, settings, appInfo] = await Promise.all([
   api.catalog(),
@@ -52,22 +53,44 @@ export const lineupEquipment = (l: Lineup) => [...new Set([...l.equipment, ...l.
 
 export const covenantsOf = (m: LineupMember) => {
   const o = operatorByName.get(m.name)!
-  return m.transform ? [...o.core, ...o.extra, m.transform] : [...o.core, ...o.extra]
+  // 带着变形同构体时，身上每件转职装备（如卡西米尔竞技旗）都给这名干员加一个对应盟约，和后端 CovenantCalculator 一致（v1.2.8）
+  const eqs = m.equipment?.map((x) => x.name) ?? []
+  const shift = eqs.includes('变形同构体') ? eqs.flatMap((n) => equipmentByName.get(n)?.transformBond ?? []) : []
+  return [...new Set([...o.core, ...o.extra, ...(m.transform ? [m.transform] : []), ...shift])]
 }
 
-export type SettingsTab = 'game' | 'window' | 'keys' | 'account' | 'about'
+export type SettingsTab = 'game' | 'window' | 'keys' | 'control' | 'account' | 'about'
 
 export class AppState {
   catalog: Catalog = catalog
   connection = $state<Connection>(connection)
   match = $state<MatchInfo>(match)
+  /** 单人规程商店建议（409），设置 shopAdvice 关着时宿主不推 */
+  shopAdvice = $state<ShopAdvice | null>(null)
   lineups = $state<Lineup[]>(lineups)
   session = $state<Session>(session)
   tab = $state<Tab>((location.hash.slice(1) as Tab) || 'match')
   /** 顶栏追踪的「N 项」点进图鉴时置 true，图鉴页打开「追踪中」后清掉（v1.2.7） */
   codexTracked = $state(false)
   lineupView = $state<LineupView>('target')
-  detail = $state<Detail>(null)
+  /** 详情是一叠面板（SA-14）：面板里点干员、盟约、装备压一层，关闭只关最上面一层 */
+  detailStack = $state<Detail[]>([])
+  get detail(): Detail | null {
+    return this.detailStack.at(-1) ?? null
+  }
+  /** 从面板外打开或关掉详情：整叠换掉 */
+  set detail(detail: Detail | null) {
+    this.detailStack = detail ? [detail] : []
+  }
+  /** 面板里打开：已经在叠里的就回到那一层，不重复压 */
+  pushDetail(detail: Detail) {
+    const i = this.detailStack.findIndex((x) => x.kind === detail.kind && detailKey(x) === detailKey(detail))
+    if (i >= 0) this.detailStack = this.detailStack.slice(0, i + 1)
+    else this.detailStack.push(detail)
+  }
+  popDetail() {
+    this.detailStack.pop()
+  }
   /** 正在编辑的阵容草稿；新建时 id 为空串 */
   editing = $state<Lineup | null>(null)
   matchEdit = $state(false)
@@ -177,6 +200,10 @@ export class AppState {
     api.onSessionReset((s) => (this.session = s))
     api.onMatch((m) => (this.match = m))
     api.onConnection((c) => (this.connection = c))
+    // 单人规程商店建议（409）：按 stateRevision 只留最新一条
+    api.onShopAdvice((a) => {
+      if (!this.shopAdvice || a.stateRevision > this.shopAdvice.stateRevision) this.shopAdvice = a
+    })
     api.onScan((s) => {
       this.scanning = s.busy
       if (s.message) this.scanNote = s
@@ -217,7 +244,7 @@ export class AppState {
     if (retry) this.updateRetried = true
     await this.checkUpdate()
     // 发现新版就在后台下好，下好了横幅上点一下安装并重启（v1.0.4）
-    if (this.update.state === 'available' && !this.updateTried) {
+    if (this.update.state === 'available' && !this.updateTried && this.settings.autoDownloadUpdate) {
       this.updateAuto = true
       api.downloadUpdate()
     }

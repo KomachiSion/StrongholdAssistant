@@ -285,7 +285,7 @@
   "band_kjerag2": {
     "name": "不融信念",
     "status": "unsupported",
-    "reason": "缺少寒冷叠加冻结模型"
+    "reason": "缺少不眠雪山的召唤与行动模型"
   },
   "band_kjerag": {
     "name": "雪域礼赠",
@@ -294,8 +294,8 @@
   },
   "band_siracusa": {
     "name": "量体裁衣",
-    "status": "unsupported",
-    "reason": "缺少隐匿、恐惧及其触发概率"
+    "status": "simulated",
+    "kind": "siracusaStatus"
   },
   "band_bond": {
     "name": "团伙行动",

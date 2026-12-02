@@ -6,8 +6,6 @@ namespace ASPAssistant.Core.Services;
 public sealed partial class SpriteMatcher
 {
     // 遮挡率以个人模板使用的中心80×136区域为分母，不依赖后排候选名字。
-    public const double OcclusionLearningThreshold = .20;
-    public const double OcclusionPendingThreshold = .85;
 
     public FieldSpritePatch WithOcclusion(FieldSpritePatch target,
         IEnumerable<(FieldUnit Unit, FieldSpritePatch Patch)> foreground,
@@ -35,22 +33,26 @@ public sealed partial class SpriteMatcher
                 continue;
             }
             string? skin = skins?.GetValueOrDefault(unit.Operator);
-            foreach (var template in Templates(AppearanceName(unit.Operator, skins), f.CellWidth * .00271)
-                .Where(t => t.Size == 100 && t.Tier == unit.Tier
-                    && AllowsSkin(t.SkinId, skin)))
+            if (!_byName.TryGetValue(AppearanceName(unit.Operator, skins), out var group)) continue;
+            lock (group)
             {
-                // 当前身份的正背面、待机帧及镜像取并集，保留透明轮廓。
-                using var mask = new Mat();
-                Cv2.Resize(template.Mask, mask, new Size((int)Math.Round(template.Mask.Width / _resolution),
-                    (int)Math.Round(template.Mask.Height / _resolution)), interpolation: InterpolationFlags.Nearest);
-                var origin = template.Origin!.Value;
-                var rect = new Rect((int)Math.Round(footX - origin.X / _resolution),
-                    (int)Math.Round(footY - origin.Y / _resolution), mask.Width, mask.Height);
-                var clipped = rect & new Rect(0, 0, image.Width, image.Height);
-                if (clipped.Width <= 0 || clipped.Height <= 0) continue;
-                using var source = new Mat(mask, new Rect(clipped.X - rect.X, clipped.Y - rect.Y, clipped.Width, clipped.Height));
-                using var destination = new Mat(blocked, clipped);
-                Cv2.BitwiseOr(source, destination, destination);
+                foreach (var template in Templates(group, f.CellWidth * .00271)
+                    .Where(t => t.Size == 100 && t.Tier == unit.Tier
+                        && AllowsSkin(t.SkinId, skin)))
+                {
+                    // 当前身份的正背面、待机帧及镜像取并集，保留透明轮廓。
+                    using var mask = new Mat();
+                    Cv2.Resize(template.Mask, mask, new Size((int)Math.Round(template.Mask.Width / _resolution),
+                        (int)Math.Round(template.Mask.Height / _resolution)), interpolation: InterpolationFlags.Nearest);
+                    var origin = template.Origin!.Value;
+                    var rect = new Rect((int)Math.Round(footX - origin.X / _resolution),
+                        (int)Math.Round(footY - origin.Y / _resolution), mask.Width, mask.Height);
+                    var clipped = rect & new Rect(0, 0, image.Width, image.Height);
+                    if (clipped.Width <= 0 || clipped.Height <= 0) continue;
+                    using var source = new Mat(mask, new Rect(clipped.X - rect.X, clipped.Y - rect.Y, clipped.Width, clipped.Height));
+                    using var destination = new Mat(blocked, clipped);
+                    Cv2.BitwiseOr(source, destination, destination);
+                }
             }
         }
         using var center = new Mat(blocked, new Rect(50 + (region?.OffsetX ?? 0), 40 + (region?.OffsetY ?? 0), 80, 136));

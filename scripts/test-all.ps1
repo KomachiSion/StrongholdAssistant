@@ -3,6 +3,9 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $root
 $cache = Join-Path $root 'out/test-pass.txt'
+# 旧录像与当前首领的巡逻点不同，单独拿历史路段校验实际生成器的寻路。
+& node scripts/test-garrison-patrols.mjs
+if ($LASTEXITCODE -ne 0) { throw '录像路线回归失败。' }
 # 比较提交中的输入 blob；界面、文档与脚本不参与 .NET 测试指纹。
 function Inputs {
     $entries = @(& git -c core.quotepath=false ls-tree -r HEAD -- src data Directory.Build.props)

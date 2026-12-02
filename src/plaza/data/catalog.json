@@ -450,6 +450,9 @@
       "modules": [
         {
           "id": "uniequip_002_thorn2"
+        },
+        {
+          "id": "uniequip_003_thorn2"
         }
       ]
     },
@@ -2612,6 +2615,9 @@
       "modules": [
         {
           "id": "uniequip_002_lemuen"
+        },
+        {
+          "id": "uniequip_003_lemuen"
         }
       ]
     },
@@ -4305,20 +4311,10 @@
       "diy": true,
       "skills": [
         {
-          "id": "skchr_accast_1"
-        },
-        {
-          "id": "skchr_accast_2"
-        },
-        {
-          "id": "skchr_accast_3"
+          "id": "skchr_acast_1"
         }
       ],
-      "modules": [
-        {
-          "id": "uniequip_002_accast"
-        }
-      ]
+      "modules": []
     },
     {
       "name": "Touch",
@@ -4391,6 +4387,67 @@
       "modules": [
         {
           "id": "uniequip_002_sharp2"
+        }
+      ]
+    },
+    {
+      "name": "Pith（优等生）",
+      "skills": [
+        {
+          "id": "skchr_pithst_1"
+        }
+      ],
+      "modules": [
+        {
+          "id": "uniequip_002_pithst"
+        }
+      ]
+    },
+    {
+      "name": "截云",
+      "skills": [
+        {
+          "id": "skchr_bdhkgt_1"
+        },
+        {
+          "id": "skchr_bdhkgt_2"
+        }
+      ],
+      "modules": [
+        {
+          "id": "uniequip_002_bdhkgt"
+        }
+      ]
+    },
+    {
+      "name": "诗怀雅",
+      "skills": [
+        {
+          "id": "skchr_swire_1"
+        },
+        {
+          "id": "skchr_swire_2"
+        }
+      ],
+      "modules": [
+        {
+          "id": "uniequip_002_swire"
+        }
+      ]
+    },
+    {
+      "name": "镜匠",
+      "skills": [
+        {
+          "id": "skchr_caledo_1"
+        },
+        {
+          "id": "skchr_caledo_2"
+        }
+      ],
+      "modules": [
+        {
+          "id": "uniequip_002_caledo"
         }
       ]
     }

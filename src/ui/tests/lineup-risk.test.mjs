@@ -17,6 +17,7 @@ test('key wins conflicting flags and duplicate fixed operators count once',()=>{
 test('banned key candidate in a satisfied choose-N group is not a missing core',()=>{
  const r=risk(lineup([],[{need:1,members:[{name:'key',key:true},{name:'available'}]}]),match)
  assert.equal(r.keyLoss,0);assert.equal(r.otherLoss,0);assert.equal(r.substitutes.length,1)
+ assert.deepEqual(r.groupWarnings, [])
 })
 test('group shortages counted by deficit not banned candidate count',()=>{
  const r=risk(lineup([],[{need:2,members:[{name:'key',key:true},{name:'alt'},{name:'available'}]}]),match)
@@ -35,4 +36,22 @@ test('available key does not promote missing ordinary alternatives to key loss',
 test('group counts key loss only when no lower-priority replacement can fill deficit',()=>{
  const r=risk(lineup([],[{need:2,members:[{name:'key',key:true},{name:'rec',recommended:true},{name:'normal'}]}]),match)
  assert.equal(r.keyLoss,0);assert.equal(r.recommendedLoss,1);assert.equal(r.otherLoss,1)
+ assert.equal(r.groupWarnings[0].severity, 'recommended')
+})
+
+test('inferred-only bans are shown separately without changing ban counts or sorting',()=>{
+ const plan=lineup([{name:'key',key:true},{name:'rec',recommended:true}], [
+  {need:1,members:[{name:'key',key:true}]},
+  {need:1,members:[{name:'rec',recommended:true}]},
+  {need:1,members:[{name:'normal'}]},
+ ])
+ const r=risk(plan,{...match,banGroups:[
+  {complete:true,slots:[{name:'key',inferred:true},{name:'rec',inferred:true}]},
+  {complete:true,slots:[{name:'key',inferred:false}]},
+ ]})
+ assert.deepEqual([...r.inferredOnly], ['rec'])
+ assert.deepEqual(r.groupWarnings.map(({severity,provisional})=>[severity,provisional]), [
+  ['key',false], ['recommended',true], ['ordinary',false],
+ ])
+ assert.equal(compare(r,risk(plan,match)),0)
 })

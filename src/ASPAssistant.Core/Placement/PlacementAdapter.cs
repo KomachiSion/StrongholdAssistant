@@ -31,6 +31,10 @@ public sealed record PlacementResult(string BasedOn, string ComputedAt, string G
 
 public sealed class PlacementAdapter
 {
+    public static PlacementOptions ProductBudget => new()
+    {
+        Iterations = 5000, Restarts = 1, SimulationIterations = 1000, MaxStreams = 6, Simulate = true
+    };
     private readonly Dictionary<string, Operator> _operators;
     private readonly Dictionary<string, string> _ids;
     private readonly Dictionary<string, string> _transforms;
@@ -40,11 +44,20 @@ public sealed class PlacementAdapter
     private readonly GarrisonSpawnStore _spawns;
     private readonly PlacementPlanner _planner;
     private SummonDefinition[] _summons = [];
+    private HashSet<string> _prototypePicks = [];
+
+    public (string Name, string? Id) ResolveEnemy(string name) => _spawns.Names.Resolve(name);
+
+    public string[] PossibleEnemies(int round, string mode, string[] types, string[] bosses, string? selectedBoss)
+        => _spawns.PossibleEnemies(round, mode, types, bosses, selectedBoss);
 
     public string[]? GetCells(string mapId) => _board.Find(mapId)?.CellRows;
 
     public IReadOnlyList<RoundStream> RoundStreams(int round, string? mode, bool solo, string[] enemyTypes, string? bossId)
-        => _spawns.Streams(round, solo ? "mode_multi_funny" : mode, enemyTypes, bossId);
+        => solo ? SoloRoundStreams(_spawns, round, enemyTypes, bossId) : _spawns.Streams(round, mode, enemyTypes, bossId);
+
+    public static IReadOnlyList<RoundStream> SoloRoundStreams(GarrisonSpawnStore spawns, int round, string[] enemyTypes, string? bossId)
+        => spawns.Streams(round, "mode_multi_funny", enemyTypes, bossId);
 
     public CombatEffect? SelectEquipmentEffect(FieldEquipment item)
     {
@@ -65,9 +78,15 @@ public sealed class PlacementAdapter
         var (covenants, transforms) = await store.LoadCovenantsAsync();
         var ids = JsonSerializer.Deserialize<Dictionary<string, string>>(
             await File.ReadAllTextAsync(Path.Combine(directory, "covenant_ids.json")))!;
+        using var codex = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(directory, "codex_extra.json")));
+        var entries = codex.RootElement.GetProperty("operators");
+        // 自选原型按角色 ID 匹配，避免把同名的自选 Pith 当成补位原型。
+        var prototypePicks = new PrototypeCatalog(directory).Prototypes
+            .Where(p => entries.TryGetProperty(p.Name, out var op) && op.GetProperty("charId").GetString() == p.CharId)
+            .Select(p => p.Name).ToHashSet();
         return new(operators, ids, transforms, await CombatEffectStore.LoadAsync(directory), (await GarrisonBoardStore.LoadAsync(directory))!,
             EnemyRouteStore.Load(directory), GarrisonSpawnStore.Load(directory)!, new(operators, covenants))
-            { _summons = SummonCatalog.Load(directory) };
+            { _summons = SummonCatalog.Load(directory), _prototypePicks = prototypePicks };
     }
 
     public PlacementResult? Compute(PlacementInput input, CancellationToken cancel = default)
@@ -83,14 +102,18 @@ public sealed class PlacementAdapter
         int guessed = 0, missingPotential = 0, defaultSkill = 0;
         var ignoredEquipment = new List<string>();
         bool missingElite = false, missingEquipment = false, missingEquipmentQuality = false;
-        foreach (var unit in field.Units)
+        // 同一盘的枚举顺序不参与副本编号、候选顺序和固定种子搜索。
+        foreach (var unit in field.Units.OrderBy(u => u.Zone, StringComparer.Ordinal).ThenBy(u => u.Row).ThenBy(u => u.Col))
         {
             if (unit.Status == "unknown" || unit.Operator is not { } name || !_planner.CanPlace(name))
             {
                 skipped.Add(unit.Cell);
                 continue;
             }
-            var equipment = unit.Equipment ?? [];
+            var equipment = unit.Equipment?.OrderBy(e => e.Name, StringComparer.Ordinal).ThenBy(e => e.Elite).ToArray() ?? [];
+            // TODO(design): 现有模拟器没有元素损伤累计、爆发和对应选敌，按既有假设列表说明。
+            if (name == PithIdentity.Gift && !assumptions.Any(a => a.StartsWith(PithIdentity.Gift, StringComparison.Ordinal)))
+                assumptions.Add("Pith（优等生）的神经、灼燃、凋亡损伤及优先攻击未爆发目标没算");
             var equipmentNames = equipment.Select(e => e.Name).ToArray();
             var transforms = equipmentNames.Contains("变形同构体")
                 ? equipmentNames.Where(_transforms.ContainsKey).Select(e => _transforms[e]).Distinct().ToArray() : [];
@@ -110,6 +133,14 @@ public sealed class PlacementAdapter
                 module = null;
             }
             var effects = new List<CombatEffect>();
+            if (name == PithIdentity.Gift)
+            {
+                var variant = unit.Elite == true ? _operators[name].Elite : _operators[name].Normal;
+                var trait = string.Join(" ", variant.Traits.Select(t => t.TraitDescription));
+                var bonus = System.Text.RegularExpressions.Regex.Match(trait, @"攻击力和生命上限\+(\d+)%");
+                double amount = double.Parse(bonus.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture) / 100;
+                effects.Add(new() { Status = "simulated", Atk = amount, Hp = amount });
+            }
             foreach (var item in equipment)
             {
                 var effect = SelectEquipmentEffect(item);
@@ -124,6 +155,7 @@ public sealed class PlacementAdapter
             var candidate = new PlacementCandidate(name, unit.Elite ?? false, pool.Count(c => c.Name == name))
             {
                 Transforms = transforms, Profile = profile.Select(skill, module), Equipment = effects,
+                Cultivation = roster?.Prototype is null && !_prototypePicks.Contains(name) ? 3 : 0,
             };
             pool.Add(candidate);
             origins[candidate.Key] = unit;
@@ -134,6 +166,7 @@ public sealed class PlacementAdapter
             if (roster?.Potential is null) missingPotential++;
         }
         if (pool.Count == 0) return null;
+        assumptions.Add("按你的干员都练满估算（助手读不到精英化和等级）");
         if (missingElite) assumptions.Add("精锐按没有算");
         if (missingPotential > 0) assumptions.Add($"{missingPotential} 人潜能按 1 算（没读过我的干员）");
         if (defaultSkill > 0) assumptions.Add($"{defaultSkill} 人的技能按默认算");
@@ -154,10 +187,11 @@ public sealed class PlacementAdapter
             if (missing > 0) assumptions.Add($"{missing} 个盟约层数没读到，按 0 算");
         }
         var streams = RoundStreams(input.Round.Value, input.Mode, input.Solo, input.EnemyTypes, input.BossId);
-        if (input.RoundEnemyNames is { Length: > 0 } names)
+        if (input.RoundEnemyNames is { Length: > 0 } read)
         {
+            var names = read.Select(n => ResolveEnemy(n).Name).Where(n => n.Length > 0).Distinct().ToArray();
             var available = streams.SelectMany(s => s.Spawns).Select(e => e.Profile.Name).ToHashSet();
-            var ignored = names.Where(n => !available.Contains(n)).Distinct().ToArray();
+            var ignored = names.Where(n => !available.Contains(n)).ToArray();
             if (ignored.Length > 0) assumptions.Add($"{string.Join("、", ignored)} 不在本回合怪组里，没算进模拟");
             var included = names.Where(available.Contains).ToArray();
             if (included.Length > 0)
@@ -177,7 +211,7 @@ public sealed class PlacementAdapter
         assumptions.Add("现在的朝向按最好的算");
         // TODO(design): 候选总数不足原上场人数时，先算可用的人；确认是否应整次不推荐。
         if (pool.Count < count) assumptions.Add("有场上干员没认出或缺少计算资料，上场人数按可计算人数算");
-        var options = new PlacementOptions
+        var options = ProductBudget with
         {
             FieldCount = count, Mode = input.Goal switch { "leak" => PlacementMode.Combat, "layers" => PlacementMode.Stacking, _ => PlacementMode.Balanced },
             Round = input.Round, TotalRounds = _routes.RoundCount(routeMode), Routes = routes,
@@ -187,14 +221,14 @@ public sealed class PlacementAdapter
                 .Select(s => new BoardCell(s.Col, s.Row)).ToHashSet(),
             FixedSummonNames = (field.Summons ?? []).Where(s => s.Zone == "board").Select(s => s.Name).ToHashSet(),
             FixedSummons = (field.Summons ?? []).Where(s => s.Zone == "board")
+                .OrderBy(s => s.Row).ThenBy(s => s.Col)
                 .Select(s => (Summon: s, Definition: _summons.FirstOrDefault(d => d.Name == s.Name)))
                 .Where(p => p.Definition is not null).Select(p => {
                     var d = p.Definition!;
                     // TODO(design): 动态阻挡缺少实例状态字段；暂用基础值，狼影数量和流形复制对象需另定协议。
                     return new SimUnit($"summon:{p.Summon.Col},{p.Summon.Row}", new(p.Summon.Col, p.Summon.Row), [],
-                        d.BaseBlock > 0, d.BaseBlock, false, 0, 1, false, d.Hp, d.Defense, false) { Res = d.Resistance };
+                        d.BaseBlock > 0, d.BaseBlock, false, 0, 1, false, d.Hp, d.Defense, false) { Res = d.Resistance, FixedSummonName = d.Name };
                 }).ToArray(),
-            Iterations = 5000, Restarts = 1, SimulationIterations = 1000, MaxStreams = 6
         };
         cancel.ThrowIfCancellationRequested();
         var recommended = _planner.Plan(map, pool, options, cancel);

@@ -1,22 +1,16 @@
 # 2026-11-15：移植至 StrongholdAssistant，地图 ID 改用 mNN；保留原声明。
 # Added for ASP Assistant Regulation on 2026-11-14; see NOTICE.
-"""Adds each map's special tiles to data/garrison_maps.json ("terrain": {kind: [[col, row], ...]}).
+"""从国服当期关卡提取活性源石、沼泽、隐匿和优化模块，写入 garrison_maps.json 的 terrain。
 
-Input: the act3autochess V3_1 level files from Kengxxiao/ArknightsGameData zh_CN
-(gamedata/levels/activities/act3autochess/level_act3autochess_mNN.json). The board inside a level is found by matching
-our map's defence point and two spawns against the level's tile_end / tile_start tiles. Tile rules (stage_table
-tileInfo): 活性源石 tile_infection (deployed operators and passing enemies: attack and attack speed up, HP lost over
-time), 沼泽地段 tile_mire (operators' attack speed and passing enemies' attack and move speed drop gradually),
-隐匿模块 tile_duel_grassland (units and enemies on it are invisible), 优化模块 tile_speedup (operators' attack speed
-up, passing enemies faster).
-
-    python data/build_garrison_terrain.py <directory with level_act3autochess_mNN.json or mNN.json>
+用产品棋盘标定的防守点及两个出怪点匹配关卡中的 tile_end、tile_start，再记录各格地形。
+运行 python data/build_garrison_terrain.py <关卡目录>，文件名可用完整关卡名或 mNN.json。
 """
 import json
 import sys
 from pathlib import Path
 
-LEVELS = {name: name for name in ("m01", "m02", "m03", "m04", "m05", "m06", "m09", "m10", "m11", "m12")}
+from gamedata_season import season_key
+
 KINDS = {"tile_infection": "infection", "tile_mire": "mire", "tile_duel_grassland": "hide", "tile_speedup": "speedup"}
 DATA = Path(__file__).resolve().parent / "garrison_maps.json"
 
@@ -52,8 +46,8 @@ def main(levels: Path):
     data = json.loads(DATA.read_text(encoding="utf-8"))
     first_col = data["columns"][0]
     for m in data["maps"]:
-        name = LEVELS[m["id"]]
-        path = next(p for p in (levels / f"level_act3autochess_{name}.json", levels / f"{name}.json") if p.exists())
+        name = m["id"]
+        path = next(p for p in (levels / f"level_{season_key()[0]}_{name}.json", levels / f"{name}.json") if p.exists())
         grid = level_grid(path)
         *_, at = locate(grid, m["cells"], first_col)
         terrain = {}

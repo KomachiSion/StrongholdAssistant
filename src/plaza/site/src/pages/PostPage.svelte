@@ -8,6 +8,8 @@
   import Icon from '../components/Icon.svelte'
   import Comments from '../components/Comments.svelte'
   import ReportDialog from '../components/ReportDialog.svelte'
+  import VersionBanner from '../components/VersionBanner.svelte'
+  import { versionNotice } from '../../../../ui/src/lib/share-version'
 
   let { id }: { id: string } = $props()
   let p = $state<PostDetail | null>(null)
@@ -19,6 +21,8 @@
   })
 
   const l = $derived(p?.lineup)
+  // 旧游戏版本的帖子（431）：照常能导入，列出阵容里在新版本变了的干员和盟约
+  const notice = $derived(p?.current && l ? versionNotice(p.gameVersion, l) : null)
   // 回合阶段（v0.7.0）：标签依次是各回合阶段、成型；默认成型。干员、通用装备、目标盟约跟着切
   const stages = $derived(l ? [...(l.stages ?? []).map((s) => ({ ...s, label: s.name.trim() || (s.fromRound === s.toRound ? `第 ${s.fromRound} 回合` : `${s.fromRound}～${s.toRound} 回合`) })), { label: '成型', goals: l.goals, members: l.members, equipment: l.equipment, groups: l.groups }] : [])
   let six = $state(-1)
@@ -153,6 +157,7 @@
   {:else}
     {#if p.hidden}<div class="banner bad">这个阵容已被管理员下架，只有你自己能看到。</div>{/if}
     {#if !p.current}<div class="banner">这是旧赛季的阵容，数据和当前赛季对不上，只能看，不能导入。</div>{/if}
+    {#if notice}<VersionBanner {notice} />{/if}
 
     <div class="head">
       <div class="ht">

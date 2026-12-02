@@ -22,8 +22,8 @@ public sealed partial class HostApi
 
     public ShopReader CreateShopReader(IOcrEngine engine)
     {
-        _shopReader = new ShopReader(engine, _operators.Where(o => o.Obtain is null).Select(o => o.Name)
-            .Concat(_equipmentNames).ToArray());
+        _shopReader = new ShopReader(engine, _operators.Where(o => o.HasShopAppearance).Select(o => o.Name)
+            .Concat(_equipmentNames).ToArray()) { ReadPrices = true };
         _shopReader.Theme = Theme(Settings.GameTheme);
         return _shopReader;
     }
@@ -63,10 +63,17 @@ public sealed partial class HostApi
         if (settings.GameThemeAuto && _detectedTheme is { } detected)
             settings = settings with { GameTheme = detected };
         settings = settings with { ToggleHotkey = Settings.ToggleHotkey, RunAsAdmin = Settings.RunAsAdmin, FieldAuto = false };
+        if (settings.Control is null || settings.Control.Mode is not ("dryRun" or "confirm" or "auto")
+            || settings.Control.StopHotkey != "" && HotkeyParser.Parse(settings.Control.StopHotkey) is null)
+            throw new ArgumentException("自动操作设置无效。");
+        settings = settings with { Control = settings.Control.Local() };
         ValidateSettings(settings);
         var theme = Theme(settings.GameTheme);
         SettingsStore.SaveSettings(settings);
         lock (_fieldGate) Settings = settings;
+        if (!settings.ShopAdvice) LeaveAdviceShop();
+        if (!settings.Control.Enabled) StopControl("disabled");
+        ConfigureLocalApi();
         ConfigureCollectionEnabled();
         if (!settings.FieldAuto)
             lock (_placementGate) { _placementStop?.Cancel(); _placementGeneration++; }
@@ -122,6 +129,7 @@ public sealed partial class HostApi
             && !names.Contains(o.Name)).Select(o => o.Name).ToArray();
         Volatile.Write(ref _trackedNames, names);
         Volatile.Write(ref _secondaryNames, secondary);
+        if (Settings.ShopAdvice) _ = UpdateShopAdviceAsync();
         ShopChanged?.Invoke();
     }
 
@@ -149,7 +157,8 @@ public sealed partial class HostApi
         var laterKeys = all.Skip(index + 1).SelectMany(s => s.Members)
             .Where(m => m.Key == true && have.Add(m.Name))
             .Select(m => new LineupMember(m.Name, m.Transform, true));
-        return lineup with { Goals = current.Goals, Members = [.. current.Members, .. laterKeys],
+        return lineup with { Goals = current.Goals, GoalsInferred = index == stages.Length && lineup.GoalsInferred,
+            Members = [.. current.Members, .. laterKeys],
             Equipment = current.Equipment, Groups = current.Groups };
     }
 

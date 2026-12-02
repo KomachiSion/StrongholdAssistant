@@ -11,13 +11,15 @@ public sealed record FieldOverlayGeometry(BoardProjection Projection,
     IReadOnlyDictionary<FieldCell, (double X, double Y)> Anchors,
     IReadOnlyDictionary<FieldCell, FieldBadge> Badges);
 
-/// <summary>角标决定占用；名字只读拖动详情。模板匹配不使用小人身份特征。</summary>
+/// <summary>按格读取角标与身体证据；低矮干员通过既有小人模板补证占用。</summary>
 public sealed partial class FieldReader : IDisposable
 {
     private readonly IOcrEngine _ocr;
     private readonly FieldEquipmentReader _equipment;
     private readonly string[] _names;
-    private readonly List<(int Tier, int Size, double[] Values, double[] Fine, double[] Lower, double[] LowerFine)> _templates = [];
+    private readonly Lazy<SpriteModelMatcher> _occupancyModel;
+    public bool? HasPithStrategy { get; set; }
+    private readonly List<(int Tier, int Size, double[] Values, double[] Fine, double[] Lower, double[] LowerFine, double[] Rim)> _templates = [];
     private readonly BoardRecognizer _board;
     private readonly GarrisonBoardData _maps;
     private readonly Dictionary<(int, int, bool), BoardMatch> _boards = new();
@@ -32,6 +34,7 @@ public sealed partial class FieldReader : IDisposable
 
     public FieldReader(string directory, IOcrEngine ocr, IEnumerable<string> names)
     {
+        _occupancyModel = new(() => new(Path.Combine(directory, "sprite-model.onnx"), Path.Combine(directory, "sprite-model-classes.json")));
         _summonDefinitions = SummonCatalog.Load(directory);
         _summonMatcher = new(Path.Combine(directory, "summon-templates.bin.gz"));
         _operatorPackage = Path.Combine(directory, "sprite-templates.bin.gz");
@@ -72,12 +75,18 @@ public sealed partial class FieldReader : IDisposable
                 var fine = Sample(px, 0, 0, size, 20); Normalize(fine);
                 var lower = Sample(px, 0, 0, size, 10, 5); Normalize(lower);
                 var lowerFine = Sample(px, 0, 0, size, 20, 10); Normalize(lowerFine);
-                _templates.Add((tier, size, values, fine, lower, lowerFine));
+                var rim = lowerFine[100..]; Normalize(rim);
+                _templates.Add((tier, size, values, fine, lower, lowerFine, rim));
             }
         }
     }
 
-    public void Dispose() { _summonMatcher?.Dispose(); _summonOperatorMatcher?.Dispose(); }
+    public void Dispose()
+    {
+        if (_occupancyModel.IsValueCreated) _occupancyModel.Value.Dispose();
+        _summonMatcher?.Dispose();
+        _summonOperatorMatcher?.Dispose();
+    }
     public void Reset() { _boards.Clear(); _round = null; _lastMap = null; KnownMap = null; _shopCards.Clear(); Summons = []; }
 
     // 就绪控件可能露在外部窗口旁；棋盘中大面积连续的中性纯色不是地形纹理。
@@ -85,6 +94,11 @@ public sealed partial class FieldReader : IDisposable
     {
         using var stream = new MemoryStream(frame);
         using var bitmap = new Bitmap(stream);
+        return InspectSurface(bitmap);
+    }
+
+    internal static (bool Obscured, bool Detail, bool ConfirmationCandidate) InspectSurface(Bitmap bitmap)
+    {
         var low = new int[75, 150]; var high = new int[75, 150];
         for (int row = 0; row < 75; row++) for (int col = 0; col < 150; col++)
         {
@@ -133,6 +147,12 @@ public sealed partial class FieldReader : IDisposable
             var texts = await _ocr.RecognizeRegionAsync(frame, 0, (int)(285 * scale), (int)(230 * scale), (int)(65 * scale));
             string text = string.Join("", texts.Select(t => t.Text.Replace(" ", "")));
             drag = _names.FirstOrDefault(n => text.Contains(n, StringComparison.Ordinal));
+            if (drag == "Pith")
+            {
+                var tiers = await _ocr.RecognizeRegionAsync(frame, (int)(12 * scale), (int)(340 * scale), (int)(48 * scale), (int)(48 * scale));
+                var values = tiers.Select(t => PithIdentity.ReadTier(t.Text)).OfType<int>().Distinct().ToArray();
+                drag = PithIdentity.Resolve(values.Length == 1 ? values[0] : null, HasPithStrategy);
+            }
         }
         // 商店预览也有同款详情；只有拖动或已选中己方单位的“出售”控件才读取装备。
         bool selected = dragging;
@@ -143,7 +163,8 @@ public sealed partial class FieldReader : IDisposable
             selected = controls.Any(t => t.Text.Replace(" ", "") == "出售");
         }
         var equipment = drag is not null && selected ? await _equipment.ReadAsync(frame, drag) : null;
-        if (dragging || !mainScreen)
+        // 选中干员或装备时就绪按钮仍可见，出售、销毁和范围预览会遮住棋盘中间的格子。
+        if (panel || !mainScreen)
             return new(at, true, null, economy.Round, new Dictionary<FieldCell, int>(), Money: economy.Money, DragOperator: dragging ? drag : null, MainScreen: false)
                 { PanelOperator = drag, Equipment = equipment };
         // 棋盘按短边等比、居中显示；只转换棋盘，详情和商店控件仍在原画面读取。
@@ -155,26 +176,33 @@ public sealed partial class FieldReader : IDisposable
         if (_frameKey != key) { _boards.Clear(); _frameKey = key; }
         KnownMap = _lastMap ?? KnownMap;
         _boards.TryGetValue(key, out var board);
+        BoardMatch? cameraOnly = null;
         if (BossRound && KnownMap is not null)
             board = _board.RecognizeDetailed(boardFrame, KnownMap, bossRound: true).Match;
         else if (board is null)
         {
             // 空卡较多时商店长边会漏检；镜头由棋盘本身判定，不能直接把“没检测到卡”当收店。
-            board = _board.Recognize(boardFrame, KnownMap, null);
+            var ordinary = _board.RecognizeDetailed(boardFrame, KnownMap);
+            board = ordinary.Match;
+            if (board is null && BossRound && (ordinary.Camera == BoardCamera.Expanded) != shopVisible)
+            {
+                // 首领地形可能让普通地图分数失效。两次拟合的镜头一致且两侧有区分度时，只借用投影。
+                var boss = _board.RecognizeDetailed(boardFrame, ordinary.MapId, bossRound: true);
+                if (boss.Camera == ordinary.Camera && Math.Abs(boss.LeftScore!.Value - boss.RightScore!.Value) >= 5)
+                    cameraOnly = boss.Match;
+            }
             if (board is not null) _boards[key] = board;
         }
         _lastMap = board?.MapId ?? KnownMap;
         var hidden = shop.Select(i => new RectangleF((float)i.CardRegion.X, (float)i.CardRegion.Y,
             (float)i.CardRegion.Width, (float)i.CardRegion.Height)).ToList();
-        if (panel) hidden.Add(new(0, .17f, .33f, .75f));
         if (cursorRegion is { } cursor) hidden.Add(cursor);
         if (viewport.Width != 1 || viewport.Height != 1)
             hidden = hidden.Select(r => new RectangleF((r.X - viewport.X) / viewport.Width,
                 (r.Y - viewport.Y) / viewport.Height, r.Width / viewport.Width, r.Height / viewport.Height)).ToList();
-        var cells = ReadCells(boardBitmap, board, shopVisible, hidden);
+        var cells = ReadCells(boardBitmap, board, shopVisible, hidden, cameraOnly);
         if ((viewport.Width != 1 || viewport.Height != 1) && OverlayGeometry is { } overlay)
             OverlayGeometry = RestoreBoardViewport(overlay, viewport);
-        if (panel) OverlayGeometry = null;
         Dictionary<int, string>? cards = null;
         if (readShop && shopVisible)
         {
@@ -250,7 +278,10 @@ public sealed partial class FieldReader : IDisposable
     }
 
     public Dictionary<FieldCell, int> ReadCells(Bitmap bitmap, BoardMatch? board, bool shopVisible,
-        IReadOnlyList<RectangleF>? hidden = null)
+        IReadOnlyList<RectangleF>? hidden = null) => ReadCells(bitmap, board, shopVisible, hidden, null);
+
+    private Dictionary<FieldCell, int> ReadCells(Bitmap bitmap, BoardMatch? board, bool shopVisible,
+        IReadOnlyList<RectangleF>? hidden, BoardMatch? cameraOnly)
     {
         var px = new Pixels(bitmap);
         _spriteFeet.Clear();
@@ -258,9 +289,10 @@ public sealed partial class FieldReader : IDisposable
         _summonHints.Clear();
         _cellGeometry.Clear();
         var cells = new Dictionary<FieldCell, int>();
-        bool expanded = board?.Camera == BoardCamera.Expanded || board is null && shopVisible;
+        var camera = board ?? cameraOnly;
+        bool expanded = camera?.Camera == BoardCamera.Expanded || camera is null && shopVisible;
         // 就绪主画面的镜头可确定格坐标；本帧颜色不明确时仍用本局已知地图过滤。
-        var projection = board?.Projection ?? _projections[expanded];
+        var projection = camera?.Projection ?? _projections[expanded];
         var anchors = new Dictionary<FieldCell, (double X, double Y)>();
         var mapId = board?.MapId ?? _lastMap ?? KnownMap;
         var map = mapId is null ? null : _maps.Find(mapId);
@@ -278,20 +310,20 @@ public sealed partial class FieldReader : IDisposable
                 var right = projection.Project(col + 1, row + .5);
                 _cellGeometry[new("board", col, row)] = new(Math.Abs(right.X - left.X) * 1920,
                     p.X * 1920, p.Y * 1080, 0, 0);
-                double offsetX = expanded ? board?.PlayerSide switch
+                double offsetX = expanded ? camera?.PlayerSide switch
                 {
                     "left" => 7 * width / 1920,
                     "right" => (-42 - row * 4) * width / 1920,
                     _ => -tile * .4
-                } : board?.PlayerSide == "right" ? (-18 - row * 5) * width / 1920 : -tile * .35;
+                } : camera?.PlayerSide == "right" ? (-18 - row * 5) * width / 1920 : -tile * .35;
                 double offsetY = expanded ? 110 : 116 - row * 2;
-                if (!expanded && board?.PlayerSide == "right") offsetY = 98 + row * 3;
+                if (!expanded && camera?.PlayerSide == "right") offsetY = 98 + row * 3;
                 anchors[new("board", col, row)] = (p.X * width + offsetX, p.Y * height - offsetY * width / 1920);
             }
         // 整备区与棋盘共享镜头；用投影中的基准点校正整条木板的位置。
         var origin = projection.Project(0, 0);
         // 整备区不随棋盘镜像；取相应镜头相对自身标定的平移与缩放。
-        var baselineProjection = (board?.PlayerSide == "right" ? _bossProjections : _projections)[expanded];
+        var baselineProjection = (camera?.PlayerSide == "right" ? _bossProjections : _projections)[expanded];
         var baseline = baselineProjection.Project(0, 0);
         var end = projection.Project(6, 0);
         var baselineEnd = baselineProjection.Project(6, 0);
@@ -299,7 +331,7 @@ public sealed partial class FieldReader : IDisposable
         for (int col = 1; col <= 10; col++)
         {
             double x = expanded ? 254 + (col - 1) * 121.2 : 170 + (col - 1) * 149.5;
-            if (expanded) x += board?.PlayerSide switch { "left" => 59, "right" => 11, _ => 0 };
+            if (expanded) x += camera?.PlayerSide switch { "left" => 59, "right" => 11, _ => 0 };
             double y = expanded ? 609 : 798;
             anchors[new("bench", col, 0)] = (origin.X * width + (x / 1920 - baseline.X) * width * zoom,
                 origin.Y * height + (y / 1080 - baseline.Y) * height * zoom);
@@ -308,33 +340,72 @@ public sealed partial class FieldReader : IDisposable
             _cellGeometry[new("bench", col, 0)] = new((expanded ? 121.2 : 149.5) * zoom,
                 anchor.X * 1920 / width + 35, anchor.Y * 1080 / height + 132, 0, 0);
         }
+        using var resized = bitmap.Width == 1920 && bitmap.Height == 1080 ? null : new Bitmap(bitmap, 1920, 1080);
+        var cameraFrame = resized ?? bitmap;
+        var landmarks = ReadBadges(cameraFrame);
+        double badgeScale = BadgeScale(cameraFrame, landmarks, zoom);
+        var bodyPixels = resized is null ? px : new Pixels(cameraFrame);
+        var topVisible = anchors.Where(a => a.Key.Zone == "board" && a.Key.Row == 0 && a.Value.Y >= 150 * height / 1080)
+            .Select(a => a.Key).ToHashSet();
+        foreach (var (cell, p) in anchors)
+            anchors[cell] = (p.X - 35 * (badgeScale - 1) * width / 1920,
+                p.Y - (cell.Zone == "bench" ? 132 : 112) * (badgeScale - 1) * height / 1080);
+        var fit = FitFieldCamera(bitmap, landmarks, anchors);
+        if (fit != (1d, 0d, 0d))
+        {
+            (double X, double Y) Transform(double x, double y) =>
+                ((x - .5) * fit.Scale + .5 + fit.X, (y - .5) * fit.Scale + .5 + fit.Y);
+            projection = new BoardProjection(new[] { (0d, 0d), (7d, 0d), (7d, 5d), (0d, 5d) }.Select(c =>
+            {
+                var p = projection.Project(c.Item1, c.Item2);
+                return (c, Transform(p.X, p.Y));
+            }).ToArray());
+            foreach (var (cell, anchor) in anchors)
+            {
+                var p = Transform(anchor.X / width, anchor.Y / height);
+                anchors[cell] = (p.X * width, p.Y * height);
+                var geometry = _cellGeometry[cell];
+                var foot = Transform(geometry.FootX / 1920, geometry.FootY / 1080);
+                _cellGeometry[cell] = geometry with { FootX = foot.X * 1920, FootY = foot.Y * 1080,
+                    CellWidth = geometry.CellWidth * fit.Scale };
+            }
+        }
         _frameGeometry = new(expanded ? BoardCamera.Expanded : BoardCamera.Collapsed,
-            board?.PlayerSide, BossRound, board is not null,
+            camera?.PlayerSide, BossRound, board is not null,
             new[] { (0d, 0d), (7d, 0d), (7d, 5d), (0d, 5d) }.Select(c =>
             { var p = projection.Project(c.Item1, c.Item2); return new FieldScreenPoint(p.X * 1920, p.Y * 1080); }).ToArray(),
             _cellGeometry.Where(p => p.Key.Zone == "bench").ToDictionary(p => p.Key, p => new FieldScreenPoint(p.Value.FootX, p.Value.FootY)));
         foreach (var (cell, p) in anchors)
         {
             // 商店和屏幕外格子没有观测，保留追踪器中的旧值。
-            // 展开镜头的第一排角标中心约在 168px，不能被原来的 180px 上边界整行跳过。
-            if (p.X < 20 || p.X > width - 55 || p.Y < 150 * height / 1080 || p.Y + 55 > height * (shopVisible ? .72 : .94)) continue;
+            // 展开镜头的首排角标可能位于盟约栏下沿，实际可见部分由 ReadBadge 检查（342）；按可见角标校正过的首排格不受上界限制（341）。
+            double minY = expanded && cell is { Zone: "board", Row: 0 } ? 140 : 150;
+            if (p.X < 20 || p.X > width - 55 || (p.Y < minY * height / 1080 && !topVisible.Contains(cell)) || p.Y + 55 > height * (shopVisible ? .72 : .94)) continue;
             cells[cell] = 0;
         }
+        using var spriteImage = NormalizeSpriteImage(bitmap);
         var matchedBadges = new Dictionary<FieldCell, FieldBadge>();
         foreach (var cell in cells.Keys.ToArray())
         {
             var p = anchors[cell];
             var badge = ReadBadge(px, bitmap.Width, bitmap.Height, p.X, p.Y, cell.Zone == "board");
+            // 首排被盟约栏遮住时，用可见的身体缩小阶数候选，再回到原图验证角标。
+            if (badge is null && cell is { Zone: "board", Row: 0 } && p.Y < 180 * width / 1920)
+                badge = ReadCovenantBadge(px, spriteImage, bitmap.Width, bitmap.Height, p.X, p.Y, badgeScale);
             if (badge is null) continue;
-            _summonFeet[cell] = (badge.X * 1920 / width + 35,
-                badge.Y * 1080 / height + (cell.Zone == "bench" ? 132 : 112));
+            double badgeX = badge.X * 1920 / width, badgeY = badge.Y * 1080 / height;
+            // 大角标相对人物向左上延伸；整备区多出的 20 像素来自落脚点标定。
+            var foot = (badgeX + 35 * badgeScale,
+                badgeY + 112 * badgeScale + (cell.Zone == "bench" ? 20 : 0));
+            _summonFeet[cell] = foot;
             if (badge.X + 90 * width / 1920 < width && badge.Y + 150 * width / 1920 < height && (cell.Zone == "bench" ? HasSummonCount(px, badge, width / 1920)
                 : HasSummonTriangle(px, badge, width / 1920))) { _summonHints.Add(cell); continue; }
             // 全片仍有无法凭令牌分类的过渡/遮挡候选，保留原人体证据门槛。
-            if (!HasUnitEvidence(px, badge, width, height, cell.Zone == "board")) continue;
+            var bodyOrigin = badge with { X = badgeX + 35 * (badgeScale - 1), Y = badgeY + 112 * (badgeScale - 1) };
+            if (!HasUnitEvidence(bodyPixels, bodyOrigin, 1920, 1080, cell.Zone == "board")
+                && !HasModelBodyEvidence(spriteImage, cell, badge)) continue;
             cells[cell] = badge.Tier;
-            _spriteFeet[cell] = (badge.X * 1920 / width + 35,
-                badge.Y * 1080 / height + (cell.Zone == "bench" ? 132 : 112));
+            _spriteFeet[cell] = foot;
             matchedBadges[cell] = badge with { X = badge.X / width, Y = badge.Y / height, Size = badge.Size / height };
         }
         foreach (var (cell, p) in anchors)
@@ -344,13 +415,13 @@ public sealed partial class FieldReader : IDisposable
             if (hidden?.Any(r => r.IntersectsWith(area)) == true) cells.Remove(cell);
         }
         OverlayGeometry = new(projection, anchors.ToDictionary(p => p.Key, p => (p.Value.X / width, p.Value.Y / height)), matchedBadges);
-        ReadSummons(bitmap, cells);
+        ReadSummons(spriteImage, cells);
         foreach (var summon in Summons) matchedBadges.Remove(new(summon.Zone, summon.Col, summon.Row));
         return cells;
     }
 
     // 每格分别检查平地和高台的固定位置；角标不再按最近距离分配到其他格。
-    private FieldBadge? ReadBadge(Pixels px, int width, int height, double cx, double cy, bool board)
+    private FieldBadge? ReadBadge(Pixels px, int width, int height, double cx, double cy, bool board, int? supportedTier = null, double minimum = .73)
     {
         double scale = width / 1920d;
         // 展开商店时第一排角标与盟约栏重叠，只比较角标下半部。
@@ -358,15 +429,18 @@ public sealed partial class FieldReader : IDisposable
         FieldBadge? best = null;
         foreach (int size in new[] { 34, 40, 44 })
         {
-            var templates = _templates.Where(t => t.Size == size).ToArray();
+            var templates = _templates.Where(t => t.Size == size && (supportedTier is null || t.Tier == supportedTier)).ToArray();
             int actualSize = Math.Max(10, (int)Math.Round(size * scale));
             int radius = (int)Math.Ceiling((board ? 9 : 12) * scale);
+            int horizontal = (int)Math.Ceiling(12 * scale);
+            // 横向扩展按完整的两像素步长进行，保留原搜索窗的粗采样位置。
+            horizontal += (horizontal - radius) % 2;
             foreach (int lift in board ? new[] { 0, 26 } : new[] { 0 })
             {
                 int left = (int)Math.Round(cx) - actualSize / 2;
                 int top = (int)Math.Round(cy - lift * scale) - actualSize / 2;
                 for (int y = Math.Max(0, top - radius); y <= Math.Min(height - actualSize - 1, top + radius); y += 2)
-                    for (int x = Math.Max(0, left - radius); x <= Math.Min(width - actualSize - 1, left + radius); x += 2)
+                    for (int x = Math.Max(0, left - horizontal); x <= Math.Min(width - actualSize - 1, left + horizontal); x += 2)
                     {
                         // 位置已受约束，亮框预筛允许比整屏搜索更低的对比度。
                         int mid = actualSize / 2;
@@ -375,7 +449,7 @@ public sealed partial class FieldReader : IDisposable
                         if (px.Gray(x + outer, y + mid) < px.Gray(x + inner, y + mid) + 6
                             && px.Gray(x + actualSize - outer - 1, y + mid) < px.Gray(x + actualSize - inner - 1, y + mid) + 6) continue;
                         var values = Sample(px, x, y, actualSize, 10, lower ? 5 : 0); Normalize(values);
-                        if (templates.Max(t => Dot(lower ? t.Lower : t.Values, values)) < .60) continue;
+                        if (templates.Max(t => Dot(lower ? t.Lower : t.Values, values)) < (supportedTier is null ? .60 : .40)) continue;
                         for (int yy = y; yy <= Math.Min(y + 1, height - actualSize - 1); yy++)
                             for (int xx = x; xx <= Math.Min(x + 1, width - actualSize - 1); xx++)
                             {
@@ -383,7 +457,22 @@ public sealed partial class FieldReader : IDisposable
                                 foreach (var t in templates)
                                 {
                                     double score = Dot(lower ? t.LowerFine : t.Fine, fine);
-                                    if (score < .73 || best is not null && score <= best.Score) continue;
+                                    if (best is not null && score <= best.Score) continue;
+                                    if (supportedTier is not null)
+                                    {
+                                        // 盟约文字可能盖住数字；只在身体模型支持该阶且下框仍清晰时采纳。
+                                        if (score < minimum) continue;
+                                        // 下半图为 10×20，最后五行保留底边与两个下角。
+                                        var rim = fine[100..]; Normalize(rim);
+                                        if (Dot(t.Rim, rim) < .72) continue;
+                                    }
+                                    else if (score < .73)
+                                    {
+                                        // 一阶细竖线的外框会被邻格小人挡住一角；两侧亮边均清晰时允许轻微缺损。
+                                        if (score < .71 || !board || lower || t.Tier != 1
+                                            || px.Gray(xx + outer, yy + mid) - px.Gray(xx + inner, yy + mid) < 30
+                                            || px.Gray(xx + actualSize - outer - 1, yy + mid) - px.Gray(xx + actualSize - inner - 1, yy + mid) < 30) continue;
+                                    }
                                     best = new FieldBadge(xx + actualSize / 2, yy + actualSize / 2, t.Tier, score, actualSize);
                                 }
                             }
@@ -423,8 +512,19 @@ public sealed partial class FieldReader : IDisposable
         }
         int body = Edges(55);
         // 棋盘人物的密集轮廓可能偏上（如黑键），检查相邻的上下两段身体，沿用原门槛。
-        return body >= 22 && (badge.Tier is not (4 or 6)
-            || Edges(15) >= (board ? 12 : 22) && body + (board ? Math.Max(Edges(35), Edges(75)) : Edges(75)) >= 130);
+        if (body < 22)
+        {
+            // 宽帽的中段可能是整块纯色；上缘和下身都清晰才按人物计。
+            return board && badge.Tier <= 3 && body >= 8 && Edges(15) >= 40 && Edges(75) >= 22 && Edges(95) >= 45;
+        }
+        if (badge.Tier is not (4 or 6)) return true;
+        if (Edges(15) < (board ? 12 : 22)) return false;
+        int bottom = Edges(75);
+        int upper = Edges(35);
+        if (!board) return body + Math.Max(upper, bottom) >= 130;
+        // 增益光效使轮廓分散在三段；上下段都清晰时也能确认身体连续。
+        return body + Math.Max(upper, bottom) >= 130
+            || Math.Min(upper, bottom) >= 40 && body + upper + bottom >= 180;
     }
 
     // 906 秒既有测试裁片的倒三角灰度描述子（16×16），不含角标或鸟形身份。

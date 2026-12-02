@@ -14,7 +14,7 @@
   Kengxxiao/ArknightsGameData enemy_database.json：移速、攻击间隔、攻击半径（远程 / 近战）、飞行、等级（补站点没有的字段），
     以及从天赋（talentBlackboard）和描述读出的特殊机制（traits：隐匿、折射、护盾、余烬 / 重生、死亡召唤、元素损伤、
     流血、死亡毒雾、首击暴击、光环、阻挡要求、自然回复），死亡召唤出的敌人也一并收录
-  Kengxxiao/ArknightsGameData activity_table.json（act3autochess V3_1）：每个模式不出的敌人（inactiveEnemyKey）
+  Kengxxiao/ArknightsGameData activity_table.json 当期赛季：每个模式不出的敌人（inactiveEnemyKey）
 
 用法：python build_garrison_spawns.py <站点数据目录> [--enemy-db enemy_database.json] [--activity activity_table.json]
   站点数据目录里放从页面脚本取出的 variants.json、buffSchedulesByVariant.json、endgamesByVariant.json、enemyAttributes.json
@@ -28,6 +28,8 @@ import re
 import sys
 import urllib.request
 from pathlib import Path
+
+from gamedata_season import season_key
 
 ENEMY_DB_URL = "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/master/zh_CN/gamedata/levels/enemydata/enemy_database.json"
 ACTIVITY_URL = "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/master/zh_CN/gamedata/excel/activity_table.json"
@@ -65,6 +67,9 @@ def traits(d: dict) -> tuple[dict, list[str]]:
         out["refraction"] = v
     if (v := bb.get("Refracting.max_hp")) is not None:
         out["refractionHp"] = 1 + v
+    if (hits := bb.get("def_reduce.max_stack_cnt")):
+        out["defenseDecay"] = {"hits": int(hits), "def": bb["def_reduce.def"] / hits,
+                               "res": bb["def_reduce.magic_resistance"] / hits}
     if (v := bb.get("Shield.max_block_damage_cnt")):
         out["shield"] = int(v)
     if (v := bb.get("Aura.max_damage_block_cnt")):
@@ -82,6 +87,8 @@ def traits(d: dict) -> tuple[dict, list[str]]:
         if prefix == "Attack" and "倒下后重生为" not in plain:
             continue
         spawns.append({"enemy": key, "count": int(bb.get(f"{prefix}.cnt") or 1), "delay": bb.get(f"{prefix}.delay") or 0})
+        if key.startswith(("enemy_1137_plasm", "enemy_1138_tumor", "enemy_1220_dzoms", "enemy_1221_dzomg")):
+            spawns[-1]["countsOnLeak"] = False
         children.append(key)
     if spawns:
         out["onDeath"] = spawns
@@ -181,45 +188,7 @@ def act(a: dict) -> dict:
     return out
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("site", type=Path)
-    parser.add_argument("--enemy-db", type=Path)
-    parser.add_argument("--activity", type=Path)
-    args = parser.parse_args()
-
-    load = lambda name: json.loads((args.site / f"{name}.json").read_text(encoding="utf-8"))
-    variant = load("variants")[VARIANT]
-    buffs = load("buffSchedulesByVariant")[VARIANT]
-    endgames = load("endgamesByVariant")[VARIANT]
-    attributes = load("enemyAttributes")
-    if args.enemy_db:
-        db_raw = json.loads(args.enemy_db.read_text(encoding="utf-8"))
-    else:
-        print(f"  下载 {ENEMY_DB_URL}", file=sys.stderr)
-        with urllib.request.urlopen(ENEMY_DB_URL, timeout=300) as resp:
-            db_raw = json.loads(resp.read().decode("utf-8"))
-    db = {e["Key"]: e["Value"][0]["enemyData"] for e in db_raw["enemies"]}
-    if args.activity:
-        activity = json.loads(args.activity.read_text(encoding="utf-8"))
-    else:
-        print(f"  下载 {ACTIVITY_URL}", file=sys.stderr)
-        with urllib.request.urlopen(ACTIVITY_URL, timeout=300) as resp:
-            activity = json.loads(resp.read().decode("utf-8"))
-    season = next(iter(activity["activity"]["AUTOCHESS"]["act3autochess"].values()))
-    inactive = {m: sorted(v.get("inactiveEnemyKey") or []) for m, v in season["modeDataDict"].items() if v.get("inactiveEnemyKey")}
-
-    rounds = {r: [{"key": g["key"], "name": g["name"], "type": g["type"], "weight": g["weight"], "prob": g["prob"],
-                   "flying": g["fly"], "acts": [act(a) for a in g["acts"]]} for g in groups]
-              for r, groups in variant["rounds"].items()}
-    templates = {t["id"]: {"units": t["units"], "rounds": {r: [act(a) for a in acts] for r, acts in t["actions"].items()}}
-                 for t in variant["templates"]}
-    endgame = {r: [{"id": e.get("id"), "bossKey": e.get("bossKey"), "name": e.get("name"), "stageId": e.get("stageId"),
-                    "actions": [act(a) for a in e.get("fixedActions", []) + e.get("actions", [])]} for e in entries]
-               for r, entries in endgames.get("templates", {}).items()}
-    schedule = {mode: [[r["attackMultiplier"], r["hpMultiplier"], r["attackSpeedAdd"], r["moveSpeedMultiplier"]]
-                       for r in s["rounds"]] for mode, s in buffs.items()}
-
+def enemy_catalog(rounds, templates, endgame, db, attributes, names):
     used = set()
     for groups in rounds.values():
         for g in groups:
@@ -250,14 +219,14 @@ def main() -> None:
         radius = value(d, "rangeRadius", -1.0) if d else -1.0
         desc = ((d or {}).get("description") or {}).get("m_value") or ""
         enemies[key] = {
-            "name": ((d or {}).get("name") or {}).get("m_value") or variant["names"].get(key, key),
+            "name": ((d or {}).get("name") or {}).get("m_value") or names.get(key, key),
             "hp": site.get("hp", value(a, "maxHp")),
             "atk": site.get("attack", value(a, "atk")),
             "def": site.get("defense", value(a, "def")),
             "res": site.get("resistance", value(a, "magicResistance")),
             "speed": value(a, "moveSpeed", 1.0),
             "interval": round(value(a, "baseAttackTime", 1.0) * 100 / max(1.0, value(a, "attackSpeed", 100.0)), 3),
-            "range": radius if radius > 0 else 0,
+            "range": radius if radius > 0 and value(d, "applyWay", "") != "MELEE" else 0,
             "flying": value(d, "motion") == "FLY" if d else False,
             "arts": "法术伤害" in desc,
             "rank": value(d, "levelType", "NORMAL") if d else "NORMAL",
@@ -270,6 +239,63 @@ def main() -> None:
         print(f"警告：{len(missing)} 种敌人没有属性：{missing}", file=sys.stderr)
     with_traits = sum(1 for e in enemies.values() if 'traits' in e)
     print(f"{with_traits} 种敌人带特殊机制", file=sys.stderr)
+
+    return enemies
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("site", type=Path, nargs="?")
+    parser.add_argument("--enemy-db", type=Path)
+    parser.add_argument("--activity", type=Path)
+    args = parser.parse_args()
+
+    if args.enemy_db:
+        db_raw = json.loads(args.enemy_db.read_text(encoding="utf-8"))
+    else:
+        print(f"  下载 {ENEMY_DB_URL}", file=sys.stderr)
+        with urllib.request.urlopen(ENEMY_DB_URL, timeout=300) as resp:
+            db_raw = json.loads(resp.read().decode("utf-8"))
+    db = {e["Key"]: e["Value"][0]["enemyData"] for e in db_raw["enemies"]}
+    if args.activity:
+        activity = json.loads(args.activity.read_text(encoding="utf-8"))
+    else:
+        print(f"  下载 {ACTIVITY_URL}", file=sys.stderr)
+        with urllib.request.urlopen(ACTIVITY_URL, timeout=300) as resp:
+            activity = json.loads(resp.read().decode("utf-8"))
+    act, version = season_key()
+    season = activity["activity"]["AUTOCHESS"][act][version]
+    inactive = {m: sorted(v.get("inactiveEnemyKey") or []) for m, v in season["modeDataDict"].items() if v.get("inactiveEnemyKey")}
+
+    # 游戏表更新时，沿用上次已核实的第三方出怪时序、血攻防抗，重算游戏表负责的字段。
+    if args.site is None:
+        target = DATA_DIR / "garrison_spawns.json"
+        previous = json.loads(target.read_bytes())
+        enemies = previous["enemies"]
+        attributes = {k: dict(hp=e["hp"], attack=e["atk"], defense=e["def"], resistance=e["res"]) for k, e in enemies.items()}
+        previous["enemies"] = enemy_catalog(previous["rounds"], previous["templates"], previous["endgame"],
+                                            db, attributes, {k: e["name"] for k, e in enemies.items()})
+        previous["inactive"] = inactive
+        target.write_text(json.dumps(previous, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        return
+
+    load = lambda name: json.loads((args.site / f"{name}.json").read_text(encoding="utf-8"))
+    variant = load("variants")[VARIANT]
+    buffs = load("buffSchedulesByVariant")[VARIANT]
+    endgames = load("endgamesByVariant")[VARIANT]
+    attributes = load("enemyAttributes")
+    rounds = {r: [{"key": g["key"], "name": g["name"], "type": g["type"], "weight": g["weight"], "prob": g["prob"],
+                   "flying": g["fly"], "acts": [act(a) for a in g["acts"]]} for g in groups]
+              for r, groups in variant["rounds"].items()}
+    templates = {t["id"]: {"units": t["units"], "rounds": {r: [act(a) for a in acts] for r, acts in t["actions"].items()}}
+                 for t in variant["templates"]}
+    endgame = {r: [{"id": e.get("id"), "bossKey": e.get("bossKey"), "name": e.get("name"), "stageId": e.get("stageId"),
+                    "actions": [act(a) for a in e.get("fixedActions", []) + e.get("actions", [])]} for e in entries]
+               for r, entries in endgames.get("templates", {}).items()}
+    schedule = {mode: [[r["attackMultiplier"], r["hpMultiplier"], r["attackSpeedAdd"], r["moveSpeedMultiplier"]]
+                       for r in s["rounds"]] for mode, s in buffs.items()}
+
+    enemies = enemy_catalog(rounds, templates, endgame, db, attributes, variant["names"])
 
     modes = {m["name"]: m["id"] for m in variant["modes"]}
     out = {

@@ -24,7 +24,7 @@
   import WhatsNew from './components/WhatsNew.svelte'
   import PlazaPasswordGate from './components/PlazaPasswordGate.svelte'
   import Tooltip from './components/Tooltip.svelte'
-  import { api } from './lib/api'
+  import { api, reportUiError } from './lib/api'
   import { skin, plainSkin, modernSkin } from './lib/skin.svelte'
   import type { ResizeEdge } from './lib/api/types'
   import { accentTokens, ACCENT_KEYS } from './lib/accent'
@@ -32,10 +32,14 @@
   import { fly } from 'svelte/transition'
   import { cubicOut } from 'svelte/easing'
   import UpdateBar from './components/UpdateBar.svelte'
+  import ControlBar from './components/ControlBar.svelte'
+  import ControlRisk from './components/ControlRisk.svelte'
+  import { control } from './lib/control.svelte'
   import { FONT_WEIGHTS, fontStack } from './lib/fonts'
 
   const EDGES: ResizeEdge[] = ['n', 's', 'w', 'e', 'nw', 'ne', 'sw', 'se']
   let upH = $state(0)
+  control.init()
   $effect(() => {
     if (app.collapsed === 'up' && upH) api.collapseUp(upH)
   })
@@ -176,7 +180,7 @@
         <!-- 历史页在工作台里左右两栏各自滚动，需要撑满滚动区的高度 -->
         <div class:fill={app.tab === 'history' || (app.workbench && app.tab === 'lineup')} in:fly={{ x: 28 * dir, duration: 240, easing: cubicOut }}>
           <!-- 一页渲染出错只挡住这一页，别的页照常能切 -->
-          <svelte:boundary onerror={(e) => console.error(e)}>
+          <svelte:boundary onerror={(e) => reportUiError(`${app.tab} 页出错`, e)}>
             {#if app.tab === 'match'}
               <MatchPage />
             {:else if app.tab === 'lineup'}
@@ -198,6 +202,7 @@
         </div>
       {/key}
     </main>
+    <ControlBar />
     <DetailSheet />
     {#if app.workbench && app.tab === 'codex' && !app.detail}
       <!-- 工作台图鉴：右边常驻详情栏，没选中时给个提示 -->
@@ -212,6 +217,7 @@
     <PlazaSheet />
     <Toast />
     <SettingsSheet />
+    <ControlRisk />
     <ChangelogSheet />
   </div>
 {/snippet}
@@ -398,8 +404,7 @@
     bottom: 0;
     left: auto;
     right: 0;
-    /* 工作台能拖窄（v0.9.8 起）：面板至少 380px，窗口比这还窄就铺满，不再按 46% 挤成一条（v1.0.1） */
-    width: min(440px, max(46%, min(380px, 100%)));
+    width: var(--wb-panel-w);
     max-height: none;
     /* 设置面板自己写死了 86% 高，盖过 top/bottom，底下空出一截（v1.2.7 群友反馈）；工作台里一律从顶铺到底 */
     height: auto;
@@ -434,7 +439,7 @@
     top: 0;
     right: 0;
     bottom: 0;
-    width: min(440px, 46%);
+    width: var(--wb-panel-w);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -451,12 +456,16 @@
     margin: 0;
   }
   .content.docked main {
-    margin-right: min(440px, 46%);
+    margin-right: var(--wb-panel-w);
   }
   /* 阵容页放不下三栏时（「我的阵容」300 + 中间至少 360 + 面板 440），广场帖子、详情不再挤中间那栏，
      改成和编辑器一样盖住中间、露出左边「我的阵容」；关掉面板回到广场（用户 2026-11-15：中间被压成一条） */
   .content.wb {
     container-type: inline-size;
+    /* 右边面板宽度，详情面板、空着时的提示、左边内容让出的位置都用这一个（v1.2.8：原来左边只让 46%，
+       窄窗口里面板按至少 380px 盖住左栏右边一截，群友反馈图鉴「读取」「更多筛选」被截掉）。
+       工作台能拖窄（v0.9.8 起）：面板至少 380px，窗口比这还窄就铺满（v1.0.1） */
+    --wb-panel-w: min(440px, max(46%, min(380px, 100%)));
   }
   @container (max-width: 1099px) {
     .content.wb.lineup.docked main {

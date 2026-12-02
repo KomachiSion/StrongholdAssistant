@@ -23,7 +23,16 @@ public sealed partial class HostApi
     private readonly Dictionary<string, bool> _manualBans = [];
     private readonly HashSet<string> _avatarBans = [];
     public JsonElement Catalog { get; }
-    public MatchInfo Match { get; private set; }
+    private MatchInfo _match = null!;
+    public MatchInfo Match
+    {
+        get { lock (_adviceGate) return _match; }
+        private set
+        {
+            lock (_adviceGate)
+                _match = value.StrategyAdvice == _match?.StrategyAdvice ? value : value with { StrategyAdvice = _match?.StrategyAdvice };
+        }
+    }
     private GameModeInfo[] _modes = [];
 
     private HostApi(string userDirectory, Dictionary<string, string> ids, List<Operator> operators,
@@ -42,9 +51,29 @@ public sealed partial class HostApi
         Catalog = catalog;
         _equipmentNames = catalog.GetProperty("equipment").EnumerateArray()
             .Select(e => e.GetProperty("name").GetString()!).ToHashSet();
-        Match = new("none", null, covenants.Select(c => new CovenantState(ids[c.Name], false)).ToArray(), [], null, []);
+        Match = new("none", null, covenants.Select(c => new CovenantState(ids[c.Name], false) { SelectionSource = null }).ToArray(), [], null, []);
         LoadHistory();
         LoadIncomeTable();
+    }
+
+    internal static async Task CheckStartupDataAsync(string directory, bool afterUpdate)
+    {
+        // 启动时加载的随包数据。有些通用加载器在缺文件时会返回空表。
+        string[] required = ["strategies.json", "operators.json", "equipment.json", "equipment_categories.json",
+            "covenants.json", "covenant_ids.json", "covenant_effects.json", "bosses.json", "enemy_types.json",
+            "enemies.json", "bounties.json", "codex_extra.json", "round_income.json", "garrison_routes.json",
+            "equipment_effects.json", "strategy_effects.json", "garrison_maps.json", "garrison_spawns.json",
+            "enemy_attack_parameters.json", "enemy_buffs.json", "summons.json"];
+        string? Missing() => Array.Find(required, name => !File.Exists(Path.Combine(directory, name)));
+
+        var missing = Missing();
+        if (missing != null && afterUpdate)
+        {
+            await Task.Delay(TimeSpan.FromSeconds(3));
+            missing = Missing();
+        }
+        if (missing != null)
+            throw new InvalidDataException($"安装文件不完整（缺 data\\{missing}）。如果刚更新或刚解压，等几秒再打开；还不行请重新下载安装包。");
     }
 
     public static async Task<HostApi> CreateAsync(string dataDirectory, string userDirectory)
@@ -60,8 +89,14 @@ public sealed partial class HostApi
         using var enemies = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(dataDirectory, "enemy_types.json")));
         using var enemyDetails = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(dataDirectory, "enemies.json")));
         using var bounties = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(dataDirectory, "bounties.json")));
+        using var maps = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(dataDirectory, "garrison_maps.json")));
+        var boardRoutes = new BoardRouteStore(dataDirectory);
         var catalog = JsonSerializer.SerializeToElement(new
         {
+            maps = maps.RootElement.GetProperty("maps").EnumerateArray().Select(m => new
+            {
+                id = m.GetProperty("id").GetString(), name = m.GetProperty("name").GetString()
+            }).OrderBy(m => m.id, StringComparer.Ordinal),
             enemies = enemyDetails.RootElement,
             bounties = bounties.RootElement,
             incomeSources = BuildIncomeSources(equipment, operators),
@@ -88,6 +123,7 @@ public sealed partial class HostApi
             bosses = bosses.RootElement.GetProperty("bosses").EnumerateArray().Select(b => new
             {
                 id = b.GetProperty("enemyId").GetString(), name = b.GetProperty("name").GetString(),
+                routeRounds = boardRoutes.BossRounds(b.GetProperty("enemyId").GetString()!),
                 abilities = b.GetProperty("abilityList").EnumerateArray().Select(a => Clean(a.GetString()!))
             }),
             enemyTypes = enemies.RootElement.GetProperty("types").EnumerateObject().Select(e => new
@@ -105,6 +141,12 @@ public sealed partial class HostApi
                 if (extra[category]![entry![category == "bosses" ? "id" : "name"]!.GetValue<string>()] is JsonObject fields)
                     foreach (var field in fields) entry[field.Key] = field.Value?.DeepClone();
         var api = new HostApi(userDirectory, ids, operators, covenants, JsonSerializer.SerializeToElement(merged, JsonOptions));
+        api._gameDataVersion = store.StrategySeason?.Replace('/', '@');
+        api._openingStrategies = strategies;
+        api._adaptModel = new(() => LoadAdaptModel(dataDirectory));
+        api._shopPolicy = new(() => new ShopPolicy(Path.Combine(dataDirectory, "models", "garrison-sp3"), api.Catalog, strategies));
+        api._strategyModel = new(() => LoadStrategyModel(Path.Combine(dataDirectory, "decision", "strategy.json")));
+        api._multiStrategyModel = new(() => LoadStrategyModel(Path.Combine(dataDirectory, "decision", "strategy-multi.json")));
         using var roundIncome = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(dataDirectory, "round_income.json")));
         api._roundIncome = roundIncome.RootElement.GetProperty("default").Deserialize<Dictionary<int, int>>()!;
         api._estimatedIncomeRounds = roundIncome.RootElement.GetProperty("estimated").Deserialize<HashSet<int>>()!;
@@ -112,8 +154,9 @@ public sealed partial class HostApi
         api.SettingsStore = new HostSettingsStore(Path.Combine(userDirectory, "settings.json"));
         api.Settings = api.SettingsStore.LoadSettings();
         api.InitializeCollections(dataDirectory);
-        api._boardRouteStore = new BoardRouteStore(dataDirectory);
+        api._boardRouteStore = boardRoutes;
         api.Changed += (name, _) => { if (name is "field" or "match") api.PublishBoardView(); };
+        api.Changed += (name, _) => { if (name == "match") api.RefreshBoardRoutes(); };
         api.BoardRoutesEnabled = api.Settings.Routes.Enabled;
         api.StartupWorkbench = api.SettingsStore.StartInWorkbench();
         await api.RefreshTrackingAsync();
@@ -136,8 +179,12 @@ public sealed partial class HostApi
     public MatchInfo SetCovenantIncomplete(string id, bool incomplete)
     {
         _ = CovenantName(id);
-        Match = Match with { Covenants = Match.Covenants.Select(c => c.Id == id ? c with { Incomplete = incomplete } : c).ToArray() };
-        return RecomputeBans();
+        var selected = new CovenantState(id, incomplete) { SelectionSource = "confirmed" };
+        Match = Match with { Covenants = Match.Covenants.Any(c => c.Id == id)
+            ? Match.Covenants.Select(c => c.Id == id ? selected : c).ToArray() : [.. Match.Covenants, selected] };
+        RecomputeBans();
+        ScheduleStrategyAdvice();
+        return Match;
     }
 
     public MatchInfo SetOperatorBanned(string name, bool banned)
@@ -145,7 +192,9 @@ public sealed partial class HostApi
         if (!_operators.Any(o => o.Name == name)) throw new ArgumentException("干员不存在。");
         _manualBans[name] = banned;
         SetBanGroupOperator(name, banned);
-        return RecomputeBans();
+        RecomputeBans();
+        ScheduleStrategyAdvice();
+        return Match;
     }
 
     private MatchInfo RecomputeBans()
@@ -189,7 +238,7 @@ public sealed partial class HostApi
 
     private LineupDto ToDto(Lineup lineup) => new(lineup.Id, lineup.Name,
         lineup.Slots.Select(ToMember).ToArray(), lineup.Source, lineup.Note, lineup.UpdatedAt)
-        { Goals = lineup.Goals ?? InferGoals(lineup), Equipment = lineup.Equipment, StrategyId = lineup.StrategyId,
+        { Goals = lineup.Goals ?? InferGoals(lineup), GoalsInferred = lineup.Goals is null, Equipment = lineup.Equipment, StrategyId = lineup.StrategyId,
             Groups = ToGroups(lineup.Groups), Upgrades = lineup.Upgrades,
             Description = lineup.Description, Stages = lineup.Stages?.Select(s => new LineupStageDto(
                 s.Name, s.FromRound, s.ToRound, s.Goals, s.Members.Select(ToMember).ToArray(), s.Equipment)
@@ -383,14 +432,16 @@ public sealed partial class HostApi
             ResetField();
             lock (_historyGate)
             {
+                _collections?.End(_activeRecord);
                 _activeRecord = null;
                 ClearEconomy();
             }
             _manualBans.Clear();
             _avatarBans.Clear();
             _banGroups.Clear();
-            Match = new("none", null, _covenants.Select(c => new CovenantState(_ids[c.Name], false)).ToArray(), [], null, [])
+            Match = new("none", null, _covenants.Select(c => new CovenantState(_ids[c.Name], false) { SelectionSource = null }).ToArray(), [], null, [])
                 { Solo = solo, AwaitingDetail = solo };
+            ResetStrategyAdvice();
             RecomputeTracking();
             Changed?.Invoke("match", Match);
             return Match;
@@ -422,9 +473,19 @@ public sealed partial class HostApi
 
     public async Task<object?> InvokeAsync(string method, JsonElement[] args)
     {
+        if (RecognitionError is { } error && method is ("rescan" or "startRosterScan" or "recognizeField" or "runActions" or "runPlacement"))
+            throw new RecognitionException(error);
         T Read<T>(int index) => args[index].Deserialize<T>(JsonOptions)!;
         switch (method)
         {
+            case "logUiError":
+                var text = args[0].GetString() ?? throw new ArgumentException("错误文本不能为空。");
+                ASPAssistant.Core.AppLogger.Error("UI", text[..Math.Min(text.Length, 4000)]);
+                return null;
+            case "currentProfile": return AssistantProfile.Current.Name;
+            case "listProfiles": return AssistantProfile.Current.List();
+            case "createProfile": AssistantProfile.Current.Named(args[0].GetString()).Create(false); return null;
+            case "launchProfile": AssistantProfile.Current.Launch(args[0].GetString()); return null;
             case "plazaLogin": return await PlazaLoginAsync();
             case "sklandGuide": return await SklandGuideAsync(args[0].GetString()!);
             case "sklandGuides": return await SklandGuidesAsync(Read<SklandGuideQuery>(0));
@@ -458,14 +519,22 @@ public sealed partial class HostApi
             case "emulatorInstances": return await Task.Run(() => ASPAssistant.Core.Services.GameConnectionService.DiscoverEmulatorDevices()
                 .Select(d => new EmulatorInstance(d.Kind, d.Serial, d.Name)).ToArray());
             case "match": return Match;
+            case "recommendOpeningStrategies": return RecommendOpeningStrategies(GetMatchState(), Read<string[]>(0));
             case "field": return Field;
             case "confirmField": ConfirmField(); return null;
             case "collections": return await CollectionsAsync();
             case "exportCollection": return await ExportCollectionAsync(Read<string>(0));
             case "clearCollections": await ClearCollectionsAsync(); return null;
+            case "runActions": return RunActions(Read<ASPAssistant.Core.Control.GameAction[]>(0), args.Length > 1 ? args[1].GetString() : null);
+            case "confirmStep": _control?.Confirm(Read<string>(0), Read<string>(1)); return null;
+            case "stopControl": StopControl("user"); return null;
+            case "controlJob": return _control?.Current;
+            case "controlApi": return ControlApiStatus();
+            case "runPlacement": return RunActions(PlacementMoves(Placement, Field), args.Length > 0 ? args[0].GetString() : null);
             case "recognizeField": return await RecognizeFieldAsync();
             case "placement": return Placement;
             case "board": return Board();
+            case "bossBoard": return BossBoard(Read<BossBoardQuery>(0));
             case "setFieldOperator": return SetFieldOperator(Read<FieldCell>(0), Read<string?>(1));
             case "addIncome": return AddIncome(Read<string>(0), Read<bool>(1));
             case "removeIncome": return RemoveIncome(Read<string>(0));

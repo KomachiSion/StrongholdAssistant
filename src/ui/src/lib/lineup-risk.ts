@@ -4,10 +4,19 @@ const priority = (m: LineupMember) => m.key ? 2 : m.recommended ? 1 : 0
 /** 成型阵容：任选组只在剩余候选不足 need 时计损失；可替代的禁用仅供提示。 */
 export function evaluateLineup(lineup: Pick<Lineup, 'members' | 'goals' | 'groups'>, match: Pick<MatchInfo, 'bannedOperators' | 'covenants' | 'source' | 'awaitingDetail' | 'bansScanned' | 'banGroups'>) {
   const banned = new Set(match.bannedOperators)
+  const inferredOnly = new Set<string>()
+  const confirmed = new Set<string>()
+  for (const { slots } of match.banGroups) {
+    for (const slot of slots) {
+      if (slot.name) (slot.inferred ? inferredOnly : confirmed).add(slot.name)
+    }
+  }
+  // 同一干员在另一个盟约已确认时，不再视为仅推测。
+  for (const name of confirmed) inferredOnly.delete(name)
   const unique = (ms: LineupMember[]) => [...new Map(ms.map(m => [m.name, m])).values()]
   const fixed = unique(lineup.members)
   const missing = fixed.filter(m => banned.has(m.name))
-  const groupWarnings: string[] = []
+  const groupWarnings: { text: string; severity: 'key' | 'recommended' | 'ordinary'; provisional: boolean }[] = []
   const substitutes: string[] = []
   let groupKeyLoss = 0, groupRecommendedLoss = 0, groupOtherLoss = 0
   for (const [i, g] of (lineup.groups ?? []).entries()) {
@@ -27,7 +36,11 @@ export function evaluateLineup(lineup: Pick<Lineup, 'members' | 'goals' | 'group
     groupRecommendedLoss += missingPriorities.filter(p => p === 1).length
     groupOtherLoss += missingPriorities.filter(p => p === 0).length
     const p = Math.max(0, ...missingPriorities)
-    groupWarnings.push(`组${i + 1}（${p === 2 ? '关键' : p === 1 ? '推荐' : '普通'}）：需${need}，剩${available.length}，缺${deficit}`)
+    groupWarnings.push({
+      text: `组${i + 1}（${p === 2 ? '关键' : p === 1 ? '推荐' : '普通'}）：需${need}，剩${available.length}，缺${deficit}`,
+      severity: p === 2 ? 'key' : p === 1 ? 'recommended' : 'ordinary',
+      provisional: members.some(m => banned.has(m.name) && inferredOnly.has(m.name)),
+    })
   }
   const keyBans = missing.filter(m => priority(m) === 2).map(m => m.name)
   const recommendedBans = missing.filter(m => priority(m) === 1).map(m => m.name)
@@ -40,7 +53,7 @@ export function evaluateLineup(lineup: Pick<Lineup, 'members' | 'goals' | 'group
   const uncertain = match.source === 'none' || !!match.awaitingDetail || !match.bansScanned || !match.banGroups.length
     || match.banGroups.some(g => !g.complete || g.slots.some(s => !s.name || s.inferred))
   const label = keyLoss ? '关键干员受限' : recommendedLoss ? '推荐干员受限' : affectedGoals.length ? '目标盟约受限' : otherLoss ? '普通成员受限' : '暂未发现禁用冲突'
-  return { keyBans, recommendedBans, otherBans, keyLoss, recommendedLoss, otherLoss, affectedGoals, hasKeys, uncertain, label, groupWarnings, substitutes }
+  return { keyBans, recommendedBans, otherBans, keyLoss, recommendedLoss, otherLoss, affectedGoals, hasKeys, uncertain, label, inferredOnly, groupWarnings, substitutes }
 }
 /** 字典序而非加权总和：关键 → 推荐 → 目标盟约 → 普通；人数不能抵消更重要的缺失。 */
 export function compareLineupRisk(a: ReturnType<typeof evaluateLineup>, b: ReturnType<typeof evaluateLineup>) {

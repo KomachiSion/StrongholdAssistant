@@ -354,6 +354,29 @@ public class BanCovenantReaderTests
         read.UnnamedAdditional.Should().BeEmpty();
     }
 
+    [Theory]
+    [InlineData("炎", 10)]
+    [InlineData("乌萨斯", 9)]
+    public async Task DuplicateNameReopensTheDisplacedSlot(string croppedName, int expectedCount)
+    {
+        var (coreNames, additionalNames) = LoadCovenantNames();
+        var core = Sample1Core();
+        // 第六格的偏心错读与第十格的正中读数同名，整行的候选数量仍是十。
+        var wrong = Text("乌萨斯", 5, CoreNameTop);
+        core[5] = wrong with { Box = (wrong.Box.X + 25, wrong.Box.Y, wrong.Box.W, wrong.Box.H) };
+        var ocr = new StubOcrEngine(core, Sample1Additional(), [new(croppedName, (5, 5, 40, 20))]);
+        var read = await BanCovenantReader.ReadAsync(ocr, new GarrisonOcrStrategy(),
+            LoadSample("ban-sample-1920x1080.png"), Width, Height, coreNames, additionalNames);
+
+        read.Core.Should().HaveCount(expectedCount).And.OnlyHaveUniqueItems(c => c.Name);
+        if (croppedName == "炎")
+        {
+            read.Core[5].Name.Should().Be("炎");
+            read.Core.Last().Name.Should().Be("乌萨斯");
+        }
+        else read.UnnamedCore.Should().ContainSingle();
+    }
+
     [Fact]
     public async Task SectionTitlesAndFragmentsAreNotMatchedAsCovenants()
     {
@@ -386,17 +409,43 @@ public class BanCovenantReaderTests
         fractions.Skip(5).Should().OnlyContain(f => f < 0.05);
     }
 
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    public async Task FullyCoveredIcons_KeepSlotsButDoNotGuessBanState(int covered)
+    {
+        var sample = LoadSample("ban-sample-1920x1080.png");
+        var slots = BanIconGrid.Detect(sample, Width, Height, .16, .40);
+        using var stream = new MemoryStream(sample);
+        using var bitmap = new System.Drawing.Bitmap(stream);
+        using (var graphics = System.Drawing.Graphics.FromImage(bitmap))
+        {
+            // 将一至两枚激活图标完全遮白；文字保留，不能据文字或白色亮区猜禁用。
+            foreach (var slot in slots.Skip(2).Take(covered))
+                graphics.FillRectangle(System.Drawing.Brushes.White,
+                    (int)slot.CenterX - 45, slot.Top - 2, 90, slot.Bottom - slot.Top + 4);
+        }
+        using var buffer = new MemoryStream();
+        bitmap.Save(buffer, System.Drawing.Imaging.ImageFormat.Png);
+        var (coreNames, additionalNames) = LoadCovenantNames();
+        var read = await BanCovenantReader.ReadAsync(new StubOcrEngine(Sample1Core(), Sample1Additional()),
+            new GarrisonOcrStrategy(), buffer.ToArray(), Width, Height, coreNames, additionalNames);
+        read.CoreSlots.Should().Be(10);
+        read.Core.Should().HaveCount(10 - covered);
+        read.UnnamedCore.Should().HaveCount(covered);
+    }
+
     /// <summary>
     /// Feeds pre-recorded OCR boxes. The two section bands are distinguished by their Y
     /// origin: the core band starts near the top, the additional band below the middle.
     /// </summary>
     private sealed class StubOcrEngine(
         IReadOnlyList<OcrTextResult> core,
-        IReadOnlyList<OcrTextResult> additional) : IOcrEngine
+        IReadOnlyList<OcrTextResult> additional, IReadOnlyList<OcrTextResult>? composite = null) : IOcrEngine
     {
         public Task<IReadOnlyList<OcrTextResult>> RecognizeRegionAsync(
             byte[] pngBytes, int x, int y, int width, int height) =>
-            Task.FromResult(y < 300 ? core : additional);
+            Task.FromResult(y == 0 && composite is not null ? composite : y < 300 ? core : additional);
 
         public Task<string?> FindCandidateInRegionAsync(
             byte[] pngBytes, int x, int y, int width, int height, IReadOnlyList<string> candidates) =>

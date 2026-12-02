@@ -48,10 +48,13 @@ public sealed class HostSettingsStore(string path)
         {
             PlacementGoal = json["placementGoal"]?.GetValue<string>() is "leak" or "layers" ? json["placementGoal"]!.GetValue<string>() : "balanced",
             GameThemeAuto = json["gameThemeAuto"]?.GetValue<bool>() ?? true,
+            MultiInstance = json["multiInstance"]?.GetValue<bool>() ?? false,
+            HideFromTaskbar = json["hideFromTaskbar"]?.GetValue<bool>() ?? false,
             Collect = json["collect"]?.GetValue<bool>() ?? false,
             // 场上自动识别暂时关掉（v1.2.4，用户 2026-11-16）：一拖人就重认、推荐位一直变，有人看不到开关老来问；
             // 设置里的入口也去掉了，只能点「识别」或按快捷键。旧设置里存的 true 一律不认
             FieldAuto = false,
+            Control = (json["control"]?.Deserialize<ControlSettings>(HostApi.JsonOptions) ?? new()).Local(),
             FieldHotkey = json["fieldHotkey"]?.GetValue<string>() ?? "Alt+F",
             RunAsAdmin = json["runAsAdmin"]?.GetValue<bool>() ?? true, // v1.0.5 起默认打开：玩家的游戏多是管理员身份，不同意授权就按普通身份运行
             UiSkin = uiSkin,
@@ -64,19 +67,23 @@ public sealed class HostSettingsStore(string path)
                 && weightValue.TryGetValue<string>(out var weight) && weight is ("normal" or "medium" or "bold") ? weight : "normal",
             PlazaNotices = json["plazaNotices"]?.GetValue<bool>() ?? true,
             Routes = RouteOverlaySettings.Load(json["routes"]),
+            ShopAdvice = json["shopAdvice"]?.GetValue<bool>() ?? false,
             OverlayLayers = json["overlayLayers"]?.Deserialize<OverlayLayerSettings>(HostApi.JsonOptions) ?? new(),
             MarkerStyles = MarkerStyles.Load(json["markerStyles"]),
             ShopScanSpeed = json["shopScanSpeed"] is JsonValue speedValue
                 && speedValue.TryGetValue<string>(out var speed) && speed is ("normal" or "fast") ? speed : "normal",
             UpdateSource = json["updateSource"]?.GetValue<string>() ?? "github",
             UpdateProxy = json["updateProxy"]?.GetValue<string>() ?? "",
+            AutoDownloadUpdate = json["autoDownloadUpdate"]?.GetValue<bool>() ?? true,
             MirrorChyanCdk = json["mirrorChyanCdk"]?.GetValue<string>() ?? "",
             GitHubToken = UnprotectSecret(json["githubToken"]?.GetValue<string>()),
             GitHubTokenExpiresAt = json["githubTokenExpiresAt"]?.GetValue<string>() ?? "",
             UiScale = JsonSerializer.SerializeToElement(json["uiScale"] ?? JsonValue.Create("auto")),
             AlwaysOnTop = json["alwaysOnTop"]?.GetValue<bool>() ?? false,
+            HideCaptureBorder = json["hideCaptureBorder"]?.GetValue<bool>() ?? false,
             GameSource = json["gameSource"]?.GetValue<string>() ?? "auto",
             EmulatorSerial = json["emulatorSerial"]?.GetValue<string>() ?? json["mumuSerial"]?.GetValue<string>() ?? "",
+            AdbAddress = json["adbAddress"]?.GetValue<string>() ?? "",
             FollowGame = json["followGame"]?.GetValue<bool>() ?? true,
             DockSide = json["dockSide"]?.GetValue<string>() ?? "auto",
             OverlaySide = json["overlaySide"]?.GetValue<string>() ?? "left",
@@ -115,6 +122,12 @@ public sealed class HostSettingsStore(string path)
             throw new ArgumentException("站位目标无效。");
         ValidateSides(settings);
         if (settings.Routes is null) throw new ArgumentException("敌人路线设置无效。");
+        var address = settings.AdbAddress;
+        if (address != "" && (address is null ||
+            !(System.Text.RegularExpressions.Regex.IsMatch(address, @"\Aemulator-[0-9]+\z") ||
+              System.Text.RegularExpressions.Regex.IsMatch(address, @"\A[\w.-]+:[0-9]{1,5}\z")
+              && int.TryParse(address[(address.LastIndexOf(':') + 1)..], out var port) && port is >= 1 and <= 65535)))
+            throw new ArgumentException("ADB 地址格式不对。");
         settings.Routes.Validate();
         if (settings.OverlayLayers is null) throw new ArgumentException("覆盖层设置无效。");
         if (settings.ShopScanSpeed is not ("normal" or "fast"))

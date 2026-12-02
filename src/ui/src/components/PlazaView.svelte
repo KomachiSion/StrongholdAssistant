@@ -6,6 +6,7 @@
   import LineupCard from './LineupCard.svelte'
   import Icon from './Icon.svelte'
   import BondIcon from './BondIcon.svelte'
+  import { currentGameVersion } from '../lib/share-version'
   import BondPick from './BondPick.svelte'
   import StrategyGrid from './StrategyGrid.svelte'
   import { asset } from '../lib/assets'
@@ -290,6 +291,8 @@
       >
         <LineupCard lineup={postToLineup(p)} menu={() => plazaPostMenu(p)} ontitle={() => (plaza.viewing = p)}>
           {#snippet sub()}
+            <!-- 旧游戏版本的帖子（431）放在作者前面：这一行放不下时截掉的是后面的数字，不是标记 -->
+            {#if p.current && p.gameVersion && p.gameVersion !== currentGameVersion}<span class="ver" title="按 {p.gameVersion} 的数据搭的，照常能导入；详情里看哪些干员在新版本变了">旧版 {p.gameVersion}</span>{/if}
             <button class="by" title="只看 {p.author.nickname} 发的阵容" onclick={() => (f.author = p.author)}>{p.author.nickname}</button>
             <span class="num"><Icon name={p.liked ? 'heartFill' : 'heart'} size={11} />{p.likes}</span>
             <span class="num"><Icon name="download" size={11} />{p.imports}</span>
@@ -635,6 +638,13 @@
     font-family: var(--font-term);
     font-size: var(--fs-sm);
     color: var(--fg-4);
+  }
+  .ver {
+    margin-right: 6px;
+    font-size: var(--fs-xs);
+    padding: 0 4px;
+    color: var(--gold);
+    box-shadow: inset 0 0 0 1px rgb(var(--gold-rgb) / 0.6);
   }
   .feat {
     font-size: var(--fs-xs);

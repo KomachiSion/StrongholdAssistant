@@ -15,14 +15,15 @@ public partial class MainWindow
 {
     private readonly WindowTrackerService _tracker;
     private readonly ScreenCaptureService _capture = new();
+    private readonly CaptureWindowCloak _captureCloak = new();
     internal object ReadDiagnosticCapture() => new
     {
         method = _capture.Connection.WindowCapture.Method,
         lastFallbackReason = _capture.Connection.WindowCapture.LastFallbackReason
     };
-    private MaaOcrEngine _ocr = null!;
-    private MaaBanIconMatcher _iconMatcher = null!;
-    private OcrScannerService _scanner = null!;
+    private MaaOcrEngine? _ocr;
+    private MaaBanIconMatcher? _iconMatcher;
+    private OcrScannerService? _scanner;
     private DockSettings _dock = new(380, null);
     private readonly OverlayWindow _overlay = new();
     private IReadOnlyList<ShopItem> _shopItems = [];
@@ -32,6 +33,7 @@ public partial class MainWindow
     private bool _overlayMode;
     private string _side = "right";
     private bool _collapsed;
+    private bool _stripAtClientRight;
     private double? _collapseUpHeight;
     private double _expandedWidth;
     private double _expandedHeight;
@@ -80,7 +82,14 @@ public partial class MainWindow
         // 识别事件只会在 InitializeGameAsync 完成后出现，那时 _scanner 已就绪
         _api.Changed += (name, value) =>
         {
-            if (value is ScanStatus status)
+            if (name is "controlJob" or "shopAdvice")
+            {
+                // 执行线程发布不可变快照；停止键和 UI 查询都不能等待 UI 线程回调。
+                Dispatcher.BeginInvoke(() => Browser.CoreWebView2.PostWebMessageAsJson(
+                    JsonSerializer.Serialize(new { @event = name, data = value }, HostApi.JsonOptions)));
+                return;
+            }
+            if (value is ScanStatus status && _scanner is not null)
             {
                 _scanner.SetBanScreenDetectionPaused(status.Busy || _closing);
                 if (status.Ok == true) _scanner.MarkInformationRecorded();
@@ -113,10 +122,32 @@ public partial class MainWindow
     // OCR 加载和预热较慢，放在界面开始加载之后
     private async Task InitializeGameAsync()
     {
-        var data = Path.Combine(AppContext.BaseDirectory, "data");
-        _ocr = await Task.Run(() => new MaaOcrEngine(data));
-        await _ocr.WarmUpAsync();
-        _iconMatcher = new MaaBanIconMatcher(data);
+        var data = Path.Combine(ASPAssistant.Core.PackageLayout.Root, "data");
+        _api.InitializeBoardRoutes(data);
+        try
+        {
+            _ocr = await Task.Run(() => new MaaOcrEngine(data));
+            await _ocr.WarmUpAsync();
+            var matcherLoad = System.Diagnostics.Stopwatch.StartNew();
+            _iconMatcher = await Task.Run(() => new MaaBanIconMatcher(data));
+            ASPAssistant.Core.AppLogger.Info("MaaBanIconMatcher", $"初始化完成，耗时 {matcherLoad.ElapsedMilliseconds} ms");
+        }
+        catch (Exception ex)
+        {
+            var controller = Path.Combine(AppContext.BaseDirectory, "runtimes", "win-x64", "native", "MaaCustomControlUnit.dll");
+            _api.RecognitionError = ex.GetBaseException() switch
+            {
+                DllNotFoundException or BadImageFormatException =>
+                    "识别功能用不了：助手的识别组件加载不起来。重新装一次完整安装包；还不行，装一下微软的 Visual C++ 运行库（x64）。",
+                MaaFramework.Binding.MaaJobStatusException job when job.Message.Contains("NullController") =>
+                    "识别功能用不了：识别组件 MaaCustomControlUnit.dll 不见了，多半是被杀毒软件隔离了。在杀毒软件里把它恢复并加信任，或者重新装一次完整安装包。",
+                _ => "识别功能用不了：识别组件没能启动。重启助手试试，还不行就导出诊断包发到群里。"
+            };
+            ASPAssistant.Core.AppLogger.Error("OCR",
+                $"{_api.RecognitionError} 资源目录={data}；控制器组件={controller}；文件存在={File.Exists(controller)}", ex);
+            PublishRecognitionError();
+            return;
+        }
         var scanOcr = new DiagnosticOcrEngine(_ocr);
         _scanner = new OcrScannerService(_capture, new GarrisonOcrStrategy(), _api.CreateShopReader(scanOcr),
             scanOcr, new ASPAssistant.Core.GameState.GameState(),
@@ -134,6 +165,7 @@ public partial class MainWindow
             var generation = _scanner.ShopGeneration;
             // 卡槽变了立即移除（093）；淡出照常播（150 ms，从移除那一刻开始，不拖慢移除）
             bool removing = _scanner.RemovingChangedShopItems;
+            if (removing) _api.LeaveAdviceShop();
             var capturedAt = _scanner.ChangedShopCapturedAt;
             Dispatcher.BeginInvoke(() =>
             {
@@ -152,10 +184,13 @@ public partial class MainWindow
         });
         _scanner.EconomyRead += reading => Dispatcher.Invoke(() => _api.ObserveEconomy(reading));
         _scanner.ThemeDetected += reading => Dispatcher.Invoke(() => _api.ObserveTheme(reading));
-        _api.InitializeBoardRoutes(data);
         _api.InitializeField(data, scanOcr);
         _api.InitializeMatchReading(data, scanOcr);
+        _scanner.ObserveOtherTurn = _api.ObserveOtherTurn;
+        _scanner.ObserveAdaptFrameAsync = _api.ObserveAdaptFrameAsync;
+        _scanner.HudObscured = () => _api.CoverMatchHud();
         _scanner.ObserveMatchFrameAsync = _api.ObserveMatchFrameAsync;
+        _scanner.ObserveEnemyFrameAsync = _api.ObserveEnemyFrameAsync;
         _scanner.EnemyPanelSeen += _api.CountEnemyPanel;
         // 敌人面板探针：侧栏盖着面板那一块时不截
         var sidebar = new WindowInteropHelper(this).EnsureHandle();
@@ -167,10 +202,12 @@ public partial class MainWindow
             return new System.Drawing.RectangleF((point.X - viewport.Left - 8f) / viewport.Width,
                 (point.Y - viewport.Top - 8f) / viewport.Height, 48f / viewport.Width, 64f / viewport.Height);
         };
-        _scanner.ObserveFieldAsync = _api.ObserveFieldAsync;
+        _scanner.ObserveFieldAsync = (frame, at, economy, main, visible, shop) =>
+            _api.ObserveFieldAsync(frame, at, economy, main, visible, shop, !_scanner.BoardDetailVisible);
         void ConfigureCollection()
         {
             _scanner.CollectionFrame = _api.Settings.Collect ? _api.ObserveCollectionFrame : null;
+            _scanner.CollectionEnemyPanel = _api.Settings.Collect ? _api.CollectEnemyPanel : null;
             _scanner.CollectionScanCompleted = _api.Settings.Collect ? _api.CompleteCollectionScan : null;
             _capture.NativeFrame = _api.Settings.Collect ? _api.ObserveCollectionNative : null;
             _capture.NativeFrameRequested = () => _api.NeedsCollectionRaw;
@@ -188,10 +225,13 @@ public partial class MainWindow
                 dpi = state.Window == 0 ? 96 : User32.GetWindowDpiScale(state.Window) * 96 };
         };
         // 和开局识别同一个截图方法：点助手里的「识别」时前台是助手，也能截；侧栏挡着游戏时先藏一下（v1.0.2 玩家反馈）
+        _api.InitializeControl(_capture, _scanner, _ocr, data);
         _api.ReadCurrentField = () => _scanner.ReadCurrentFieldAsync(CaptureInformationScreenAsync, _api.RecognizeFieldFrameAsync);
         _scanner.BoardRoutesRequested = () => _api.BoardRoutesEnabled;
         _scanner.BoardFrameReady += (frame, reading) =>
         {
+            if (frame == null || !_scanner.BoardMainScreenVisible || !_scanner.BoardShopVisible
+                || _scanner.BoardDetailVisible || reading is not { IsRest: true }) _api.LeaveAdviceShop();
             var upgradeButton = frame is not null && _scanner.BoardMainScreenVisible
                 && _scanner.BoardShopVisible && !_scanner.BoardDetailVisible
                 && reading is { IsRest: true } ? reading.UpgradeButton : null;
@@ -253,13 +293,21 @@ public partial class MainWindow
         _scanner.DetailScreenDetected += () => _automaticScan = Dispatcher.InvokeAsync(RecordDetailAutomaticallyAsync).Task.Unwrap();
     }
 
+    private void PublishRecognitionError()
+    {
+        if (_uiReady && _api.RecognitionError is { } message)
+            Browser.CoreWebView2.PostWebMessageAsJson(JsonSerializer.Serialize(
+                new { @event = "scan", data = new ScanStatus(false, message, false) }, HostApi.JsonOptions));
+    }
+
     // 跟随定位不等待 OCR 预热；首次发现和后续移动共用 UpdateGame。
     private void InitializeGameTracking()
     {
-        _capture.Connection.Configure(_api.Settings.GameSource, _api.Settings.EmulatorSerial);
+        _capture.Connection.Configure(_api.Settings.GameSource, _api.Settings.EmulatorSerial, _api.Settings.AdbAddress, _api.Settings.HideCaptureBorder);
         _capture.Connection.Changed += _ =>
         {
             _scanner?.InvalidateShop();
+            _api.LeaveAdviceShop();
             Dispatcher.BeginInvoke(PublishConnection);
         };
         _tracker.GameWindowMoved += rect => Dispatcher.BeginInvoke(() => UpdateGame(rect));
@@ -267,8 +315,10 @@ public partial class MainWindow
         _tracker.GameWindowLost += () => Dispatcher.BeginInvoke(() =>
         {
             _scanner?.InvalidateShop();
+            _api.LeaveAdviceShop();
             _lastGameRect = null;
             _lastClientRect = null;
+            _stripAtClientRight = false;
             _overlayMode = false;
             ApplyScale(null);
             _shopItems = [];
@@ -286,7 +336,12 @@ public partial class MainWindow
         });
         _tracker.GameWindowMinimizedChanged += minimized => Dispatcher.BeginInvoke(() =>
         {
-            if (!_workbench && _api.Settings.FollowGame) WindowState = minimized ? WindowState.Minimized : WindowState.Normal;
+            if (!_closing && !_workbench && _api.Settings.FollowGame)
+            {
+                if (minimized) MinimizeAssistant();
+                else if (_hiddenByMinimize) ShowAfterMinimize();
+                else WindowState = WindowState.Normal;
+            }
             if (minimized) _overlay.Hide();
             if (!minimized && _tracker.CurrentGameRect is { } rect) UpdateGame(rect);
         });
@@ -318,42 +373,29 @@ public partial class MainWindow
         if (_closing) return null;
         var windowFrame = await Task.Run(() => _capture.CaptureWindowScreen());
         if (windowFrame is not null) return windowFrame;
-        var before = await Dispatcher.InvokeAsync(() =>
+        return await Dispatcher.InvokeAsync(CaptureInformationBitBltAsync).Task.Unwrap();
+    }
+
+    private async Task<byte[]?> CaptureInformationBitBltAsync()
+    {
+        var game = _tracker.CurrentGameWindowHandle;
+        var sidebar = new WindowInteropHelper(this).Handle;
+        var foreground = User32.GetForegroundWindow();
+        if (_closing || game == IntPtr.Zero || User32.IsIconic(game)
+            || foreground != game && foreground != sidebar) return null;
+        var client = User32.GetClientRectScreen(game);
+        if (client is null) return null;
+
+        Task<byte[]?> Capture() => Task.Run(() => _capture.CaptureBitBltScreen(sidebar));
+        if (!IsVisible || !WindowGeometry.ShouldHideForCapture(User32.ReadWindowRect(sidebar), client.Value, _collapsed))
+            return await Capture();
+
+        return await _captureCloak.CaptureAsync(sidebar, async () =>
         {
-            var game = _tracker.CurrentGameWindowHandle;
-            var foreground = User32.GetForegroundWindow();
-            if (_closing || game == IntPtr.Zero || User32.IsIconic(game)
-                || foreground != game && foreground != new WindowInteropHelper(this).Handle)
-                return (Allowed: false, Hidden: false, Sidebar: IntPtr.Zero);
-            var sidebar = new WindowInteropHelper(this).Handle;
-            var client = User32.GetClientRectScreen(game);
-            if (client is null) return (Allowed: false, Hidden: false, Sidebar: sidebar);
-            bool hide = IsVisible && WindowGeometry.ShouldHideForCapture(
-                User32.ReadWindowRect(sidebar), client.Value, _collapsed);
-            if (hide)
-            {
-                Hide();
-                User32.SetForegroundWindow(game);
-            }
-            return (Allowed: true, Hidden: hide, Sidebar: sidebar);
+            User32.SetForegroundWindow(game);
+            await Task.Delay(150);
+            return await Capture();
         });
-        if (!before.Allowed) return null;
-        try
-        {
-            if (before.Hidden) await Task.Delay(150);
-            return await Task.Run(() => _capture.CaptureBitBltScreen(before.Sidebar));
-        }
-        finally
-        {
-            await Dispatcher.InvokeAsync(() =>
-            {
-                if (!before.Hidden || _closing) return;
-                var activated = ShowActivated;
-                ShowActivated = false;
-                Show();
-                ShowActivated = activated;
-            });
-        }
     }
 
     private void UpdateGame(RECT game)
@@ -379,35 +421,27 @@ public partial class MainWindow
         var hwnd = new WindowInteropHelper(this).Handle;
         var current = User32.ReadWindowRect(hwnd);
         var scale = User32.GetWindowDpiScale(hwnd);
-        var gameMonitor = User32.GetMonitorGeometry(game.Right - 1, game.Top + game.Height / 2);
+        var gameMonitor = WindowGeometry.GameMonitor(client.Value, User32.GetMonitorGeometry);
+        var fullscreen = WindowGeometry.IsFullscreen(game, gameMonitor.Bounds);
         var desiredScale = WindowGeometry.UiScale(_api.Settings.ScaleValue, client.Value.Height, scale);
         var selection = WindowGeometry.SelectSide(game, gameMonitor.WorkArea, scale,
-            _dock.Width * desiredScale, _tracker.IsFullscreen, _api.Settings.DockSide, _api.Settings.OverlaySide);
+            _dock.Width * desiredScale, fullscreen, _api.Settings.DockSide, _api.Settings.OverlaySide);
         var offset = selection.Overlay ? null : selection.Side == "left" ? _dock.FollowLeftOffsetDip : _dock.FollowOffsetDip;
         var origin = selection.Side == "left" ? game.Left - _dock.Width * desiredScale * scale : game.Right;
         var monitor = offset is null
-            ? User32.GetMonitorGeometry(game.Right - 1, game.Top + game.Height / 2)
+            ? gameMonitor
             : User32.GetMonitorGeometry(
                 (int)Math.Clamp(origin + offset.X * scale + current.Width / 2, int.MinValue, int.MaxValue),
                 (int)Math.Clamp(game.Top + offset.Y * scale + current.Height / 2, int.MinValue, int.MaxValue));
-        var centerX = current.Left + current.Width / 2;
-        var centerY = current.Top + current.Height / 2;
-        if (centerX < monitor.Bounds.Left || centerX >= monitor.Bounds.Right
-            || centerY < monitor.Bounds.Top || centerY >= monitor.Bounds.Bottom)
-        {
-            var left = monitor.Bounds.Left + (monitor.Bounds.Width - current.Width) / 2;
-            var top = monitor.Bounds.Top + (monitor.Bounds.Height - current.Height) / 2;
-            User32.SetWindowBounds(hwnd, new RECT
-                { Left = left, Top = top, Right = left + current.Width, Bottom = top + current.Height });
-        }
+        if (WindowGeometry.MoveToMonitor(current, monitor.Bounds) is { } moved)
+            User32.SetWindowBounds(hwnd, moved);
         scale = User32.GetWindowDpiScale(hwnd);
         _uiScale = WindowGeometry.UiScale(_api.Settings.ScaleValue, client.Value.Height, scale);
         (_overlayMode, _side) = WindowGeometry.SelectSide(game, gameMonitor.WorkArea, scale,
-            _dock.Width * _uiScale, _tracker.IsFullscreen, _api.Settings.DockSide, _api.Settings.OverlaySide);
+            _dock.Width * _uiScale, fullscreen, _api.Settings.DockSide, _api.Settings.OverlaySide);
         offset = _side == "left" ? _dock.FollowLeftOffsetDip : _dock.FollowOffsetDip;
         // 跟随位置和尺寸只在下方统一应用，避免先写旧的展开宽度再写停靠宽度。
         ApplyScale(client.Value.Height, updateWindowSize: false);
-        PublishConnection();
         var expandedWidth = _dock.Width * _uiScale;
         var target = _overlayMode
             ? WindowGeometry.OverlayBounds(client.Value, scale, expandedWidth,
@@ -415,11 +449,52 @@ public partial class MainWindow
             : offset is null
             ? WindowGeometry.SidePanelBounds(game, gameMonitor.WorkArea, scale, expandedWidth, _dock.FollowHeightDip, false, _side)
             : WindowGeometry.FollowBounds(game, monitor.WorkArea, scale, expandedWidth, _dock.FollowHeightDip, false, offset, _side);
+        // 手动拖进游戏右侧的面板仍可能保存为左覆盖或外侧停靠。
+        _stripAtClientRight = _collapsed && _collapseUpHeight == null
+            && ((_overlayMode && _side == "right") || WindowGeometry.IsInsideRightHalf(target, client.Value));
+        if (_stripAtClientRight && target.Right != client.Value.Right)
+        {
+            target.Left = client.Value.Right - target.Width;
+            target.Right = client.Value.Right;
+            // 只改展开位置的横坐标。纵向保留用户的原始 DIP 偏移，不再次吸附。
+            if (_overlayMode)
+            {
+                var saved = _side == "right" ? _dock.OverlayRightOffsetDip : _dock.OverlayOffsetDip;
+                var aligned = new SidePanelOffset(_side == "right" ? 0 : (target.Left - client.Value.Left) / scale,
+                    saved?.Y ?? client.Value.Height * .15 / scale);
+                _dock = _side == "right" ? _dock with { OverlayRightOffsetDip = aligned } : _dock with { OverlayOffsetDip = aligned };
+            }
+            else
+            {
+                var x = (_side == "left" ? target.Right - game.Left : target.Left - game.Right) / scale;
+                var aligned = new SidePanelOffset(x, offset?.Y ?? 0);
+                _dock = _side == "left" ? _dock with { FollowLeftOffsetDip = aligned } : _dock with { FollowOffsetDip = aligned };
+            }
+        }
         if (_collapsed)
             target = WindowGeometry.CollapseBounds(target, (int)Math.Round(48 * _uiScale * scale),
                 _collapseUpHeight is { } height ? (int)Math.Round(height * _uiScale * scale) : null,
-                WindowGeometry.AnchorsRight(_overlayMode, _side));
+                _stripAtClientRight || WindowGeometry.AnchorsRight(_overlayMode, _side));
         User32.SetWindowBounds(hwnd, target);
+        PublishConnection();
+    }
+
+    private void RememberFollowOffset(RECT rect, RECT client, RECT game, double scale)
+    {
+        var expandedWidth = _dock.Width * _uiScale;
+        if (_overlayMode)
+        {
+            var offset = WindowGeometry.SnapOverlayOffset(new SidePanelOffset(
+                (_side == "right" ? rect.Right - client.Right : rect.Left - client.Left) / scale,
+                (rect.Top - client.Top) / scale), client, scale, expandedWidth, _side);
+            _dock = _side == "right" ? _dock with { OverlayRightOffsetDip = offset } : _dock with { OverlayOffsetDip = offset };
+        }
+        else
+        {
+            var placement = new SidePanelPlacement(rect.Left, rect.Top, rect.Width / scale, rect.Height / scale);
+            var offset = WindowGeometry.SnapOffset(WindowGeometry.CaptureFollowOffset(game, placement, scale, _side));
+            _dock = _side == "left" ? _dock with { FollowLeftOffsetDip = offset } : _dock with { FollowOffsetDip = offset };
+        }
     }
 
     private IntPtr OnWindowMessage(IntPtr hwnd, int message, IntPtr wParam, IntPtr lParam, ref bool handled)
@@ -454,22 +529,16 @@ public partial class MainWindow
             var placement = new SidePanelPlacement(rect.Left, rect.Top, rect.Width / scale, rect.Height / scale);
             if (!_collapsed) _dock = _dock.WithWidth(placement.WidthDip / _uiScale);
             if (!_api.Settings.FollowGame) RememberFreeBounds();
-            else if (_overlayMode && _lastClientRect is { } client)
+            else if (_lastClientRect is { } client && _lastGameRect is { } game)
             {
                 if (!_collapsed && _resizingHeight)
-                    _dock = _dock with { OverlayHeightDip = WindowGeometry.SnapHeight(placement.HeightDip,
-                        WindowGeometry.OverlayBounds(client, scale, _dock.Width * _uiScale, null, _side).Height / scale) };
-                var offset = WindowGeometry.SnapOverlayOffset(new SidePanelOffset(
-                    (_side == "right" ? rect.Right - client.Right : rect.Left - client.Left) / scale,
-                    (rect.Top - client.Top) / scale), client, scale, _dock.Width * _uiScale, _side);
-                _dock = _side == "right" ? _dock with { OverlayRightOffsetDip = offset } : _dock with { OverlayOffsetDip = offset };
-            }
-            else if (_lastGameRect is { } game)
-            {
-                if (!_collapsed && _resizingHeight)
-                    _dock = _dock with { FollowHeightDip = WindowGeometry.SnapHeight(placement.HeightDip, game.Height / scale) };
-                var offset = WindowGeometry.SnapOffset(WindowGeometry.CaptureFollowOffset(game, placement, scale, _side));
-                _dock = _side == "left" ? _dock with { FollowLeftOffsetDip = offset } : _dock with { FollowOffsetDip = offset };
+                    _dock = _overlayMode
+                        ? _dock with { OverlayHeightDip = WindowGeometry.SnapHeight(placement.HeightDip,
+                            WindowGeometry.OverlayBounds(client, scale, _dock.Width * _uiScale, null, _side).Height / scale) }
+                        : _dock with { FollowHeightDip = WindowGeometry.SnapHeight(placement.HeightDip, game.Height / scale) };
+                if (_stripAtClientRight)
+                    rect.Left = rect.Right - (int)Math.Round(_dock.Width * _uiScale * scale);
+                RememberFollowOffset(rect, client, game, scale);
             }
             _api.SettingsStore.SaveDock(_dock);
             if (_api.Settings.FollowGame && _lastGameRect is { } currentGame) UpdateGame(currentGame);
@@ -555,25 +624,39 @@ public partial class MainWindow
             UpdateGame(game);
             return;
         }
+        var hwnd = new WindowInteropHelper(this).Handle;
+        var bounds = User32.ReadWindowRect(hwnd);
+        var alignRight = _lastClientRect is { } client && WindowGeometry.IsInsideRightHalf(bounds, client)
+            && (collapsed && upHeight == null || _stripAtClientRight);
+        _stripAtClientRight = alignRight && collapsed && upHeight == null;
         ApplyScale(_lastClientRect?.Height);
         (Width, Height) = WindowGeometry.CollapsedSize(_expandedWidth, _expandedHeight, _uiScale, collapsed, upHeight);
+        if (alignRight)
+            Left += (_lastClientRect!.Value.Right - bounds.Left) / User32.GetWindowDpiScale(hwnd) - Width;
     }
 
     private void RememberFreeBounds()
     {
-        _dock = _dock with { FreeBounds = new(Left, Top,
+        _dock = _dock with { FreeBounds = new(_stripAtClientRight ? Left + Width - _expandedWidth : Left, Top,
             _collapsed ? _expandedWidth : Width, _collapsed ? _expandedHeight : Height) };
     }
 
     private async Task RefreshSettingsAsync(bool followedBefore)
     {
+        var showInTaskbar = !_api.Settings.HideFromTaskbar;
+        if (ShowInTaskbar != showInTaskbar)
+        {
+            // WPF 切换 ShowInTaskbar 会重新向外壳显示窗口，先同步 Alt+Tab 样式。
+            SetToolWindow(!showInTaskbar);
+            ShowInTaskbar = showInTaskbar;
+        }
         _refreshKey = HotkeyParser.Parse(_api.Settings.RefreshKey);
         RefreshRouteHotkey(_api.Connection.GameElevated == true);
         if (_connectGame)
         {
             await Task.Run(() =>
             {
-                if (_capture.Connection.Configure(_api.Settings.GameSource, _api.Settings.EmulatorSerial))
+                if (_capture.Connection.Configure(_api.Settings.GameSource, _api.Settings.EmulatorSerial, _api.Settings.AdbAddress, _api.Settings.HideCaptureBorder))
                     _capture.Connection.FindGameWindow();
             });
         }
@@ -592,6 +675,7 @@ public partial class MainWindow
         if (_closing || !_connectGame) return;
         var state = _capture.Connection.State;
         var viewport = _capture.Connection.GetViewport(state.Window);
+        if (state.Source == "pc" && User32.IsIconic(state.Window)) _api.StopControl("lost");
         bool connected = state.Source == "pc" ? viewport is not null
             : _capture.Connection.IsAdb && state.Width > 0 && state.Problem is null;
         string? resolution = !connected ? null : _capture.Connection.IsAdb
@@ -599,8 +683,8 @@ public partial class MainWindow
         bool? gameElevated = connected ? state.Source == "pc" && ProcessElevation.ForWindow(state.Window) : null;
         RefreshRouteHotkey(gameElevated == true);
         _api.UpdateConnection(new(connected ? "connected" : "searching", resolution,
-            connected ? _tracker.IsFullscreen : null, connected && _overlayMode,
-            connected ? state.Source : null, state.Problem, connected ? _side : null, gameElevated));
+            connected ? _tracker.IsFullscreen : null, connected && (_overlayMode || _stripAtClientRight),
+            connected ? state.Source : null, state.Problem, connected ? (_stripAtClientRight ? "right" : _side) : null, gameElevated));
     }
 
     protected override async void OnClosing(CancelEventArgs e)
@@ -610,6 +694,8 @@ public partial class MainWindow
         e.Cancel = true;
         if (_closing) return;
         _closing = true;
+        _api?.CloseLocalApi();
+        if (_api is not null) await _api.StopControlAsync();
         _keyboardHook?.Dispose();
         if (_api is not null)
         {
@@ -627,8 +713,11 @@ public partial class MainWindow
         _overlay.Hide();
         await _initialization;
         _tracker.Stop();
-        _scanner.SetBanScreenDetectionPaused(true);
-        await _scanner.WaitForIdleAsync();
+        if (_scanner is not null)
+        {
+            _scanner.SetBanScreenDetectionPaused(true);
+            await _scanner.WaitForIdleAsync();
+        }
         await _automaticScan;
         await _api!.WaitForRecordingAsync();
         await _api.FinishCollectionsAsync();

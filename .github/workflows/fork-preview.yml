@@ -1,15 +1,15 @@
 name: Fork Windows preview
 on:
   push:
-    branches: [trial/key-ban-v1.2.7]
+    branches: [trial/key-ban-v1.3.12]
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   windows-preview:
     if: github.repository == 'KomachiSion/StrongholdAssistant'
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,20 +23,10 @@ jobs:
       - run: npm --prefix src/ui run check
       - run: npm --prefix src/ui run build
       - run: dotnet test src/StrongholdAssistant.Tests -c Release
-      - name: Package and startup smoke test
+      - name: Package and exercise native OCR on Windows
         shell: pwsh
         run: ./scripts/build-fork-preview.ps1
       - uses: actions/upload-artifact@v4
         with:
           name: windows-preview
           path: out/fork-release/*
-      - name: Publish fork-only prerelease
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          $tag = 'v1.2.7-keyban.1'
-          gh release view $tag --repo $env:GITHUB_REPOSITORY 2>$null
-          if ($LASTEXITCODE -eq 0) { throw 'Release already exists; refusing to overwrite a published preview' }
-          gh release create $tag --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --prerelease --title 'v1.2.7-keyban.1 · 关键干员推荐试用版' --notes-file docs/key-ban-risk.md out/fork-release/*
-          if ($LASTEXITCODE -ne 0) { throw 'Release upload failed' }

@@ -1,7 +1,7 @@
 {
  "_modificationNotice": "Generated for ASP Assistant Arknights; see NOTICE.",
  "_notice": "由 build_operator_profiles.py 从 ArknightsGameData 生成；角色标签供规划器使用，可在脚本 OVERRIDES 中手工修正；攻击范围见 ranges（不含天赋和模组带来的范围变化）。",
- "season": "act3autochess/V3_1",
+ "season": "act3autochess/V3_1_1",
  "operators": {
   "Mechanist": {
    "profession": "重装",
@@ -826,6 +826,17 @@
     "perRound": 3,
     "temporary": false
    },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "维多利亚",
+     "奥术"
+    ],
+    "amount": 6,
+    "cap": null,
+    "perRound": 6,
+    "temporary": false
+   },
    "consumes": [],
    "defaultModule": "uniequip_002_christ",
    "skills": {
@@ -1162,6 +1173,19 @@
      "scope": "around"
     }
    },
+   "eliteStack": {
+    "kind": "amplifier",
+    "covenants": [],
+    "amount": 0,
+    "cap": null,
+    "perRound": 0,
+    "temporary": false,
+    "amplify": {
+     "type": "capPercent",
+     "value": 0.6,
+     "scope": "around"
+    }
+   },
    "consumes": [],
    "defaultModule": "uniequip_002_monstr",
    "skills": {
@@ -1429,19 +1453,19 @@
    "blockCount": 1,
    "skillIndex": 0,
    "normalSkill": {
-    "name": "“书我所书”",
-    "description": "自身攻击速度+30，溅射范围扩大",
-    "spCost": 44,
-    "initSp": 15,
-    "duration": 25.0,
+    "name": "“为我所为”",
+    "description": "自身攻击速度+35，所有【术师】干员攻击力+20%",
+    "spCost": 53,
+    "initSp": 13,
+    "duration": 30.0,
     "spType": "自动回复"
    },
    "eliteSkill": {
-    "name": "“书我所书”",
-    "description": "自身攻击速度+40，溅射范围扩大",
-    "spCost": 40,
+    "name": "“为我所为”",
+    "description": "自身攻击速度+50，所有【术师】干员攻击力+25%",
+    "spCost": 50,
     "initSp": 16,
-    "duration": 25.0,
+    "duration": 30.0,
     "spType": "自动回复"
    },
    "normalRange": {
@@ -1453,122 +1477,42 @@
     "skill": null
    },
    "normalStats": {
-    "atk": 756,
-    "hp": 1372,
-    "def": 94,
+    "atk": 706,
+    "hp": 1290,
+    "def": 107,
     "res": 20.0,
     "interval": 2.9,
     "aspd": 100,
     "block": 1,
     "level": 1,
     "phase": 2,
-    "dps": 261,
-    "skillFactor": 1.107,
-    "skillGain": 1.3,
+    "dps": 243,
+    "skillFactor": 1.069,
+    "skillGain": 1.62,
     "talents": [
      {
       "pot": 0,
-      "resIgnore": 12.0,
-      "auras": [
-       {
-        "scope": "members",
-        "members": [
-         "Miss.Christine",
-         "Pith",
-         "伊芙利特",
-         "刻俄柏",
-         "卡涅利安",
-         "卡达",
-         "圣聆初雪",
-         "复奏",
-         "夕",
-         "妮芙",
-         "寒檀",
-         "异客",
-         "折光",
-         "星源",
-         "林",
-         "死芒",
-         "深靛",
-         "澄闪",
-         "烛煌",
-         "玛露西尔",
-         "真言",
-         "维伊",
-         "耶拉",
-         "至简",
-         "艾雅法拉",
-         "荒芜拉普兰德",
-         "莫斯提马",
-         "谬因",
-         "逻各斯",
-         "阿米娅",
-         "霍尔海雅",
-         "黑键"
-        ],
-        "atk": 0.1
-       }
-      ]
+      "resIgnore": 20.0
      }
     ]
    },
    "eliteStats": {
-    "atk": 851,
-    "hp": 1629,
-    "def": 106,
+    "atk": 792,
+    "hp": 1563,
+    "def": 123,
     "res": 20.0,
     "interval": 2.9,
     "aspd": 100,
     "block": 1,
     "level": 60,
     "phase": 2,
-    "dps": 293,
-    "skillFactor": 1.187,
-    "skillGain": 1.4,
+    "dps": 273,
+    "skillFactor": 1.214,
+    "skillGain": 1.875,
     "talents": [
      {
       "pot": 0,
-      "resIgnore": 12.0,
-      "auras": [
-       {
-        "scope": "members",
-        "members": [
-         "Miss.Christine",
-         "Pith",
-         "伊芙利特",
-         "刻俄柏",
-         "卡涅利安",
-         "卡达",
-         "圣聆初雪",
-         "复奏",
-         "夕",
-         "妮芙",
-         "寒檀",
-         "异客",
-         "折光",
-         "星源",
-         "林",
-         "死芒",
-         "深靛",
-         "澄闪",
-         "烛煌",
-         "玛露西尔",
-         "真言",
-         "维伊",
-         "耶拉",
-         "至简",
-         "艾雅法拉",
-         "荒芜拉普兰德",
-         "莫斯提马",
-         "谬因",
-         "逻各斯",
-         "阿米娅",
-         "霍尔海雅",
-         "黑键"
-        ],
-        "atk": 0.1
-       }
-      ]
+      "resIgnore": 20.0
      }
     ]
    },
@@ -1578,72 +1522,14 @@
    "consumes": [],
    "defaultModule": "",
    "skills": {
-    "skchr_accast_1": {
-     "normal": {
-      "skill": {
-       "name": "“书我所书”",
-       "description": "自身攻击速度+30，溅射范围扩大",
-       "spCost": 44,
-       "initSp": 15,
-       "duration": 25.0,
-       "spType": "自动回复"
-      },
-      "range": {
-       "base": "3-6",
-       "skill": null
-      },
-      "stats": {
-       "atk": 756,
-       "hp": 1372,
-       "def": 94,
-       "res": 20.0,
-       "interval": 2.9,
-       "aspd": 100,
-       "block": 1,
-       "level": 1,
-       "phase": 2,
-       "dps": 261,
-       "skillFactor": 1.107,
-       "skillGain": 1.3
-      }
-     },
-     "elite": {
-      "skill": {
-       "name": "“书我所书”",
-       "description": "自身攻击速度+40，溅射范围扩大",
-       "spCost": 40,
-       "initSp": 16,
-       "duration": 25.0,
-       "spType": "自动回复"
-      },
-      "range": {
-       "base": "3-6",
-       "skill": null
-      },
-      "stats": {
-       "atk": 851,
-       "hp": 1629,
-       "def": 106,
-       "res": 20.0,
-       "interval": 2.9,
-       "aspd": 100,
-       "block": 1,
-       "level": 60,
-       "phase": 2,
-       "dps": 293,
-       "skillFactor": 1.187,
-       "skillGain": 1.4
-      }
-     }
-    },
-    "skchr_accast_2": {
+    "skchr_acast_1": {
      "normal": {
       "skill": {
        "name": "“为我所为”",
-       "description": "自身攻击速度+35，所有【术师】干员攻击力+30%",
+       "description": "自身攻击速度+35，所有【术师】干员攻击力+20%",
        "spCost": 53,
        "initSp": 13,
-       "duration": 35.0,
+       "duration": 30.0,
        "spType": "自动回复"
       },
       "range": {
@@ -1651,27 +1537,27 @@
        "skill": null
       },
       "stats": {
-       "atk": 756,
-       "hp": 1372,
-       "def": 94,
+       "atk": 706,
+       "hp": 1290,
+       "def": 107,
        "res": 20.0,
        "interval": 2.9,
        "aspd": 100,
        "block": 1,
        "level": 1,
        "phase": 2,
-       "dps": 261,
-       "skillFactor": 1.084,
-       "skillGain": 1.755
+       "dps": 243,
+       "skillFactor": 1.069,
+       "skillGain": 1.62
       }
      },
      "elite": {
       "skill": {
        "name": "“为我所为”",
-       "description": "自身攻击速度+50，所有【术师】干员攻击力+35%",
+       "description": "自身攻击速度+50，所有【术师】干员攻击力+25%",
        "spCost": 50,
        "initSp": 16,
-       "duration": 35.0,
+       "duration": 30.0,
        "spType": "自动回复"
       },
       "range": {
@@ -1679,78 +1565,18 @@
        "skill": null
       },
       "stats": {
-       "atk": 851,
-       "hp": 1629,
-       "def": 106,
+       "atk": 792,
+       "hp": 1563,
+       "def": 123,
        "res": 20.0,
        "interval": 2.9,
        "aspd": 100,
        "block": 1,
        "level": 60,
        "phase": 2,
-       "dps": 293,
-       "skillFactor": 1.251,
-       "skillGain": 2.025
-      }
-     }
-    },
-    "skchr_accast_3": {
-     "normal": {
-      "skill": {
-       "name": "“驭我所驭”",
-       "description": "开启技能时，立即对攻击范围内的所有敌人造成一次攻击力100%的法术伤害，之后攻击目标数+1，攻击速度+40，溅射范围略微扩大",
-       "spCost": 60,
-       "initSp": 31,
-       "duration": 35.0,
-       "spType": "自动回复"
-      },
-      "range": {
-       "base": "3-6",
-       "skill": null
-      },
-      "stats": {
-       "atk": 756,
-       "hp": 1372,
-       "def": 94,
-       "res": 20.0,
-       "interval": 2.9,
-       "aspd": 100,
-       "block": 1,
-       "level": 1,
-       "phase": 2,
-       "dps": 261,
-       "skillFactor": 1.316,
-       "skillGain": 1.4,
-       "skillTargets": 99
-      }
-     },
-     "elite": {
-      "skill": {
-       "name": "“驭我所驭”",
-       "description": "开启技能时，立即对攻击范围内的所有敌人造成一次攻击力140%的法术伤害，之后攻击目标数+1，攻击速度+55，溅射范围略微扩大",
-       "spCost": 55,
-       "initSp": 33,
-       "duration": 35.0,
-       "spType": "自动回复"
-      },
-      "range": {
-       "base": "3-6",
-       "skill": null
-      },
-      "stats": {
-       "atk": 851,
-       "hp": 1629,
-       "def": 106,
-       "res": 20.0,
-       "interval": 2.9,
-       "aspd": 100,
-       "block": 1,
-       "level": 60,
-       "phase": 2,
-       "dps": 293,
-       "skillFactor": 1.558,
-       "skillGain": 1.55,
-       "skillTargets": 99
+       "dps": 273,
+       "skillFactor": 1.214,
+       "skillGain": 1.875
       }
      }
     }
@@ -1770,47 +1596,7 @@
       "talents": [
        {
         "pot": 0,
-        "resIgnore": 12.0,
-        "auras": [
-         {
-          "scope": "members",
-          "members": [
-           "Miss.Christine",
-           "Pith",
-           "伊芙利特",
-           "刻俄柏",
-           "卡涅利安",
-           "卡达",
-           "圣聆初雪",
-           "复奏",
-           "夕",
-           "妮芙",
-           "寒檀",
-           "异客",
-           "折光",
-           "星源",
-           "林",
-           "死芒",
-           "深靛",
-           "澄闪",
-           "烛煌",
-           "玛露西尔",
-           "真言",
-           "维伊",
-           "耶拉",
-           "至简",
-           "艾雅法拉",
-           "荒芜拉普兰德",
-           "莫斯提马",
-           "谬因",
-           "逻各斯",
-           "阿米娅",
-           "霍尔海雅",
-           "黑键"
-          ],
-          "atk": 0.1
-         }
-        ]
+        "resIgnore": 20.0
        }
       ]
      },
@@ -1827,52 +1613,162 @@
       "talents": [
        {
         "pot": 0,
-        "resIgnore": 12.0,
-        "auras": [
-         {
-          "scope": "members",
-          "members": [
-           "Miss.Christine",
-           "Pith",
-           "伊芙利特",
-           "刻俄柏",
-           "卡涅利安",
-           "卡达",
-           "圣聆初雪",
-           "复奏",
-           "夕",
-           "妮芙",
-           "寒檀",
-           "异客",
-           "折光",
-           "星源",
-           "林",
-           "死芒",
-           "深靛",
-           "澄闪",
-           "烛煌",
-           "玛露西尔",
-           "真言",
-           "维伊",
-           "耶拉",
-           "至简",
-           "艾雅法拉",
-           "荒芜拉普兰德",
-           "莫斯提马",
-           "谬因",
-           "逻各斯",
-           "阿米娅",
-           "霍尔海雅",
-           "黑键"
-          ],
-          "atk": 0.1
-         }
-        ]
+        "resIgnore": 20.0
        }
       ]
      }
-    },
-    "uniequip_002_accast": {
+    }
+   }
+  },
+  "Pith（优等生）": {
+   "profession": "辅助",
+   "subProfession": "巫役",
+   "position": "远程",
+   "blockCount": 1,
+   "skillIndex": 0,
+   "normalSkill": {
+    "name": "战术咏唱·双型",
+    "description": "攻击速度+70，同时攻击2个目标",
+    "spCost": 20,
+    "initSp": 9,
+    "duration": 30.0,
+    "spType": "攻击回复"
+   },
+   "eliteSkill": {
+    "name": "战术咏唱·双型",
+    "description": "攻击速度+80，同时攻击2个目标",
+    "spCost": 17,
+    "initSp": 10,
+    "duration": 30.0,
+    "spType": "攻击回复"
+   },
+   "normalRange": {
+    "base": "y-2",
+    "skill": null
+   },
+   "eliteRange": {
+    "base": "y-2",
+    "skill": null
+   },
+   "normalStats": {
+    "atk": 354,
+    "hp": 855,
+    "def": 88,
+    "res": 15.0,
+    "interval": 1.6,
+    "aspd": 100,
+    "block": 1,
+    "level": 1,
+    "phase": 2,
+    "dps": 221,
+    "skillFactor": 1.789,
+    "skillGain": 1.7,
+    "skillTargets": 2,
+    "talents": [
+     {
+      "pot": 0,
+      "notes": [
+       "攻击同时附带18%攻击力的神经损伤（优先）、灼燃损伤、凋亡损伤",
+       "优先攻击未处于损伤爆发的目标",
+       "在【卫戍协议】中，隶属于盟约【调和】"
+      ]
+     }
+    ]
+   },
+   "eliteStats": {
+    "atk": 439,
+    "hp": 1152,
+    "def": 98,
+    "res": 15.0,
+    "interval": 1.6,
+    "aspd": 100,
+    "block": 1,
+    "level": 60,
+    "phase": 2,
+    "dps": 274,
+    "skillFactor": 1.953,
+    "skillGain": 1.8,
+    "skillTargets": 2,
+    "talents": [
+     {
+      "pot": 0,
+      "notes": [
+       "攻击同时附带18%攻击力的神经损伤（优先）、灼燃损伤、凋亡损伤",
+       "优先攻击未处于损伤爆发的目标",
+       "在【卫戍协议】中，隶属于盟约【调和】"
+      ]
+     }
+    ]
+   },
+   "potential": [],
+   "roles": [],
+   "stack": null,
+   "consumes": [],
+   "defaultModule": "uniequip_002_pithst",
+   "skills": {
+    "skchr_pithst_1": {
+     "normal": {
+      "skill": {
+       "name": "战术咏唱·双型",
+       "description": "攻击速度+70，同时攻击2个目标",
+       "spCost": 20,
+       "initSp": 9,
+       "duration": 30.0,
+       "spType": "攻击回复"
+      },
+      "range": {
+       "base": "y-2",
+       "skill": null
+      },
+      "stats": {
+       "atk": 354,
+       "hp": 855,
+       "def": 88,
+       "res": 15.0,
+       "interval": 1.6,
+       "aspd": 100,
+       "block": 1,
+       "level": 1,
+       "phase": 2,
+       "dps": 221,
+       "skillFactor": 1.789,
+       "skillGain": 1.7,
+       "skillTargets": 2
+      }
+     },
+     "elite": {
+      "skill": {
+       "name": "战术咏唱·双型",
+       "description": "攻击速度+80，同时攻击2个目标",
+       "spCost": 17,
+       "initSp": 10,
+       "duration": 30.0,
+       "spType": "攻击回复"
+      },
+      "range": {
+       "base": "y-2",
+       "skill": null
+      },
+      "stats": {
+       "atk": 439,
+       "hp": 1152,
+       "def": 98,
+       "res": 15.0,
+       "interval": 1.6,
+       "aspd": 100,
+       "block": 1,
+       "level": 60,
+       "phase": 2,
+       "dps": 274,
+       "skillFactor": 1.953,
+       "skillGain": 1.8,
+       "skillTargets": 2
+      }
+     }
+    }
+   },
+   "modules": {
+    "": {
      "normal": {
       "level": 0,
       "stats": {
@@ -1886,55 +1782,19 @@
       "talents": [
        {
         "pot": 0,
-        "resIgnore": 12.0,
-        "auras": [
-         {
-          "scope": "members",
-          "members": [
-           "Miss.Christine",
-           "Pith",
-           "伊芙利特",
-           "刻俄柏",
-           "卡涅利安",
-           "卡达",
-           "圣聆初雪",
-           "复奏",
-           "夕",
-           "妮芙",
-           "寒檀",
-           "异客",
-           "折光",
-           "星源",
-           "林",
-           "死芒",
-           "深靛",
-           "澄闪",
-           "烛煌",
-           "玛露西尔",
-           "真言",
-           "维伊",
-           "耶拉",
-           "至简",
-           "艾雅法拉",
-           "荒芜拉普兰德",
-           "莫斯提马",
-           "谬因",
-           "逻各斯",
-           "阿米娅",
-           "霍尔海雅",
-           "黑键"
-          ],
-          "atk": 0.1
-         }
+        "notes": [
+         "攻击同时附带18%攻击力的神经损伤（优先）、灼燃损伤、凋亡损伤",
+         "优先攻击未处于损伤爆发的目标",
+         "在【卫戍协议】中，隶属于盟约【调和】"
         ]
        }
       ]
      },
      "elite": {
-      "level": 1,
+      "level": 0,
       "stats": {
-       "atk": 55,
-       "hp": 120,
+       "atk": -23,
+       "hp": -90,
        "def": 0,
        "res": 0.0,
        "aspd": 0,
@@ -1943,49 +1803,55 @@
       "talents": [
        {
         "pot": 0,
-        "resIgnore": 12.0,
-        "auras": [
-         {
-          "scope": "members",
-          "members": [
-           "Miss.Christine",
-           "Pith",
-           "伊芙利特",
-           "刻俄柏",
-           "卡涅利安",
-           "卡达",
-           "圣聆初雪",
-           "复奏",
-           "夕",
-           "妮芙",
-           "寒檀",
-           "异客",
-           "折光",
-           "星源",
-           "林",
-           "死芒",
-           "深靛",
-           "澄闪",
-           "烛煌",
-           "玛露西尔",
-           "真言",
-           "维伊",
-           "耶拉",
-           "至简",
-           "艾雅法拉",
-           "荒芜拉普兰德",
-           "莫斯提马",
-           "谬因",
-           "逻各斯",
-           "阿米娅",
-           "霍尔海雅",
-           "黑键"
-          ],
-          "atk": 0.1
-         }
-        ],
         "notes": [
-         "攻击范围扩大"
+         "攻击同时附带18%攻击力的神经损伤（优先）、灼燃损伤、凋亡损伤",
+         "优先攻击未处于损伤爆发的目标",
+         "在【卫戍协议】中，隶属于盟约【调和】"
+        ]
+       }
+      ]
+     }
+    },
+    "uniequip_002_pithst": {
+     "normal": {
+      "level": 0,
+      "stats": {
+       "atk": 0,
+       "hp": 0,
+       "def": 0,
+       "res": 0.0,
+       "aspd": 0,
+       "block": 0
+      },
+      "talents": [
+       {
+        "pot": 0,
+        "notes": [
+         "攻击同时附带18%攻击力的神经损伤（优先）、灼燃损伤、凋亡损伤",
+         "优先攻击未处于损伤爆发的目标",
+         "在【卫戍协议】中，隶属于盟约【调和】"
+        ]
+       }
+      ]
+     },
+     "elite": {
+      "level": 1,
+      "stats": {
+       "atk": 0,
+       "hp": 0,
+       "def": 0,
+       "res": 0.0,
+       "aspd": 0,
+       "block": 0
+      },
+      "talents": [
+       {
+        "pot": 0,
+        "notes": [
+         "攻击同时附带18%攻击力的神经损伤（优先）、灼燃损伤、凋亡损伤",
+         "优先攻击未处于损伤爆发的目标",
+         "在【卫戍协议】中，隶属于盟约【调和】",
+         "对精英和领袖敌人造成的元素损伤提升18%"
         ]
        }
       ]
@@ -3491,10 +3357,27 @@
     {}
    ],
    "roles": [],
-   "stack": null,
-   "consumes": [
-    "迅捷"
-   ],
+   "stack": {
+    "kind": "covenant",
+    "covenants": [
+     "迅捷"
+    ],
+    "amount": 12,
+    "cap": null,
+    "perRound": 12,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "迅捷"
+    ],
+    "amount": 24,
+    "cap": null,
+    "perRound": 24,
+    "temporary": false
+   },
+   "consumes": [],
    "defaultModule": "uniequip_002_cqbw",
    "skills": {
     "skchr_cqbw_1": {
@@ -3857,17 +3740,17 @@
        {
         "pot": 0,
         "dodge": 0.6,
+        "defIgnore": 100.0,
         "notes": [
-         "攻击范围内的敌人在被晕眩时受到的物理伤害+18%",
-         "攻击时无视敌人100点的防御力"
+         "攻击范围内的敌人在被晕眩时受到的物理伤害+18%"
         ]
        },
        {
         "pot": 4,
         "dodge": 0.6,
+        "defIgnore": 100.0,
         "notes": [
-         "攻击范围内的敌人在被晕眩时受到的物理伤害+21%",
-         "攻击时无视敌人100点的防御力"
+         "攻击范围内的敌人在被晕眩时受到的物理伤害+21%"
         ]
        }
       ]
@@ -4417,6 +4300,16 @@
     "amount": 1,
     "cap": null,
     "perRound": 5,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "乌萨斯"
+    ],
+    "amount": 2,
+    "cap": null,
+    "perRound": 2,
     "temporary": false
    },
    "consumes": [],
@@ -5937,6 +5830,14 @@
     "amount": 3,
     "cap": 6,
     "perRound": 4.5,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "self",
+    "covenants": [],
+    "amount": 6,
+    "cap": 12,
+    "perRound": 9.0,
     "temporary": false
    },
    "consumes": [],
@@ -8407,7 +8308,28 @@
     {}
    ],
    "roles": [],
-   "stack": null,
+   "stack": {
+    "kind": "covenant",
+    "covenants": [
+     "叙拉古",
+     "精准"
+    ],
+    "amount": 2,
+    "cap": 8,
+    "perRound": 6.0,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "叙拉古",
+     "精准"
+    ],
+    "amount": 4,
+    "cap": 16,
+    "perRound": 12.0,
+    "temporary": false
+   },
    "consumes": [],
    "defaultModule": "uniequip_002_vigil",
    "skills": {
@@ -8925,6 +8847,14 @@
     "perRound": 6.0,
     "temporary": false
    },
+   "eliteStack": {
+    "kind": "self",
+    "covenants": [],
+    "amount": 2,
+    "cap": 16,
+    "perRound": 12.0,
+    "temporary": false
+   },
    "consumes": [],
    "defaultModule": "uniequip_002_yu",
    "skills": {
@@ -9416,6 +9346,7 @@
          "艾丝黛尔",
          "艾丽妮",
          "薇薇安娜",
+         "诗怀雅",
          "贝洛内",
          "赤刃明霄陈",
          "赫德雷",
@@ -9477,6 +9408,7 @@
          "艾丝黛尔",
          "艾丽妮",
          "薇薇安娜",
+         "诗怀雅",
          "贝洛内",
          "赤刃明霄陈",
          "赫德雷",
@@ -9538,6 +9470,7 @@
          "艾丝黛尔",
          "艾丽妮",
          "薇薇安娜",
+         "诗怀雅",
          "贝洛内",
          "赤刃明霄陈",
          "赫德雷",
@@ -9619,6 +9552,7 @@
          "艾丝黛尔",
          "艾丽妮",
          "薇薇安娜",
+         "诗怀雅",
          "贝洛内",
          "赤刃明霄陈",
          "赫德雷",
@@ -9680,6 +9614,7 @@
          "艾丝黛尔",
          "艾丽妮",
          "薇薇安娜",
+         "诗怀雅",
          "贝洛内",
          "赤刃明霄陈",
          "赫德雷",
@@ -9741,6 +9676,7 @@
          "艾丝黛尔",
          "艾丽妮",
          "薇薇安娜",
+         "诗怀雅",
          "贝洛内",
          "赤刃明霄陈",
          "赫德雷",
@@ -9779,6 +9715,14 @@
     "amount": 1,
     "cap": 9,
     "perRound": 6.75,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "adjacent",
+    "covenants": [],
+    "amount": 2,
+    "cap": 18,
+    "perRound": 13.5,
     "temporary": false
    },
    "consumes": [],
@@ -10021,6 +9965,7 @@
            "艾丝黛尔",
            "艾丽妮",
            "薇薇安娜",
+           "诗怀雅",
            "贝洛内",
            "赤刃明霄陈",
            "赫德雷",
@@ -10082,6 +10027,7 @@
            "艾丝黛尔",
            "艾丽妮",
            "薇薇安娜",
+           "诗怀雅",
            "贝洛内",
            "赤刃明霄陈",
            "赫德雷",
@@ -10143,6 +10089,7 @@
            "艾丝黛尔",
            "艾丽妮",
            "薇薇安娜",
+           "诗怀雅",
            "贝洛内",
            "赤刃明霄陈",
            "赫德雷",
@@ -10217,6 +10164,7 @@
            "艾丝黛尔",
            "艾丽妮",
            "薇薇安娜",
+           "诗怀雅",
            "贝洛内",
            "赤刃明霄陈",
            "赫德雷",
@@ -10278,6 +10226,7 @@
            "艾丝黛尔",
            "艾丽妮",
            "薇薇安娜",
+           "诗怀雅",
            "贝洛内",
            "赤刃明霄陈",
            "赫德雷",
@@ -10339,6 +10288,7 @@
            "艾丝黛尔",
            "艾丽妮",
            "薇薇安娜",
+           "诗怀雅",
            "贝洛内",
            "赤刃明霄陈",
            "赫德雷",
@@ -10415,6 +10365,7 @@
            "艾丝黛尔",
            "艾丽妮",
            "薇薇安娜",
+           "诗怀雅",
            "贝洛内",
            "赤刃明霄陈",
            "赫德雷",
@@ -10476,6 +10427,7 @@
            "艾丝黛尔",
            "艾丽妮",
            "薇薇安娜",
+           "诗怀雅",
            "贝洛内",
            "赤刃明霄陈",
            "赫德雷",
@@ -10537,6 +10489,7 @@
            "艾丝黛尔",
            "艾丽妮",
            "薇薇安娜",
+           "诗怀雅",
            "贝洛内",
            "赤刃明霄陈",
            "赫德雷",
@@ -10612,6 +10565,7 @@
            "艾丝黛尔",
            "艾丽妮",
            "薇薇安娜",
+           "诗怀雅",
            "贝洛内",
            "赤刃明霄陈",
            "赫德雷",
@@ -10674,6 +10628,7 @@
            "艾丝黛尔",
            "艾丽妮",
            "薇薇安娜",
+           "诗怀雅",
            "贝洛内",
            "赤刃明霄陈",
            "赫德雷",
@@ -10736,6 +10691,7 @@
            "艾丝黛尔",
            "艾丽妮",
            "薇薇安娜",
+           "诗怀雅",
            "贝洛内",
            "赤刃明霄陈",
            "赫德雷",
@@ -10812,6 +10768,7 @@
            "艾丝黛尔",
            "艾丽妮",
            "薇薇安娜",
+           "诗怀雅",
            "贝洛内",
            "赤刃明霄陈",
            "赫德雷",
@@ -10873,6 +10830,7 @@
            "艾丝黛尔",
            "艾丽妮",
            "薇薇安娜",
+           "诗怀雅",
            "贝洛内",
            "赤刃明霄陈",
            "赫德雷",
@@ -10934,6 +10892,7 @@
            "艾丝黛尔",
            "艾丽妮",
            "薇薇安娜",
+           "诗怀雅",
            "贝洛内",
            "赤刃明霄陈",
            "赫德雷",
@@ -11008,6 +10967,7 @@
            "艾丝黛尔",
            "艾丽妮",
            "薇薇安娜",
+           "诗怀雅",
            "贝洛内",
            "赤刃明霄陈",
            "赫德雷",
@@ -11069,6 +11029,7 @@
            "艾丝黛尔",
            "艾丽妮",
            "薇薇安娜",
+           "诗怀雅",
            "贝洛内",
            "赤刃明霄陈",
            "赫德雷",
@@ -11130,6 +11091,7 @@
            "艾丝黛尔",
            "艾丽妮",
            "薇薇安娜",
+           "诗怀雅",
            "贝洛内",
            "赤刃明霄陈",
            "赫德雷",
@@ -12949,6 +12911,17 @@
     "perRound": 12.0,
     "temporary": false
    },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "乌萨斯",
+     "迅捷"
+    ],
+    "amount": 2,
+    "cap": 32,
+    "perRound": 24.0,
+    "temporary": false
+   },
    "consumes": [],
    "defaultModule": "",
    "skills": {
@@ -13411,6 +13384,22 @@
     "amplify": {
      "type": "capPercent",
      "value": 0.75,
+     "scope": "front"
+    }
+   },
+   "eliteStack": {
+    "kind": "amplifier",
+    "covenants": [
+     "谢拉格",
+     "灵巧"
+    ],
+    "amount": 0,
+    "cap": null,
+    "perRound": 0,
+    "temporary": false,
+    "amplify": {
+     "type": "capPercent",
+     "value": 1.5,
      "scope": "front"
     }
    },
@@ -15135,16 +15124,12 @@
      {
       "pot": 0,
       "fragile": 0.09,
-      "notes": [
-       "攻击时同时攻击两个目标"
-      ]
+      "targets": 2
      },
      {
       "pot": 4,
       "fragile": 0.099,
-      "notes": [
-       "攻击时同时攻击两个目标"
-      ]
+      "targets": 2
      }
     ]
    },
@@ -15166,16 +15151,12 @@
      {
       "pot": 0,
       "fragile": 0.09,
-      "notes": [
-       "攻击时同时攻击两个目标"
-      ]
+      "targets": 2
      },
      {
       "pot": 4,
       "fragile": 0.099,
-      "notes": [
-       "攻击时同时攻击两个目标"
-      ]
+      "targets": 2
      }
     ]
    },
@@ -15197,6 +15178,16 @@
     "amount": 1,
     "cap": 16,
     "perRound": 12.0,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "谢拉格"
+    ],
+    "amount": 2,
+    "cap": 32,
+    "perRound": 24.0,
     "temporary": false
    },
    "consumes": [],
@@ -15339,16 +15330,12 @@
        {
         "pot": 0,
         "fragile": 0.09,
-        "notes": [
-         "攻击时同时攻击两个目标"
-        ]
+        "targets": 2
        },
        {
         "pot": 4,
         "fragile": 0.099,
-        "notes": [
-         "攻击时同时攻击两个目标"
-        ]
+        "targets": 2
        }
       ]
      },
@@ -15366,16 +15353,12 @@
        {
         "pot": 0,
         "fragile": 0.09,
-        "notes": [
-         "攻击时同时攻击两个目标"
-        ]
+        "targets": 2
        },
        {
         "pot": 4,
         "fragile": 0.099,
-        "notes": [
-         "攻击时同时攻击两个目标"
-        ]
+        "targets": 2
        }
       ]
      }
@@ -15395,16 +15378,12 @@
        {
         "pot": 0,
         "fragile": 0.09,
-        "notes": [
-         "攻击时同时攻击两个目标"
-        ]
+        "targets": 2
        },
        {
         "pot": 4,
         "fragile": 0.099,
-        "notes": [
-         "攻击时同时攻击两个目标"
-        ]
+        "targets": 2
        }
       ]
      },
@@ -15422,16 +15401,16 @@
        {
         "pot": 0,
         "fragile": 0.09,
+        "targets": 2,
         "notes": [
-         "攻击时同时攻击两个目标",
          "并对目标造成10%虚弱效果，持续2秒"
         ]
        },
        {
         "pot": 4,
         "fragile": 0.099,
+        "targets": 2,
         "notes": [
-         "攻击时同时攻击两个目标",
          "并对目标造成10%虚弱效果，持续2秒"
         ]
        }
@@ -16000,6 +15979,14 @@
     "amount": 1,
     "cap": 7,
     "perRound": 5.25,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "grant",
+    "covenants": [],
+    "amount": 2,
+    "cap": 14,
+    "perRound": 10.5,
     "temporary": false
    },
    "consumes": [],
@@ -16785,11 +16772,23 @@
    "stack": {
     "kind": "covenant",
     "covenants": [
-     "奥术"
+     "奥术",
+     "灵巧"
     ],
     "amount": 1,
     "cap": null,
     "perRound": 1,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "奥术",
+     "灵巧"
+    ],
+    "amount": 2,
+    "cap": null,
+    "perRound": 2,
     "temporary": false
    },
    "consumes": [],
@@ -17381,6 +17380,16 @@
     "perRound": 12.0,
     "temporary": false
    },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "投资人"
+    ],
+    "amount": 4,
+    "cap": 32,
+    "perRound": 24.0,
+    "temporary": false
+   },
    "consumes": [],
    "defaultModule": "uniequip_002_closur",
    "skills": {
@@ -17778,6 +17787,17 @@
     "amount": 4,
     "cap": 16,
     "perRound": 12.0,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "突袭",
+     "不屈"
+    ],
+    "amount": 8,
+    "cap": 32,
+    "perRound": 24.0,
     "temporary": false
    },
    "consumes": [],
@@ -20854,6 +20874,16 @@
     "perRound": 18.0,
     "temporary": false
    },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "谢拉格"
+    ],
+    "amount": 2,
+    "cap": 48,
+    "perRound": 36.0,
+    "temporary": false
+   },
    "consumes": [],
    "defaultModule": "uniequip_002_sbell2",
    "skills": {
@@ -21274,9 +21304,19 @@
     "covenants": [
      "莱塔尼亚"
     ],
-    "amount": 1,
-    "cap": 1,
-    "perRound": 0.75,
+    "amount": 2,
+    "cap": 4,
+    "perRound": 3.0,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "莱塔尼亚"
+    ],
+    "amount": 4,
+    "cap": 8,
+    "perRound": 6.0,
     "temporary": false
    },
    "consumes": [],
@@ -22102,6 +22142,21 @@
     "amplify": {
      "type": "tempBoost",
      "value": 4,
+     "scope": "around"
+    }
+   },
+   "eliteStack": {
+    "kind": "amplifier",
+    "covenants": [
+     "乌萨斯"
+    ],
+    "amount": 0,
+    "cap": null,
+    "perRound": 0,
+    "temporary": false,
+    "amplify": {
+     "type": "tempBoost",
+     "value": 6,
      "scope": "around"
     }
    },
@@ -22957,9 +23012,20 @@
      "莱塔尼亚",
      "叙拉古"
     ],
-    "amount": 2,
+    "amount": 3,
     "cap": null,
-    "perRound": 2,
+    "perRound": 3,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "叙拉古",
+     "莱塔尼亚"
+    ],
+    "amount": 6,
+    "cap": null,
+    "perRound": 6,
     "temporary": false
    },
    "consumes": [],
@@ -23692,6 +23758,17 @@
     "amount": 2,
     "cap": 24,
     "perRound": 18.0,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "炎",
+     "奥术"
+    ],
+    "amount": 4,
+    "cap": 48,
+    "perRound": 36.0,
     "temporary": false
    },
    "consumes": [],
@@ -24776,6 +24853,14 @@
     "amount": 1,
     "cap": null,
     "perRound": 1,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "self",
+    "covenants": [],
+    "amount": 2,
+    "cap": null,
+    "perRound": 2,
     "temporary": false
    },
    "consumes": [],
@@ -26023,6 +26108,16 @@
     "amount": 4,
     "cap": 20,
     "perRound": 15.0,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "迅捷"
+    ],
+    "amount": 8,
+    "cap": 40,
+    "perRound": 30.0,
     "temporary": false
    },
    "consumes": [],
@@ -27473,6 +27568,17 @@
     "perRound": 6.75,
     "temporary": false
    },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "阿戈尔",
+     "助力"
+    ],
+    "amount": 6,
+    "cap": 18,
+    "perRound": 13.5,
+    "temporary": false
+   },
    "consumes": [],
    "defaultModule": "uniequip_002_cuttle",
    "skills": {
@@ -27955,6 +28061,17 @@
     "amount": 2,
     "cap": 8,
     "perRound": 6.0,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "叙拉古",
+     "奇迹"
+    ],
+    "amount": 4,
+    "cap": 16,
+    "perRound": 12.0,
     "temporary": false
    },
    "consumes": [],
@@ -28673,16 +28790,7 @@
     {}
    ],
    "roles": [],
-   "stack": {
-    "kind": "once",
-    "covenants": [
-     "不屈"
-    ],
-    "amount": 0,
-    "cap": null,
-    "perRound": 0,
-    "temporary": false
-   },
+   "stack": null,
    "consumes": [],
    "defaultModule": "uniequip_002_utage",
    "skills": {
@@ -28979,6 +29087,16 @@
     "amount": 3,
     "cap": null,
     "perRound": 3,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "远见"
+    ],
+    "amount": 6,
+    "cap": null,
+    "perRound": 6,
     "temporary": false
    },
    "consumes": [],
@@ -30722,6 +30840,14 @@
     "perRound": 9,
     "temporary": false
    },
+   "eliteStack": {
+    "kind": "adjacent",
+    "covenants": [],
+    "amount": 18,
+    "cap": null,
+    "perRound": 18,
+    "temporary": false
+   },
    "consumes": [],
    "defaultModule": "uniequip_002_pallas",
    "skills": {
@@ -31144,6 +31270,7 @@
          "斥罪",
          "斩业星熊",
          "星熊",
+         "暴躁铁皮",
          "机械师",
          "极光",
          "森蚺",
@@ -31156,6 +31283,7 @@
          "蛇屠箱",
          "角峰",
          "车尔尼",
+         "镜匠",
          "黍"
         ],
         "hp": 0.16
@@ -31182,6 +31310,7 @@
          "斥罪",
          "斩业星熊",
          "星熊",
+         "暴躁铁皮",
          "机械师",
          "极光",
          "森蚺",
@@ -31194,6 +31323,7 @@
          "蛇屠箱",
          "角峰",
          "车尔尼",
+         "镜匠",
          "黍"
         ],
         "hp": 0.2
@@ -31237,6 +31367,7 @@
          "斥罪",
          "斩业星熊",
          "星熊",
+         "暴躁铁皮",
          "机械师",
          "极光",
          "森蚺",
@@ -31249,6 +31380,7 @@
          "蛇屠箱",
          "角峰",
          "车尔尼",
+         "镜匠",
          "黍"
         ],
         "hp": 0.16
@@ -31275,6 +31407,7 @@
          "斥罪",
          "斩业星熊",
          "星熊",
+         "暴躁铁皮",
          "机械师",
          "极光",
          "森蚺",
@@ -31287,6 +31420,7 @@
          "蛇屠箱",
          "角峰",
          "车尔尼",
+         "镜匠",
          "黍"
         ],
         "hp": 0.2
@@ -31525,6 +31659,7 @@
            "斥罪",
            "斩业星熊",
            "星熊",
+           "暴躁铁皮",
            "机械师",
            "极光",
            "森蚺",
@@ -31537,6 +31672,7 @@
            "蛇屠箱",
            "角峰",
            "车尔尼",
+           "镜匠",
            "黍"
           ],
           "hp": 0.16
@@ -31563,6 +31699,7 @@
            "斥罪",
            "斩业星熊",
            "星熊",
+           "暴躁铁皮",
            "机械师",
            "极光",
            "森蚺",
@@ -31575,6 +31712,7 @@
            "蛇屠箱",
            "角峰",
            "车尔尼",
+           "镜匠",
            "黍"
           ],
           "hp": 0.2
@@ -31614,6 +31752,7 @@
            "斥罪",
            "斩业星熊",
            "星熊",
+           "暴躁铁皮",
            "机械师",
            "极光",
            "森蚺",
@@ -31626,6 +31765,7 @@
            "蛇屠箱",
            "角峰",
            "车尔尼",
+           "镜匠",
            "黍"
           ],
           "hp": 0.16
@@ -31652,6 +31792,7 @@
            "斥罪",
            "斩业星熊",
            "星熊",
+           "暴躁铁皮",
            "机械师",
            "极光",
            "森蚺",
@@ -31664,6 +31805,7 @@
            "蛇屠箱",
            "角峰",
            "车尔尼",
+           "镜匠",
            "黍"
           ],
           "hp": 0.2
@@ -31705,6 +31847,7 @@
            "斥罪",
            "斩业星熊",
            "星熊",
+           "暴躁铁皮",
            "机械师",
            "极光",
            "森蚺",
@@ -31717,6 +31860,7 @@
            "蛇屠箱",
            "角峰",
            "车尔尼",
+           "镜匠",
            "黍"
           ],
           "hp": 0.16
@@ -31743,6 +31887,7 @@
            "斥罪",
            "斩业星熊",
            "星熊",
+           "暴躁铁皮",
            "机械师",
            "极光",
            "森蚺",
@@ -31755,6 +31900,7 @@
            "蛇屠箱",
            "角峰",
            "车尔尼",
+           "镜匠",
            "黍"
           ],
           "hp": 0.2
@@ -31794,6 +31940,7 @@
            "斥罪",
            "斩业星熊",
            "星熊",
+           "暴躁铁皮",
            "机械师",
            "极光",
            "森蚺",
@@ -31806,6 +31953,7 @@
            "蛇屠箱",
            "角峰",
            "车尔尼",
+           "镜匠",
            "黍"
           ],
           "hp": 0.16
@@ -31833,6 +31981,7 @@
            "斥罪",
            "斩业星熊",
            "星熊",
+           "暴躁铁皮",
            "机械师",
            "极光",
            "森蚺",
@@ -31845,6 +31994,7 @@
            "蛇屠箱",
            "角峰",
            "车尔尼",
+           "镜匠",
            "黍"
           ],
           "hp": 0.2
@@ -31887,6 +32037,7 @@
            "斥罪",
            "斩业星熊",
            "星熊",
+           "暴躁铁皮",
            "机械师",
            "极光",
            "森蚺",
@@ -31899,6 +32050,7 @@
            "蛇屠箱",
            "角峰",
            "车尔尼",
+           "镜匠",
            "黍"
           ],
           "hp": 0.16
@@ -31925,6 +32077,7 @@
            "斥罪",
            "斩业星熊",
            "星熊",
+           "暴躁铁皮",
            "机械师",
            "极光",
            "森蚺",
@@ -31937,6 +32090,7 @@
            "蛇屠箱",
            "角峰",
            "车尔尼",
+           "镜匠",
            "黍"
           ],
           "hp": 0.2
@@ -31976,6 +32130,7 @@
            "斥罪",
            "斩业星熊",
            "星熊",
+           "暴躁铁皮",
            "机械师",
            "极光",
            "森蚺",
@@ -31988,6 +32143,7 @@
            "蛇屠箱",
            "角峰",
            "车尔尼",
+           "镜匠",
            "黍"
           ],
           "hp": 0.16
@@ -32015,6 +32171,7 @@
            "斥罪",
            "斩业星熊",
            "星熊",
+           "暴躁铁皮",
            "机械师",
            "极光",
            "森蚺",
@@ -32027,6 +32184,7 @@
            "蛇屠箱",
            "角峰",
            "车尔尼",
+           "镜匠",
            "黍"
           ],
           "hp": 0.2
@@ -32140,6 +32298,16 @@
     "amount": 1,
     "cap": 1,
     "perRound": 0.75,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "阿戈尔"
+    ],
+    "amount": 2,
+    "cap": 2,
+    "perRound": 1.5,
     "temporary": false
    },
    "consumes": [],
@@ -33442,6 +33610,13 @@
     "skillFactor": 1.013,
     "skillGain": 1.2,
     "skillZone": 1.2,
+    "groundField": {
+     "seconds": 12.0,
+     "radius": 1.1,
+     "damage": 1.2,
+     "drift": 0.1,
+     "growth": 0.13
+    },
     "talents": [
      {
       "pot": 0,
@@ -33485,6 +33660,13 @@
     "skillFactor": 1.027,
     "skillGain": 1.4,
     "skillZone": 1.4,
+    "groundField": {
+     "seconds": 15.0,
+     "radius": 1.1,
+     "damage": 1.4,
+     "drift": 0.1,
+     "growth": 0.13
+    },
     "talents": [
      {
       "pot": 0,
@@ -33530,9 +33712,20 @@
      "伊比利亚",
      "迅捷"
     ],
-    "amount": 12,
+    "amount": 16,
     "cap": null,
-    "perRound": 12,
+    "perRound": 16,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "伊比利亚",
+     "迅捷"
+    ],
+    "amount": 32,
+    "cap": null,
+    "perRound": 32,
     "temporary": false
    },
    "consumes": [],
@@ -33623,7 +33816,14 @@
        "dps": 270,
        "skillFactor": 1.013,
        "skillGain": 1.2,
-       "skillZone": 1.2
+       "skillZone": 1.2,
+       "groundField": {
+        "seconds": 12.0,
+        "radius": 1.1,
+        "damage": 1.2,
+        "drift": 0.1,
+        "growth": 0.13
+       }
       }
      },
      "elite": {
@@ -33652,7 +33852,14 @@
        "dps": 346,
        "skillFactor": 1.027,
        "skillGain": 1.4,
-       "skillZone": 1.4
+       "skillZone": 1.4,
+       "groundField": {
+        "seconds": 15.0,
+        "radius": 1.1,
+        "damage": 1.4,
+        "drift": 0.1,
+        "growth": 0.13
+       }
       }
      }
     },
@@ -33877,6 +34084,90 @@
         "notes": [
          "位于连续6格或以上直线道路的友方和敌方单位受到的效果翻倍",
          "场上存在炼金单元时，技力自然恢复速度+0.1/秒"
+        ]
+       }
+      ]
+     }
+    },
+    "uniequip_003_thorn2": {
+     "normal": {
+      "level": 0,
+      "stats": {
+       "atk": 0,
+       "hp": 0,
+       "def": 0,
+       "res": 0.0,
+       "aspd": 0,
+       "block": 0
+      },
+      "talents": [
+       {
+        "pot": 0,
+        "atk": 0.1,
+        "auras": [
+         {
+          "scope": "all",
+          "aspd": 5.0
+         }
+        ],
+        "notes": [
+         "位于连续6格或以上直线道路的友方和敌方单位受到的效果翻倍"
+        ]
+       },
+       {
+        "pot": 4,
+        "atk": 0.14,
+        "auras": [
+         {
+          "scope": "all",
+          "aspd": 5.0
+         }
+        ],
+        "notes": [
+         "位于连续6格或以上直线道路的友方和敌方单位受到的效果翻倍"
+        ]
+       }
+      ]
+     },
+     "elite": {
+      "level": 3,
+      "stats": {
+       "atk": 15,
+       "hp": -120,
+       "def": 16,
+       "res": 0.0,
+       "aspd": 0,
+       "block": 0
+      },
+      "talents": [
+       {
+        "pot": 0,
+        "atk": 0.1,
+        "dmg": 0.15,
+        "auras": [
+         {
+          "scope": "all",
+          "aspd": 10.0
+         }
+        ],
+        "notes": [
+         "自身部署时向攻击范围内正前方最远地块投掷一个特殊炼金单元，处于特殊炼金单元落点与周围8格内，以及位于连续5格或以上直线道路的友方和敌方单位受到的攻击速度效果翻倍",
+         "自身离场时，未构成围绕区域的特殊炼金单元消失"
+        ]
+       },
+       {
+        "pot": 4,
+        "atk": 0.14,
+        "dmg": 0.15,
+        "auras": [
+         {
+          "scope": "all",
+          "aspd": 10.0
+         }
+        ],
+        "notes": [
+         "自身部署时向攻击范围内正前方最远地块投掷一个特殊炼金单元，处于特殊炼金单元落点与周围8格内，以及位于连续5格或以上直线道路的友方和敌方单位受到的攻击速度效果翻倍",
+         "自身离场时，未构成围绕区域的特殊炼金单元消失"
         ]
        }
       ]
@@ -34718,7 +35009,14 @@
     {}
    ],
    "roles": [],
-   "stack": null,
+   "stack": {
+    "kind": "once",
+    "covenants": [],
+    "amount": 0,
+    "cap": null,
+    "perRound": 0,
+    "temporary": false
+   },
    "consumes": [],
    "defaultModule": "uniequip_002_vulpis",
    "skills": {
@@ -35558,9 +35856,19 @@
     "covenants": [
      "维多利亚"
     ],
-    "amount": 1,
+    "amount": 3,
     "cap": null,
-    "perRound": 1,
+    "perRound": 3,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "维多利亚"
+    ],
+    "amount": 6,
+    "cap": null,
+    "perRound": 6,
     "temporary": false
    },
    "consumes": [],
@@ -35774,6 +36082,318 @@
         "notes": [
          "未阻挡敌人时攻击速度+8"
         ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  "截云": {
+   "profession": "狙击",
+   "subProfession": "炮手",
+   "position": "远程",
+   "blockCount": 1,
+   "skillIndex": 0,
+   "normalSkill": {
+    "name": "探前路",
+    "description": "攻击力+40%，攻击速度+20",
+    "spCost": 30,
+    "initSp": 5,
+    "duration": 30.0,
+    "spType": "自动回复"
+   },
+   "eliteSkill": {
+    "name": "探前路",
+    "description": "攻击力+55%，攻击速度+20",
+    "spCost": 30,
+    "initSp": 10,
+    "duration": 30.0,
+    "spType": "自动回复"
+   },
+   "normalRange": {
+    "base": "3-8",
+    "skill": null
+   },
+   "eliteRange": {
+    "base": "3-10",
+    "skill": null
+   },
+   "normalStats": {
+    "atk": 632,
+    "hp": 1282,
+    "def": 94,
+    "res": 0.0,
+    "interval": 2.8,
+    "aspd": 100,
+    "block": 1,
+    "level": 60,
+    "phase": 1,
+    "dps": 226,
+    "skillFactor": 1.302,
+    "skillGain": 1.68,
+    "talents": [
+     {
+      "pot": 0,
+      "atk": 0.08
+     },
+     {
+      "pot": 4,
+      "atk": 0.1
+     }
+    ]
+   },
+   "eliteStats": {
+    "atk": 814,
+    "hp": 1646,
+    "def": 109,
+    "res": 0.0,
+    "interval": 2.8,
+    "aspd": 100,
+    "block": 1,
+    "level": 55,
+    "phase": 2,
+    "dps": 291,
+    "skillFactor": 1.478,
+    "skillGain": 1.86,
+    "talents": [
+     {
+      "pot": 0,
+      "atk": 0.13
+     },
+     {
+      "pot": 4,
+      "atk": 0.15
+     }
+    ]
+   },
+   "potential": [
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "roles": [],
+   "stack": {
+    "kind": "once",
+    "covenants": [
+     "炎"
+    ],
+    "amount": 0,
+    "cap": null,
+    "perRound": 0,
+    "temporary": false
+   },
+   "consumes": [],
+   "defaultModule": "uniequip_002_bdhkgt",
+   "skills": {
+    "skchr_bdhkgt_1": {
+     "normal": {
+      "skill": {
+       "name": "探前路",
+       "description": "攻击力+40%，攻击速度+20",
+       "spCost": 30,
+       "initSp": 5,
+       "duration": 30.0,
+       "spType": "自动回复"
+      },
+      "range": {
+       "base": "3-8",
+       "skill": null
+      },
+      "stats": {
+       "atk": 632,
+       "hp": 1282,
+       "def": 94,
+       "res": 0.0,
+       "interval": 2.8,
+       "aspd": 100,
+       "block": 1,
+       "level": 60,
+       "phase": 1,
+       "dps": 226,
+       "skillFactor": 1.302,
+       "skillGain": 1.68
+      }
+     },
+     "elite": {
+      "skill": {
+       "name": "探前路",
+       "description": "攻击力+55%，攻击速度+20",
+       "spCost": 30,
+       "initSp": 10,
+       "duration": 30.0,
+       "spType": "自动回复"
+      },
+      "range": {
+       "base": "3-10",
+       "skill": null
+      },
+      "stats": {
+       "atk": 814,
+       "hp": 1646,
+       "def": 109,
+       "res": 0.0,
+       "interval": 2.8,
+       "aspd": 100,
+       "block": 1,
+       "level": 55,
+       "phase": 2,
+       "dps": 291,
+       "skillFactor": 1.478,
+       "skillGain": 1.86
+      }
+     }
+    },
+    "skchr_bdhkgt_2": {
+     "normal": {
+      "skill": {
+       "name": "掷旧尘",
+       "description": "停止攻击，向前掷出飞轮，飞轮到达位置后停止，溅射范围扩大，飞轮对周围所有敌人每秒造成相当于攻击力100%的物理伤害，并使敌人移动速度-50%",
+       "spCost": 15,
+       "initSp": 0,
+       "duration": 15.0,
+       "spType": "攻击回复"
+      },
+      "range": {
+       "base": "3-8",
+       "skill": null
+      },
+      "stats": {
+       "atk": 632,
+       "hp": 1282,
+       "def": 94,
+       "res": 0.0,
+       "interval": 2.8,
+       "aspd": 100,
+       "block": 1,
+       "level": 60,
+       "phase": 1,
+       "dps": 226,
+       "skillFactor": 1.0,
+       "skillTargets": 99,
+       "skillSlow": 0.5
+      }
+     },
+     "elite": {
+      "skill": {
+       "name": "掷旧尘",
+       "description": "停止攻击，向前掷出飞轮，飞轮到达位置后停止，溅射范围扩大，飞轮对周围所有敌人每秒造成相当于攻击力120%的物理伤害，并使敌人移动速度-50%",
+       "spCost": 12,
+       "initSp": 0,
+       "duration": 15.0,
+       "spType": "攻击回复"
+      },
+      "range": {
+       "base": "3-10",
+       "skill": null
+      },
+      "stats": {
+       "atk": 814,
+       "hp": 1646,
+       "def": 109,
+       "res": 0.0,
+       "interval": 2.8,
+       "aspd": 100,
+       "block": 1,
+       "level": 55,
+       "phase": 2,
+       "dps": 291,
+       "skillFactor": 1.051,
+       "skillGain": 1.2,
+       "skillTargets": 99,
+       "skillSlow": 0.5
+      }
+     }
+    }
+   },
+   "modules": {
+    "": {
+     "normal": {
+      "level": 0,
+      "stats": {
+       "atk": 0,
+       "hp": 0,
+       "def": 0,
+       "res": 0.0,
+       "aspd": 0,
+       "block": 0
+      },
+      "talents": [
+       {
+        "pot": 0,
+        "atk": 0.08
+       },
+       {
+        "pot": 4,
+        "atk": 0.1
+       }
+      ]
+     },
+     "elite": {
+      "level": 0,
+      "stats": {
+       "atk": -37,
+       "hp": -100,
+       "def": 0,
+       "res": 0.0,
+       "aspd": 0,
+       "block": 0
+      },
+      "talents": [
+       {
+        "pot": 0,
+        "atk": 0.13
+       },
+       {
+        "pot": 4,
+        "atk": 0.15
+       }
+      ]
+     }
+    },
+    "uniequip_002_bdhkgt": {
+     "normal": {
+      "level": 0,
+      "stats": {
+       "atk": 0,
+       "hp": 0,
+       "def": 0,
+       "res": 0.0,
+       "aspd": 0,
+       "block": 0
+      },
+      "talents": [
+       {
+        "pot": 0,
+        "atk": 0.08
+       },
+       {
+        "pot": 4,
+        "atk": 0.1
+       }
+      ]
+     },
+     "elite": {
+      "level": 1,
+      "stats": {
+       "atk": 0,
+       "hp": 0,
+       "def": 0,
+       "res": 0.0,
+       "aspd": 0,
+       "block": 0
+      },
+      "talents": [
+       {
+        "pot": 0,
+        "atk": 0.13,
+        "defIgnore": 100.0
+       },
+       {
+        "pot": 4,
+        "atk": 0.15,
+        "defIgnore": 100.0
        }
       ]
      }
@@ -36208,11 +36828,23 @@
    "stack": {
     "kind": "covenant",
     "covenants": [
-     "莱塔尼亚"
+     "莱塔尼亚",
+     "精准"
     ],
-    "amount": 4,
+    "amount": 3,
     "cap": null,
-    "perRound": 4,
+    "perRound": 3,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "莱塔尼亚",
+     "精准"
+    ],
+    "amount": 6,
+    "cap": null,
+    "perRound": 6,
     "temporary": false
    },
    "consumes": [],
@@ -36556,6 +37188,16 @@
     "amount": 2,
     "cap": null,
     "perRound": 2,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "乌萨斯"
+    ],
+    "amount": 4,
+    "cap": null,
+    "perRound": 4,
     "temporary": false
    },
    "consumes": [],
@@ -37225,7 +37867,8 @@
    "stack": {
     "kind": "once",
     "covenants": [
-     "炎"
+     "炎",
+     "坚守"
     ],
     "amount": 0,
     "cap": null,
@@ -39833,6 +40476,16 @@
     "perRound": 6.0,
     "temporary": false
    },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "阿戈尔"
+    ],
+    "amount": 8,
+    "cap": 16,
+    "perRound": 12.0,
+    "temporary": false
+   },
    "consumes": [],
    "defaultModule": "uniequip_002_skadi",
    "skills": {
@@ -40790,6 +41443,14 @@
     "skillGain": 0.14,
     "skillZone": 0.14,
     "skillSlow": 0.6,
+    "groundField": {
+     "seconds": 31.0,
+     "radius": 2.0,
+     "damage": 0.14,
+     "heavyWeight": 3,
+     "heavyDamage": 1.2,
+     "heavySlow": 0.6
+    },
     "talents": [
      {
       "pot": 0,
@@ -40822,6 +41483,14 @@
     "skillGain": 0.17,
     "skillZone": 0.17,
     "skillSlow": 0.7,
+    "groundField": {
+     "seconds": 32.0,
+     "radius": 2.0,
+     "damage": 0.17,
+     "heavyWeight": 3,
+     "heavyDamage": 1.5,
+     "heavySlow": 0.7
+    },
     "talents": [
      {
       "pot": 0,
@@ -40948,7 +41617,15 @@
        "skillFactor": 0.971,
        "skillGain": 0.14,
        "skillZone": 0.14,
-       "skillSlow": 0.6
+       "skillSlow": 0.6,
+       "groundField": {
+        "seconds": 31.0,
+        "radius": 2.0,
+        "damage": 0.14,
+        "heavyWeight": 3,
+        "heavyDamage": 1.2,
+        "heavySlow": 0.6
+       }
       }
      },
      "elite": {
@@ -40978,7 +41655,15 @@
        "skillFactor": 0.972,
        "skillGain": 0.17,
        "skillZone": 0.17,
-       "skillSlow": 0.7
+       "skillSlow": 0.7,
+       "groundField": {
+        "seconds": 32.0,
+        "radius": 2.0,
+        "damage": 0.17,
+        "heavyWeight": 3,
+        "heavyDamage": 1.5,
+        "heavySlow": 0.7
+       }
       }
      }
     }
@@ -42842,7 +43527,7 @@
    "skillIndex": 0,
    "normalSkill": {
     "name": "大丑的愤怒",
-    "description": "攻击间隔缩短，攻击力+160%，生命力+60%，技能期间免疫异常状态并同时攻击敌方与我方",
+    "description": "攻击间隔缩短，攻击力+160%，生命上限+60%，技能期间免疫异常状态并同时攻击敌方与我方",
     "spCost": 21,
     "initSp": 5,
     "duration": 20.0,
@@ -42850,7 +43535,7 @@
    },
    "eliteSkill": {
     "name": "大丑的愤怒",
-    "description": "攻击间隔缩短，攻击力+190%，生命力+75%，技能期间免疫异常状态并同时攻击敌方与我方",
+    "description": "攻击间隔缩短，攻击力+190%，生命上限+75%，技能期间免疫异常状态并同时攻击敌方与我方",
     "spCost": 18,
     "initSp": 10,
     "duration": 20.0,
@@ -42877,6 +43562,7 @@
     "dps": 432,
     "skillFactor": 2.362,
     "skillGain": 4.16,
+    "skillHp": 0.6,
     "talents": [
      {
       "pot": 0,
@@ -42905,6 +43591,7 @@
     "dps": 532,
     "skillFactor": 2.618,
     "skillGain": 4.64,
+    "skillHp": 0.75,
     "talents": [
      {
       "pot": 0,
@@ -42932,7 +43619,7 @@
      "normal": {
       "skill": {
        "name": "大丑的愤怒",
-       "description": "攻击间隔缩短，攻击力+160%，生命力+60%，技能期间免疫异常状态并同时攻击敌方与我方",
+       "description": "攻击间隔缩短，攻击力+160%，生命上限+60%，技能期间免疫异常状态并同时攻击敌方与我方",
        "spCost": 21,
        "initSp": 5,
        "duration": 20.0,
@@ -42954,13 +43641,14 @@
        "phase": 2,
        "dps": 432,
        "skillFactor": 2.362,
-       "skillGain": 4.16
+       "skillGain": 4.16,
+       "skillHp": 0.6
       }
      },
      "elite": {
       "skill": {
        "name": "大丑的愤怒",
-       "description": "攻击间隔缩短，攻击力+190%，生命力+75%，技能期间免疫异常状态并同时攻击敌方与我方",
+       "description": "攻击间隔缩短，攻击力+190%，生命上限+75%，技能期间免疫异常状态并同时攻击敌方与我方",
        "spCost": 18,
        "initSp": 10,
        "duration": 20.0,
@@ -42982,7 +43670,8 @@
        "phase": 2,
        "dps": 532,
        "skillFactor": 2.618,
-       "skillGain": 4.64
+       "skillGain": 4.64,
+       "skillHp": 0.75
       }
      }
     }
@@ -44417,16 +45106,7 @@
    "roles": [
     "盾位"
    ],
-   "stack": {
-    "kind": "once",
-    "covenants": [
-     "谢拉格"
-    ],
-    "amount": 0,
-    "cap": null,
-    "perRound": 0,
-    "temporary": false
-   },
+   "stack": null,
    "consumes": [],
    "defaultModule": "uniequip_002_aurora",
    "skills": {
@@ -45309,11 +45989,23 @@
    "stack": {
     "kind": "covenant",
     "covenants": [
-     "伊比利亚"
+     "伊比利亚",
+     "奥术"
     ],
-    "amount": 12,
-    "cap": 12,
-    "perRound": 9.0,
+    "amount": 16,
+    "cap": 16,
+    "perRound": 12.0,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "伊比利亚",
+     "奥术"
+    ],
+    "amount": 32,
+    "cap": 32,
+    "perRound": 24.0,
     "temporary": false
    },
    "consumes": [],
@@ -45827,9 +46519,20 @@
      "萨尔贡",
      "不屈"
     ],
-    "amount": 4,
+    "amount": 6,
     "cap": 12,
     "perRound": 9.0,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "萨尔贡",
+     "不屈"
+    ],
+    "amount": 12,
+    "cap": 24,
+    "perRound": 18.0,
     "temporary": false
    },
    "consumes": [],
@@ -48508,9 +49211,20 @@
      "萨尔贡",
      "坚守"
     ],
-    "amount": 2,
-    "cap": 4,
-    "perRound": 3.0,
+    "amount": 5,
+    "cap": 5,
+    "perRound": 3.75,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "萨尔贡",
+     "坚守"
+    ],
+    "amount": 10,
+    "cap": 10,
+    "perRound": 7.5,
     "temporary": false
    },
    "consumes": [],
@@ -48770,6 +49484,7 @@
        {
         "scope": "members",
         "members": [
+         "Pith（优等生）",
          "Raidian",
          "令",
          "冻河",
@@ -48805,6 +49520,7 @@
        {
         "scope": "members",
         "members": [
+         "Pith（优等生）",
          "Raidian",
          "令",
          "冻河",
@@ -48857,6 +49573,7 @@
        {
         "scope": "members",
         "members": [
+         "Pith（优等生）",
          "Raidian",
          "令",
          "冻河",
@@ -48892,6 +49609,7 @@
        {
         "scope": "members",
         "members": [
+         "Pith（优等生）",
          "Raidian",
          "令",
          "冻河",
@@ -49075,6 +49793,7 @@
          {
           "scope": "members",
           "members": [
+           "Pith（优等生）",
            "Raidian",
            "令",
            "冻河",
@@ -49110,6 +49829,7 @@
          {
           "scope": "members",
           "members": [
+           "Pith（优等生）",
            "Raidian",
            "令",
            "冻河",
@@ -49158,6 +49878,7 @@
          {
           "scope": "members",
           "members": [
+           "Pith（优等生）",
            "Raidian",
            "令",
            "冻河",
@@ -49193,6 +49914,7 @@
          {
           "scope": "members",
           "members": [
+           "Pith（优等生）",
            "Raidian",
            "令",
            "冻河",
@@ -49243,6 +49965,7 @@
          {
           "scope": "members",
           "members": [
+           "Pith（优等生）",
            "Raidian",
            "令",
            "冻河",
@@ -49278,6 +50001,7 @@
          {
           "scope": "members",
           "members": [
+           "Pith（优等生）",
            "Raidian",
            "令",
            "冻河",
@@ -49326,6 +50050,7 @@
          {
           "scope": "members",
           "members": [
+           "Pith（优等生）",
            "Raidian",
            "令",
            "冻河",
@@ -49364,6 +50089,7 @@
          {
           "scope": "members",
           "members": [
+           "Pith（优等生）",
            "Raidian",
            "令",
            "冻河",
@@ -49978,6 +50704,17 @@
     "perRound": 1,
     "temporary": false
    },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "伊比利亚",
+     "聚合"
+    ],
+    "amount": 2,
+    "cap": null,
+    "perRound": 2,
+    "temporary": false
+   },
    "consumes": [],
    "defaultModule": "uniequip_002_lumen",
    "skills": {
@@ -50501,6 +51238,16 @@
     "amount": 2,
     "cap": 20,
     "perRound": 15.0,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "阿戈尔"
+    ],
+    "amount": 4,
+    "cap": 40,
+    "perRound": 30.0,
     "temporary": false
    },
    "consumes": [],
@@ -51542,6 +52289,17 @@
     "perRound": 2,
     "temporary": false
    },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "维多利亚",
+     "坚守"
+    ],
+    "amount": 4,
+    "cap": null,
+    "perRound": 4,
+    "temporary": false
+   },
    "consumes": [],
    "defaultModule": "uniequip_002_jesca2",
    "skills": {
@@ -52175,6 +52933,14 @@
     "amount": 1,
     "cap": null,
     "perRound": 1,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "self",
+    "covenants": [],
+    "amount": 2,
+    "cap": null,
+    "perRound": 2,
     "temporary": false
    },
    "consumes": [],
@@ -52996,9 +53762,19 @@
     "covenants": [
      "伊比利亚"
     ],
-    "amount": 2,
+    "amount": 3,
     "cap": null,
-    "perRound": 2,
+    "perRound": 3,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "伊比利亚"
+    ],
+    "amount": 6,
+    "cap": null,
+    "perRound": 6,
     "temporary": false
    },
    "consumes": [],
@@ -53370,6 +54146,14 @@
     "amount": 2,
     "cap": null,
     "perRound": 2,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "adjacent",
+    "covenants": [],
+    "amount": 4,
+    "cap": null,
+    "perRound": 4,
     "temporary": false
    },
    "consumes": [],
@@ -54153,6 +54937,16 @@
     "amount": 2,
     "cap": 18,
     "perRound": 13.5,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "奥术"
+    ],
+    "amount": 4,
+    "cap": 36,
+    "perRound": 27.0,
     "temporary": false
    },
    "consumes": [],
@@ -55768,6 +56562,7 @@
     "dps": 236,
     "skillFactor": 1.043,
     "skillGain": 1.3,
+    "areaBurst": 1.3,
     "talents": [
      {
       "pot": 0,
@@ -55800,6 +56595,7 @@
     "dps": 278,
     "skillFactor": 1.107,
     "skillGain": 1.6,
+    "areaBurst": 1.6,
     "talents": [
      {
       "pot": 0,
@@ -55917,7 +56713,8 @@
        "phase": 2,
        "dps": 236,
        "skillFactor": 1.043,
-       "skillGain": 1.3
+       "skillGain": 1.3,
+       "areaBurst": 1.3
       }
      },
      "elite": {
@@ -55945,7 +56742,8 @@
        "phase": 2,
        "dps": 278,
        "skillFactor": 1.107,
-       "skillGain": 1.6
+       "skillGain": 1.6,
+       "areaBurst": 1.6
       }
      }
     },
@@ -56403,6 +57201,16 @@
     "perRound": 4,
     "temporary": true
    },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "乌萨斯"
+    ],
+    "amount": 8,
+    "cap": null,
+    "perRound": 8,
+    "temporary": true
+   },
    "consumes": [],
    "defaultModule": "uniequip_002_leto",
    "skills": {
@@ -56839,6 +57647,17 @@
     "amount": 1,
     "cap": 12,
     "perRound": 9.0,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "炎",
+     "维多利亚"
+    ],
+    "amount": 2,
+    "cap": 24,
+    "perRound": 18.0,
     "temporary": false
    },
    "consumes": [],
@@ -57428,9 +58247,20 @@
      "卡西米尔",
      "迅捷"
     ],
-    "amount": 1,
+    "amount": 2,
     "cap": null,
-    "perRound": 1,
+    "perRound": 2,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "卡西米尔",
+     "迅捷"
+    ],
+    "amount": 4,
+    "cap": null,
+    "perRound": 4,
     "temporary": false
    },
    "consumes": [],
@@ -62031,6 +62861,14 @@
     "perRound": 6.75,
     "temporary": false
    },
+   "eliteStack": {
+    "kind": "self",
+    "covenants": [],
+    "amount": 6,
+    "cap": 18,
+    "perRound": 13.5,
+    "temporary": false
+   },
    "consumes": [],
    "defaultModule": "uniequip_002_blemsh",
    "skills": {
@@ -65220,6 +66058,17 @@
     "perRound": 9.0,
     "temporary": false
    },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "卡西米尔",
+     "不屈"
+    ],
+    "amount": 4,
+    "cap": 24,
+    "perRound": 18.0,
+    "temporary": false
+   },
    "consumes": [],
    "defaultModule": "uniequip_002_gravel",
    "skills": {
@@ -65467,6 +66316,7 @@
          "奥斯塔",
          "娜仁图亚",
          "安哲拉",
+         "截云",
          "承曦格雷伊",
          "提丰",
          "早露",
@@ -65509,6 +66359,7 @@
          "奥斯塔",
          "娜仁图亚",
          "安哲拉",
+         "截云",
          "承曦格雷伊",
          "提丰",
          "早露",
@@ -65568,6 +66419,7 @@
          "奥斯塔",
          "娜仁图亚",
          "安哲拉",
+         "截云",
          "承曦格雷伊",
          "提丰",
          "早露",
@@ -65610,6 +66462,7 @@
          "奥斯塔",
          "娜仁图亚",
          "安哲拉",
+         "截云",
          "承曦格雷伊",
          "提丰",
          "早露",
@@ -65657,6 +66510,14 @@
     "amount": 3,
     "cap": null,
     "perRound": 3,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "adjacent",
+    "covenants": [],
+    "amount": 6,
+    "cap": null,
+    "perRound": 6,
     "temporary": false
    },
    "consumes": [],
@@ -65867,6 +66728,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -65909,6 +66771,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -65964,6 +66827,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -66006,6 +66870,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -66063,6 +66928,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -66105,6 +66971,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -66160,6 +67027,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -66203,6 +67071,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -66261,6 +67130,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -66303,6 +67173,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -66359,6 +67230,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -66402,6 +67274,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -66459,6 +67332,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -66501,6 +67375,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -66556,6 +67431,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -66599,6 +67475,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -66763,6 +67640,17 @@
     "amount": 2,
     "cap": 20,
     "perRound": 15.0,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "莱塔尼亚",
+     "聚合"
+    ],
+    "amount": 4,
+    "cap": 40,
+    "perRound": 30.0,
     "temporary": false
    },
    "consumes": [],
@@ -68580,6 +69468,17 @@
     "amount": 2,
     "cap": null,
     "perRound": 2,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "维多利亚",
+     "奇迹"
+    ],
+    "amount": 4,
+    "cap": null,
+    "perRound": 4,
     "temporary": false
    },
    "consumes": [],
@@ -70518,6 +71417,17 @@
     "perRound": 2,
     "temporary": false
    },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "坚守",
+     "助力"
+    ],
+    "amount": 4,
+    "cap": null,
+    "perRound": 4,
+    "temporary": false
+   },
    "consumes": [],
    "defaultModule": "uniequip_002_robrta",
    "skills": {
@@ -70822,6 +71732,17 @@
     "amount": 6,
     "cap": 12,
     "perRound": 9.0,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "卡西米尔",
+     "突袭"
+    ],
+    "amount": 12,
+    "cap": 24,
+    "perRound": 18.0,
     "temporary": false
    },
    "consumes": [],
@@ -71296,10 +72217,7 @@
    ],
    "roles": [],
    "stack": null,
-   "consumes": [
-    "投资人",
-    "炎"
-   ],
+   "consumes": [],
    "defaultModule": "uniequip_002_lmlee",
    "skills": {
     "skchr_lmlee_1": {
@@ -72945,9 +73863,19 @@
     "covenants": [
      "萨尔贡"
     ],
-    "amount": 1,
-    "cap": 2,
-    "perRound": 1.5,
+    "amount": 3,
+    "cap": 3,
+    "perRound": 2.25,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "萨尔贡"
+    ],
+    "amount": 6,
+    "cap": 6,
+    "perRound": 4.5,
     "temporary": false
    },
    "consumes": [],
@@ -73268,7 +74196,9 @@
    ],
    "roles": [],
    "stack": null,
-   "consumes": [],
+   "consumes": [
+    "伊比利亚"
+   ],
    "defaultModule": "uniequip_002_irene",
    "skills": {
     "skchr_irene_1": {
@@ -73541,9 +74471,7 @@
        {
         "pot": 0,
         "defIgnoreRatio": 0.3,
-        "notes": [
-         "攻击时无视敌人70点的防御力"
-        ]
+        "defIgnore": 70.0
        }
       ]
      }
@@ -75791,6 +76719,16 @@
     "amount": 2,
     "cap": 20,
     "perRound": 15.0,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "叙拉古"
+    ],
+    "amount": 4,
+    "cap": 40,
+    "perRound": 30.0,
     "temporary": false
    },
    "consumes": [],
@@ -78604,21 +79542,21 @@
        {
         "pot": 0,
         "aspd": 10.8,
+        "defIgnore": 100.0,
         "notes": [
          "自身生命会不断流失（该效果不会使生命降至0）",
          "生命值高于50%时获得+25%攻击力的精力充沛",
-         "高于80%效果翻倍",
-         "攻击时无视敌人100点的防御力"
+         "高于80%效果翻倍"
         ]
        },
        {
         "pot": 4,
         "aspd": 12.0,
+        "defIgnore": 100.0,
         "notes": [
          "自身生命会不断流失（该效果不会使生命降至0）",
          "生命值高于50%时获得+25%攻击力的精力充沛",
-         "高于80%效果翻倍",
-         "攻击时无视敌人100点的防御力"
+         "高于80%效果翻倍"
         ]
        }
       ]
@@ -79174,7 +80112,8 @@
    "roles": [],
    "stack": null,
    "consumes": [
-    "精准"
+    "精准",
+    "迅捷"
    ],
    "defaultModule": "uniequip_002_lemuen",
    "skills": {
@@ -79453,6 +80392,62 @@
        }
       ]
      }
+    },
+    "uniequip_003_lemuen": {
+     "normal": {
+      "level": 0,
+      "stats": {
+       "atk": 0,
+       "hp": 0,
+       "def": 0,
+       "res": 0.0,
+       "aspd": 0,
+       "block": 0
+      },
+      "talents": [
+       {
+        "pot": 0,
+        "dmg": 0.045,
+        "atk": 0.1
+       },
+       {
+        "pot": 4,
+        "dmg": 0.054,
+        "atk": 0.1
+       }
+      ]
+     },
+     "elite": {
+      "level": 3,
+      "stats": {
+       "atk": 0,
+       "hp": -120,
+       "def": 20,
+       "res": 0.0,
+       "aspd": 0,
+       "block": 0
+      },
+      "talents": [
+       {
+        "pot": 0,
+        "dmg": 0.066,
+        "atk": 0.1,
+        "notes": [
+         "蕾缪安可以攻击到所有被通缉的目标",
+         "攻击越远的敌人造成的伤害越高（最高提升15%）"
+        ]
+       },
+       {
+        "pot": 4,
+        "dmg": 0.075,
+        "atk": 0.1,
+        "notes": [
+         "蕾缪安可以攻击到所有被通缉的目标",
+         "攻击越远的敌人造成的伤害越高（最高提升15%）"
+        ]
+       }
+      ]
+     }
     }
    }
   },
@@ -79594,6 +80589,19 @@
     "amplify": {
      "type": "capFlat",
      "value": 7,
+     "scope": "sameCovenant"
+    }
+   },
+   "eliteStack": {
+    "kind": "amplifier",
+    "covenants": [],
+    "amount": 0,
+    "cap": null,
+    "perRound": 0,
+    "temporary": false,
+    "amplify": {
+     "type": "capFlat",
+     "value": 14,
      "scope": "sameCovenant"
     }
    },
@@ -80132,6 +81140,16 @@
     "perRound": 4,
     "temporary": false
    },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "坚守"
+    ],
+    "amount": 8,
+    "cap": null,
+    "perRound": 8,
+    "temporary": false
+   },
    "consumes": [],
    "defaultModule": "uniequip_002_snakek",
    "skills": {
@@ -80428,16 +81446,7 @@
    "roles": [
     "奶位"
    ],
-   "stack": {
-    "kind": "once",
-    "covenants": [
-     "聚合"
-    ],
-    "amount": 0,
-    "cap": null,
-    "perRound": 0,
-    "temporary": false
-   },
+   "stack": null,
    "consumes": [],
    "defaultModule": "uniequip_002_chnut",
    "skills": {
@@ -80749,7 +81758,16 @@
    "roles": [
     "盾位"
    ],
-   "stack": null,
+   "stack": {
+    "kind": "once",
+    "covenants": [
+     "谢拉格"
+    ],
+    "amount": 0,
+    "cap": null,
+    "perRound": 0,
+    "temporary": false
+   },
    "consumes": [],
    "defaultModule": "uniequip_002_yak",
    "skills": {
@@ -80943,6 +81961,364 @@
         "res": 15.0,
         "notes": [
          "能够阻挡四个敌人"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  "诗怀雅": {
+   "profession": "近卫",
+   "subProfession": "教官",
+   "position": "近战",
+   "blockCount": 2,
+   "skillIndex": 0,
+   "normalSkill": {
+    "name": "指挥调度",
+    "description": "第一天赋生效范围扩大，效果提升至2倍",
+    "spCost": 55,
+    "initSp": 20,
+    "duration": 21.0,
+    "spType": "自动回复"
+   },
+   "eliteSkill": {
+    "name": "指挥调度",
+    "description": "第一天赋生效范围大幅度扩大，效果提升至2倍",
+    "spCost": 50,
+    "initSp": 20,
+    "duration": 27.0,
+    "spType": "自动回复"
+   },
+   "normalRange": {
+    "base": "2-2",
+    "skill": "x-1"
+   },
+   "eliteRange": {
+    "base": "2-2",
+    "skill": "x-2"
+   },
+   "normalStats": {
+    "atk": 551,
+    "hp": 1378,
+    "def": 346,
+    "res": 0.0,
+    "interval": 1.05,
+    "aspd": 100,
+    "block": 2,
+    "level": 1,
+    "phase": 2,
+    "dps": 525,
+    "skillFactor": 1.0,
+    "talents": [
+     {
+      "pot": 0,
+      "auras": [
+       {
+        "scope": "around8Melee",
+        "atk": 0.1
+       }
+      ]
+     },
+     {
+      "pot": 4,
+      "auras": [
+       {
+        "scope": "around8Melee",
+        "atk": 0.12
+       }
+      ]
+     }
+    ]
+   },
+   "eliteStats": {
+    "atk": 679,
+    "hp": 1898,
+    "def": 396,
+    "res": 0.0,
+    "interval": 1.05,
+    "aspd": 100,
+    "block": 2,
+    "level": 60,
+    "phase": 2,
+    "dps": 647,
+    "skillFactor": 1.0,
+    "talents": [
+     {
+      "pot": 0,
+      "auras": [
+       {
+        "scope": "around8Melee",
+        "atk": 0.1
+       }
+      ]
+     },
+     {
+      "pot": 4,
+      "auras": [
+       {
+        "scope": "around8Melee",
+        "atk": 0.12
+       }
+      ]
+     }
+    ]
+   },
+   "potential": [
+    {},
+    {},
+    {
+     "atk": 26.0
+    },
+    {},
+    {}
+   ],
+   "roles": [],
+   "stack": null,
+   "consumes": [],
+   "defaultModule": "uniequip_002_swire",
+   "skills": {
+    "skchr_swire_1": {
+     "normal": {
+      "skill": {
+       "name": "指挥调度",
+       "description": "第一天赋生效范围扩大，效果提升至2倍",
+       "spCost": 55,
+       "initSp": 20,
+       "duration": 21.0,
+       "spType": "自动回复"
+      },
+      "range": {
+       "base": "2-2",
+       "skill": "x-1"
+      },
+      "stats": {
+       "atk": 551,
+       "hp": 1378,
+       "def": 346,
+       "res": 0.0,
+       "interval": 1.05,
+       "aspd": 100,
+       "block": 2,
+       "level": 1,
+       "phase": 2,
+       "dps": 525,
+       "skillFactor": 1.0
+      }
+     },
+     "elite": {
+      "skill": {
+       "name": "指挥调度",
+       "description": "第一天赋生效范围大幅度扩大，效果提升至2倍",
+       "spCost": 50,
+       "initSp": 20,
+       "duration": 27.0,
+       "spType": "自动回复"
+      },
+      "range": {
+       "base": "2-2",
+       "skill": "x-2"
+      },
+      "stats": {
+       "atk": 679,
+       "hp": 1898,
+       "def": 396,
+       "res": 0.0,
+       "interval": 1.05,
+       "aspd": 100,
+       "block": 2,
+       "level": 60,
+       "phase": 2,
+       "dps": 647,
+       "skillFactor": 1.0
+      }
+     }
+    },
+    "skchr_swire_2": {
+     "normal": {
+      "skill": {
+       "name": "协同作战",
+       "description": "攻击力+40%，第一天赋效果提升至2.4倍",
+       "spCost": 55,
+       "initSp": 20,
+       "duration": 18.0,
+       "spType": "攻击回复"
+      },
+      "range": {
+       "base": "2-2",
+       "skill": null
+      },
+      "stats": {
+       "atk": 551,
+       "hp": 1378,
+       "def": 346,
+       "res": 0.0,
+       "interval": 1.05,
+       "aspd": 100,
+       "block": 2,
+       "level": 1,
+       "phase": 2,
+       "dps": 525,
+       "skillFactor": 1.073,
+       "skillGain": 1.4
+      }
+     },
+     "elite": {
+      "skill": {
+       "name": "协同作战",
+       "description": "攻击力+50%，第一天赋效果提升至2.7倍",
+       "spCost": 50,
+       "initSp": 20,
+       "duration": 21.0,
+       "spType": "攻击回复"
+      },
+      "range": {
+       "base": "2-2",
+       "skill": null
+      },
+      "stats": {
+       "atk": 679,
+       "hp": 1898,
+       "def": 396,
+       "res": 0.0,
+       "interval": 1.05,
+       "aspd": 100,
+       "block": 2,
+       "level": 60,
+       "phase": 2,
+       "dps": 647,
+       "skillFactor": 1.15,
+       "skillGain": 1.5
+      }
+     }
+    }
+   },
+   "modules": {
+    "": {
+     "normal": {
+      "level": 0,
+      "stats": {
+       "atk": 0,
+       "hp": 0,
+       "def": 0,
+       "res": 0.0,
+       "aspd": 0,
+       "block": 0
+      },
+      "talents": [
+       {
+        "pot": 0,
+        "auras": [
+         {
+          "scope": "around8Melee",
+          "atk": 0.1
+         }
+        ]
+       },
+       {
+        "pot": 4,
+        "auras": [
+         {
+          "scope": "around8Melee",
+          "atk": 0.12
+         }
+        ]
+       }
+      ]
+     },
+     "elite": {
+      "level": 0,
+      "stats": {
+       "atk": -50,
+       "hp": -120,
+       "def": 0,
+       "res": 0.0,
+       "aspd": 0,
+       "block": 0
+      },
+      "talents": [
+       {
+        "pot": 0,
+        "auras": [
+         {
+          "scope": "around8Melee",
+          "atk": 0.1
+         }
+        ]
+       },
+       {
+        "pot": 4,
+        "auras": [
+         {
+          "scope": "around8Melee",
+          "atk": 0.12
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "uniequip_002_swire": {
+     "normal": {
+      "level": 0,
+      "stats": {
+       "atk": 0,
+       "hp": 0,
+       "def": 0,
+       "res": 0.0,
+       "aspd": 0,
+       "block": 0
+      },
+      "talents": [
+       {
+        "pot": 0,
+        "auras": [
+         {
+          "scope": "around8Melee",
+          "atk": 0.1
+         }
+        ]
+       },
+       {
+        "pot": 4,
+        "auras": [
+         {
+          "scope": "around8Melee",
+          "atk": 0.12
+         }
+        ]
+       }
+      ]
+     },
+     "elite": {
+      "level": 1,
+      "stats": {
+       "atk": 0,
+       "hp": 0,
+       "def": 0,
+       "res": 0.0,
+       "aspd": 0,
+       "block": 0
+      },
+      "talents": [
+       {
+        "pot": 0,
+        "dmg": 0.15,
+        "auras": [
+         {
+          "scope": "around8Melee",
+          "atk": 0.1
+         }
+        ]
+       },
+       {
+        "pot": 4,
+        "dmg": 0.15,
+        "auras": [
+         {
+          "scope": "around8Melee",
+          "atk": 0.12
+         }
         ]
        }
       ]
@@ -82344,6 +83720,16 @@
     "perRound": 12.0,
     "temporary": false
    },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "突袭"
+    ],
+    "amount": 8,
+    "cap": 32,
+    "perRound": 24.0,
+    "temporary": false
+   },
    "consumes": [],
    "defaultModule": "uniequip_002_hodrer",
    "skills": {
@@ -82858,6 +84244,17 @@
     "amount": 4,
     "cap": 12,
     "perRound": 9.0,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "乌萨斯",
+     "突袭"
+    ],
+    "amount": 8,
+    "cap": 24,
+    "perRound": 18.0,
     "temporary": false
    },
    "consumes": [],
@@ -84010,6 +85407,17 @@
     "perRound": 10,
     "temporary": false
    },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "精准",
+     "助力"
+    ],
+    "amount": 20,
+    "cap": null,
+    "perRound": 20,
+    "temporary": false
+   },
    "consumes": [],
    "defaultModule": "uniequip_002_rosmon",
    "skills": {
@@ -84470,14 +85878,14 @@
    ],
    "roles": [],
    "stack": {
-    "kind": "once",
+    "kind": "covenant",
     "covenants": [
      "奥术",
      "远见"
     ],
-    "amount": 0,
+    "amount": 3,
     "cap": null,
-    "perRound": 0,
+    "perRound": 12,
     "temporary": false
    },
    "consumes": [
@@ -84979,6 +86387,17 @@
     "amount": 1,
     "cap": 12,
     "perRound": 9.0,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "聚合",
+     "奇迹"
+    ],
+    "amount": 2,
+    "cap": 24,
+    "perRound": 18.0,
     "temporary": false
    },
    "consumes": [],
@@ -86667,6 +88086,16 @@
     "perRound": 1.5,
     "temporary": false
    },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "卡西米尔"
+    ],
+    "amount": 2,
+    "cap": 4,
+    "perRound": 3.0,
+    "temporary": false
+   },
    "consumes": [],
    "defaultModule": "uniequip_002_wildmn",
    "skills": {
@@ -86917,6 +88346,7 @@
        {
         "scope": "members",
         "members": [
+         "Pith（优等生）",
          "Raidian",
          "令",
          "冻河",
@@ -86953,6 +88383,7 @@
        {
         "scope": "members",
         "members": [
+         "Pith（优等生）",
          "Raidian",
          "令",
          "冻河",
@@ -87005,6 +88436,7 @@
        {
         "scope": "members",
         "members": [
+         "Pith（优等生）",
          "Raidian",
          "令",
          "冻河",
@@ -87041,6 +88473,7 @@
        {
         "scope": "members",
         "members": [
+         "Pith（优等生）",
          "Raidian",
          "令",
          "冻河",
@@ -87283,6 +88716,7 @@
          {
           "scope": "members",
           "members": [
+           "Pith（优等生）",
            "Raidian",
            "令",
            "冻河",
@@ -87319,6 +88753,7 @@
          {
           "scope": "members",
           "members": [
+           "Pith（优等生）",
            "Raidian",
            "令",
            "冻河",
@@ -87368,6 +88803,7 @@
          {
           "scope": "members",
           "members": [
+           "Pith（优等生）",
            "Raidian",
            "令",
            "冻河",
@@ -87404,6 +88840,7 @@
          {
           "scope": "members",
           "members": [
+           "Pith（优等生）",
            "Raidian",
            "令",
            "冻河",
@@ -87455,6 +88892,7 @@
          {
           "scope": "members",
           "members": [
+           "Pith（优等生）",
            "Raidian",
            "令",
            "冻河",
@@ -87491,6 +88929,7 @@
          {
           "scope": "members",
           "members": [
+           "Pith（优等生）",
            "Raidian",
            "令",
            "冻河",
@@ -87540,6 +88979,7 @@
          {
           "scope": "members",
           "members": [
+           "Pith（优等生）",
            "Raidian",
            "令",
            "冻河",
@@ -87579,6 +89019,7 @@
          {
           "scope": "members",
           "members": [
+           "Pith（优等生）",
            "Raidian",
            "令",
            "冻河",
@@ -87633,6 +89074,7 @@
          {
           "scope": "members",
           "members": [
+           "Pith（优等生）",
            "Raidian",
            "令",
            "冻河",
@@ -87669,6 +89111,7 @@
          {
           "scope": "members",
           "members": [
+           "Pith（优等生）",
            "Raidian",
            "令",
            "冻河",
@@ -87718,6 +89161,7 @@
          {
           "scope": "members",
           "members": [
+           "Pith（优等生）",
            "Raidian",
            "令",
            "冻河",
@@ -87757,6 +89201,7 @@
          {
           "scope": "members",
           "members": [
+           "Pith（优等生）",
            "Raidian",
            "令",
            "冻河",
@@ -88228,16 +89673,7 @@
     {}
    ],
    "roles": [],
-   "stack": {
-    "kind": "covenant",
-    "covenants": [
-     "突袭"
-    ],
-    "amount": 3,
-    "cap": null,
-    "perRound": 3,
-    "temporary": false
-   },
+   "stack": null,
    "consumes": [],
    "defaultModule": "uniequip_002_sidero",
    "skills": {
@@ -88490,6 +89926,12 @@
     "dps": 381,
     "skillFactor": 1.02,
     "skillTargets": 5,
+    "slashes": {
+     "count": 10,
+     "interval": 0.3,
+     "damage": 1.8,
+     "finisher": 3.0
+    },
     "skillPush": {
      "cells": 0.8,
      "pull": true
@@ -88525,6 +89967,12 @@
     "dps": 491,
     "skillFactor": 1.02,
     "skillTargets": 6,
+    "slashes": {
+     "count": 10,
+     "interval": 0.3,
+     "damage": 2.0,
+     "finisher": 3.0
+    },
     "skillPush": {
      "cells": 0.8,
      "pull": true
@@ -88557,12 +90005,23 @@
     {}
    ],
    "roles": [],
-   "stack": null,
-   "consumes": [
-    "卡西米尔",
-    "莱塔尼亚",
-    "谢拉格"
-   ],
+   "stack": {
+    "kind": "self",
+    "covenants": [],
+    "amount": 8,
+    "cap": 24,
+    "perRound": 18.0,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "self",
+    "covenants": [],
+    "amount": 16,
+    "cap": 48,
+    "perRound": 36.0,
+    "temporary": false
+   },
+   "consumes": [],
    "defaultModule": "uniequip_002_blkkgt",
    "skills": {
     "skchr_blkkgt_1": {
@@ -88708,6 +90167,12 @@
        "dps": 381,
        "skillFactor": 1.02,
        "skillTargets": 5,
+       "slashes": {
+        "count": 10,
+        "interval": 0.3,
+        "damage": 1.8,
+        "finisher": 3.0
+       },
        "skillPush": {
         "cells": 0.8,
         "pull": true
@@ -88740,6 +90205,12 @@
        "dps": 491,
        "skillFactor": 1.02,
        "skillTargets": 6,
+       "slashes": {
+        "count": 10,
+        "interval": 0.3,
+        "damage": 2.0,
+        "finisher": 3.0
+       },
        "skillPush": {
         "cells": 0.8,
         "pull": true
@@ -88913,27 +90384,21 @@
         "crit": 0.06,
         "defIgnoreRatio": 0.132,
         "atk": 0.08,
-        "notes": [
-         "攻击时无视敌人70点的防御力"
-        ]
+        "defIgnore": 70.0
        },
        {
         "pot": 2,
         "crit": 0.065,
         "defIgnoreRatio": 0.132,
         "atk": 0.08,
-        "notes": [
-         "攻击时无视敌人70点的防御力"
-        ]
+        "defIgnore": 70.0
        },
        {
         "pot": 4,
         "crit": 0.065,
         "defIgnoreRatio": 0.152,
         "atk": 0.08,
-        "notes": [
-         "攻击时无视敌人70点的防御力"
-        ]
+        "defIgnore": 70.0
        }
       ]
      }
@@ -89259,6 +90724,361 @@
         "notes": [
          "使自身炼金单元影响范围内地面敌人受到的持续伤害提高22%",
          "场上存在炼金单元时，技力自然恢复速度+0.1/秒"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  "镜匠": {
+   "profession": "重装",
+   "subProfession": "本源铁卫",
+   "position": "近战",
+   "blockCount": 3,
+   "skillIndex": 1,
+   "normalSkill": {
+    "name": "“多面镜”",
+    "description": "攻击力+70%，生命上限+60%，将受到的物理与法术伤害的30%转化为一半的狂躁损伤，同时攻击阻挡的所有敌人，每次攻击额外造成相当于攻击力25%的狂躁损伤",
+    "spCost": 58,
+    "initSp": 33,
+    "duration": 35.0,
+    "spType": "自动回复"
+   },
+   "eliteSkill": {
+    "name": "“多面镜”",
+    "description": "攻击力+90%，生命上限+70%，将受到的物理与法术伤害的30%转化为一半的狂躁损伤，同时攻击阻挡的所有敌人，每次攻击额外造成相当于攻击力25%的狂躁损伤",
+    "spCost": 55,
+    "initSp": 35,
+    "duration": 35.0,
+    "spType": "自动回复"
+   },
+   "normalRange": {
+    "base": "0-1",
+    "skill": null
+   },
+   "eliteRange": {
+    "base": "0-1",
+    "skill": null
+   },
+   "normalStats": {
+    "atk": 450,
+    "hp": 2454,
+    "def": 352,
+    "res": 10.0,
+    "interval": 1.6,
+    "aspd": 100,
+    "block": 3,
+    "level": 55,
+    "phase": 1,
+    "dps": 281,
+    "skillFactor": 1.311,
+    "skillGain": 1.7,
+    "skillBlocked": true,
+    "skillHp": 0.6,
+    "talents": [
+     {
+      "pot": 0,
+      "elementBurstRegen": 0.02,
+      "notes": [
+       "若为狂躁损伤爆发，则改为3%的最大生命值"
+      ]
+     },
+     {
+      "pot": 4,
+      "elementBurstRegen": 0.02,
+      "notes": [
+       "若为狂躁损伤爆发，则改为5%的最大生命值"
+      ]
+     }
+    ]
+   },
+   "eliteStats": {
+    "atk": 575,
+    "hp": 3221,
+    "def": 478,
+    "res": 10.0,
+    "interval": 1.6,
+    "aspd": 100,
+    "block": 3,
+    "level": 50,
+    "phase": 2,
+    "dps": 359,
+    "skillFactor": 1.5,
+    "skillGain": 1.9,
+    "skillBlocked": true,
+    "skillHp": 0.7,
+    "talents": [
+     {
+      "pot": 0,
+      "elementBurstRegen": 0.02,
+      "notes": [
+       "若为狂躁损伤爆发，则改为6%的最大生命值"
+      ]
+     },
+     {
+      "pot": 4,
+      "elementBurstRegen": 0.02,
+      "notes": [
+       "若为狂躁损伤爆发，则改为8%的最大生命值"
+      ]
+     }
+    ]
+   },
+   "potential": [
+    {},
+    {},
+    {
+     "atk": 25.0
+    },
+    {},
+    {}
+   ],
+   "roles": [
+    "盾位"
+   ],
+   "stack": {
+    "kind": "additional",
+    "covenants": [],
+    "amount": 1,
+    "cap": null,
+    "perRound": 1,
+    "temporary": false
+   },
+   "consumes": [],
+   "defaultModule": "uniequip_002_caledo",
+   "skills": {
+    "skchr_caledo_1": {
+     "normal": {
+      "skill": {
+       "name": "无公差切割",
+       "description": "下次攻击对阻挡的所有敌人造成相当于攻击力220%的物理伤害，并造成相当于攻击力50%的狂躁损伤",
+       "spCost": 7,
+       "initSp": 0,
+       "duration": -1.0,
+       "spType": "受击回复"
+      },
+      "range": {
+       "base": "0-1",
+       "skill": null
+      },
+      "stats": {
+       "atk": 450,
+       "hp": 2454,
+       "def": 352,
+       "res": 10.0,
+       "interval": 1.6,
+       "aspd": 100,
+       "block": 3,
+       "level": 55,
+       "phase": 1,
+       "dps": 281,
+       "skillFactor": 1.085,
+       "skillGain": 2.2
+      }
+     },
+     "elite": {
+      "skill": {
+       "name": "无公差切割",
+       "description": "下次攻击对阻挡的所有敌人造成相当于攻击力250%的物理伤害，并造成相当于攻击力50%的狂躁损伤",
+       "spCost": 6,
+       "initSp": 0,
+       "duration": -1.0,
+       "spType": "受击回复"
+      },
+      "range": {
+       "base": "0-1",
+       "skill": null
+      },
+      "stats": {
+       "atk": 575,
+       "hp": 3221,
+       "def": 478,
+       "res": 10.0,
+       "interval": 1.6,
+       "aspd": 100,
+       "block": 3,
+       "level": 50,
+       "phase": 2,
+       "dps": 359,
+       "skillFactor": 1.16,
+       "skillGain": 2.5
+      }
+     }
+    },
+    "skchr_caledo_2": {
+     "normal": {
+      "skill": {
+       "name": "“多面镜”",
+       "description": "攻击力+70%，生命上限+60%，将受到的物理与法术伤害的30%转化为一半的狂躁损伤，同时攻击阻挡的所有敌人，每次攻击额外造成相当于攻击力25%的狂躁损伤",
+       "spCost": 58,
+       "initSp": 33,
+       "duration": 35.0,
+       "spType": "自动回复"
+      },
+      "range": {
+       "base": "0-1",
+       "skill": null
+      },
+      "stats": {
+       "atk": 450,
+       "hp": 2454,
+       "def": 352,
+       "res": 10.0,
+       "interval": 1.6,
+       "aspd": 100,
+       "block": 3,
+       "level": 55,
+       "phase": 1,
+       "dps": 281,
+       "skillFactor": 1.311,
+       "skillGain": 1.7,
+       "skillBlocked": true,
+       "skillHp": 0.6
+      }
+     },
+     "elite": {
+      "skill": {
+       "name": "“多面镜”",
+       "description": "攻击力+90%，生命上限+70%，将受到的物理与法术伤害的30%转化为一半的狂躁损伤，同时攻击阻挡的所有敌人，每次攻击额外造成相当于攻击力25%的狂躁损伤",
+       "spCost": 55,
+       "initSp": 35,
+       "duration": 35.0,
+       "spType": "自动回复"
+      },
+      "range": {
+       "base": "0-1",
+       "skill": null
+      },
+      "stats": {
+       "atk": 575,
+       "hp": 3221,
+       "def": 478,
+       "res": 10.0,
+       "interval": 1.6,
+       "aspd": 100,
+       "block": 3,
+       "level": 50,
+       "phase": 2,
+       "dps": 359,
+       "skillFactor": 1.5,
+       "skillGain": 1.9,
+       "skillBlocked": true,
+       "skillHp": 0.7
+      }
+     }
+    }
+   },
+   "modules": {
+    "": {
+     "normal": {
+      "level": 0,
+      "stats": {
+       "atk": 0,
+       "hp": 0,
+       "def": 0,
+       "res": 0.0,
+       "aspd": 0,
+       "block": 0
+      },
+      "talents": [
+       {
+        "pot": 0,
+        "elementBurstRegen": 0.02,
+        "notes": [
+         "若为狂躁损伤爆发，则改为3%的最大生命值"
+        ]
+       },
+       {
+        "pot": 4,
+        "elementBurstRegen": 0.02,
+        "notes": [
+         "若为狂躁损伤爆发，则改为5%的最大生命值"
+        ]
+       }
+      ]
+     },
+     "elite": {
+      "level": 0,
+      "stats": {
+       "atk": -25,
+       "hp": 0,
+       "def": -15,
+       "res": 0.0,
+       "aspd": 0,
+       "block": 0
+      },
+      "talents": [
+       {
+        "pot": 0,
+        "elementBurstRegen": 0.02,
+        "notes": [
+         "若为狂躁损伤爆发，则改为6%的最大生命值"
+        ]
+       },
+       {
+        "pot": 4,
+        "elementBurstRegen": 0.02,
+        "notes": [
+         "若为狂躁损伤爆发，则改为8%的最大生命值"
+        ]
+       }
+      ]
+     }
+    },
+    "uniequip_002_caledo": {
+     "normal": {
+      "level": 0,
+      "stats": {
+       "atk": 0,
+       "hp": 0,
+       "def": 0,
+       "res": 0.0,
+       "aspd": 0,
+       "block": 0
+      },
+      "talents": [
+       {
+        "pot": 0,
+        "elementBurstRegen": 0.02,
+        "notes": [
+         "若为狂躁损伤爆发，则改为3%的最大生命值"
+        ]
+       },
+       {
+        "pot": 4,
+        "elementBurstRegen": 0.02,
+        "notes": [
+         "若为狂躁损伤爆发，则改为5%的最大生命值"
+        ]
+       }
+      ]
+     },
+     "elite": {
+      "level": 1,
+      "stats": {
+       "atk": 0,
+       "hp": 0,
+       "def": 0,
+       "res": 0.0,
+       "aspd": 0,
+       "block": 0
+      },
+      "talents": [
+       {
+        "pot": 0,
+        "elementBurstRegen": 0.02,
+        "notes": [
+         "若为狂躁损伤爆发，则改为6%的最大生命值",
+         "阻挡敌人时，自身造成的元素损伤提升15%"
+        ]
+       },
+       {
+        "pot": 4,
+        "elementBurstRegen": 0.02,
+        "notes": [
+         "若为狂躁损伤爆发，则改为8%的最大生命值",
+         "阻挡敌人时，自身造成的元素损伤提升15%"
         ]
        }
       ]
@@ -90827,71 +92647,87 @@
    }
   },
   "阿米娅": {
-   "profession": "术师",
-   "subProfession": "中坚术师",
+   "profession": "医疗",
+   "subProfession": "咒愈师",
    "position": "远程",
    "blockCount": 1,
    "skillIndex": 1,
    "normalSkill": {
-    "name": "精神爆发",
-    "description": "每次攻击变为攻击力39%的7连发，随机攻击范围内的目标\n技能自动开启，持续时间结束后阿米娅晕眩10秒",
-    "spCost": 100,
-    "initSp": 0,
-    "duration": 25.0,
+    "name": "慈悲愿景",
+    "description": "立刻对攻击范围内所有敌人造成进行一次攻击力为155%的攻击并使目标在6秒内攻击速度-60，移动速度-60%，该次攻击每击中一个敌人获得攻击力+20%（最多叠加5次），接下来的伤害类型变为真实且可以同时攻击2名敌人；整场战斗中该技能只能释放一次",
+    "spCost": 28,
+    "initSp": 5,
+    "duration": 32.0,
     "spType": "自动回复"
    },
    "eliteSkill": {
-    "name": "精神爆发",
-    "description": "每次攻击变为攻击力45%的7连发，随机攻击范围内的目标\n技能自动开启，持续时间结束后阿米娅晕眩10秒",
-    "spCost": 100,
-    "initSp": 0,
-    "duration": 25.0,
+    "name": "慈悲愿景",
+    "description": "立刻对攻击范围内所有敌人造成进行一次攻击力为170%的攻击并使目标在7秒内攻击速度-60，移动速度-60%，该次攻击每击中一个敌人获得攻击力+25%（最多叠加5次），接下来的伤害类型变为真实且可以同时攻击2名敌人；整场战斗中该技能只能释放一次",
+    "spCost": 25,
+    "initSp": 10,
+    "duration": 32.0,
     "spType": "自动回复"
    },
    "normalRange": {
-    "base": "3-1",
+    "base": "3-3",
     "skill": null
    },
    "eliteRange": {
-    "base": "3-1",
+    "base": "3-3",
     "skill": null
    },
    "normalStats": {
-    "atk": 514,
-    "hp": 1198,
-    "def": 110,
+    "atk": 425,
+    "hp": 1217,
+    "def": 84,
     "res": 20.0,
     "interval": 1.6,
     "aspd": 100,
     "block": 1,
     "level": 1,
     "phase": 2,
-    "dps": 321,
-    "skillFactor": 1.0,
-    "skillGain": 2.73,
+    "dps": 266,
+    "skillFactor": 1.42,
+    "skillGain": 1.86,
+    "skillDamage": "true",
     "talents": [
      {
       "pot": 0,
+      "auras": [
+       {
+        "scope": "all",
+        "hp": 0.08,
+        "regen": 0.01
+       }
+      ],
       "sp": 1.5
      }
     ]
    },
    "eliteStats": {
-    "atk": 612,
-    "hp": 1509,
-    "def": 118,
+    "atk": 530,
+    "hp": 1466,
+    "def": 100,
     "res": 20.0,
     "interval": 1.6,
     "aspd": 100,
     "block": 1,
     "level": 60,
     "phase": 2,
-    "dps": 382,
-    "skillFactor": 1.0,
-    "skillGain": 3.15,
+    "dps": 331,
+    "skillFactor": 1.75,
+    "skillGain": 2.125,
+    "skillDamage": "true",
     "talents": [
      {
       "pot": 0,
+      "auras": [
+       {
+        "scope": "all",
+        "hp": 0.08,
+        "regen": 0.01
+       }
+      ],
       "sp": 1.5
      }
     ]
@@ -90902,12 +92738,16 @@
     },
     {},
     {
-     "atk": 30.0
+     "atk": 22.0
     },
     {},
-    {}
+    {
+     "res": 8.0
+    }
    ],
-   "roles": [],
+   "roles": [
+    "奶位"
+   ],
    "stack": {
     "kind": "amplifier",
     "covenants": [],
@@ -90921,184 +92761,137 @@
      "scope": "front"
     }
    },
+   "eliteStack": {
+    "kind": "amplifier",
+    "covenants": [],
+    "amount": 0,
+    "cap": null,
+    "perRound": 0,
+    "temporary": false,
+    "amplify": {
+     "type": "perEvent",
+     "value": 2,
+     "scope": "front"
+    }
+   },
    "consumes": [],
    "defaultModule": "uniequip_002_amiya3",
    "skills": {
-    "skcom_magic_rage[3]": {
+    "skchr_amiya3_1": {
      "normal": {
       "skill": {
-       "name": "战术咏唱·γ型",
-       "description": "攻击速度+45",
-       "spCost": 35,
-       "initSp": 5,
-       "duration": 30.0,
+       "name": "哀恸共情",
+       "description": "攻击速度+45，每次攻击时额外治疗自身周围一定范围内所有我方相当于攻击力15%的生命",
+       "spCost": 70,
+       "initSp": 25,
+       "duration": 50.0,
        "spType": "自动回复"
       },
       "range": {
-       "base": "3-1",
-       "skill": null
+       "base": "3-3",
+       "skill": "x-1"
       },
       "stats": {
-       "atk": 514,
-       "hp": 1198,
-       "def": 110,
+       "atk": 425,
+       "hp": 1217,
+       "def": 84,
        "res": 20.0,
        "interval": 1.6,
        "aspd": 100,
        "block": 1,
        "level": 1,
        "phase": 2,
-       "dps": 321,
-       "skillFactor": 1.15,
+       "dps": 266,
+       "skillFactor": 1.0,
        "skillGain": 1.45
       }
      },
      "elite": {
       "skill": {
-       "name": "战术咏唱·γ型",
-       "description": "攻击速度+60",
-       "spCost": 32,
-       "initSp": 10,
-       "duration": 30.0,
+       "name": "哀恸共情",
+       "description": "攻击速度+60，每次攻击时额外治疗自身周围一定范围内所有我方相当于攻击力20%的生命",
+       "spCost": 70,
+       "initSp": 30,
+       "duration": 50.0,
        "spType": "自动回复"
       },
       "range": {
-       "base": "3-1",
-       "skill": null
+       "base": "3-3",
+       "skill": "x-1"
       },
       "stats": {
-       "atk": 612,
-       "hp": 1509,
-       "def": 118,
+       "atk": 530,
+       "hp": 1466,
+       "def": 100,
        "res": 20.0,
        "interval": 1.6,
        "aspd": 100,
        "block": 1,
        "level": 60,
        "phase": 2,
-       "dps": 382,
-       "skillFactor": 1.307,
+       "dps": 331,
+       "skillFactor": 1.067,
        "skillGain": 1.6
       }
      }
     },
-    "skchr_amiya_2": {
+    "skchr_amiya3_2": {
      "normal": {
       "skill": {
-       "name": "精神爆发",
-       "description": "每次攻击变为攻击力39%的7连发，随机攻击范围内的目标\n技能自动开启，持续时间结束后阿米娅晕眩10秒",
-       "spCost": 100,
-       "initSp": 0,
-       "duration": 25.0,
+       "name": "慈悲愿景",
+       "description": "立刻对攻击范围内所有敌人造成进行一次攻击力为155%的攻击并使目标在6秒内攻击速度-60，移动速度-60%，该次攻击每击中一个敌人获得攻击力+20%（最多叠加5次），接下来的伤害类型变为真实且可以同时攻击2名敌人；整场战斗中该技能只能释放一次",
+       "spCost": 28,
+       "initSp": 5,
+       "duration": 32.0,
        "spType": "自动回复"
       },
       "range": {
-       "base": "3-1",
+       "base": "3-3",
        "skill": null
       },
       "stats": {
-       "atk": 514,
-       "hp": 1198,
-       "def": 110,
+       "atk": 425,
+       "hp": 1217,
+       "def": 84,
        "res": 20.0,
        "interval": 1.6,
        "aspd": 100,
        "block": 1,
        "level": 1,
        "phase": 2,
-       "dps": 321,
-       "skillFactor": 1.0,
-       "skillGain": 2.73
+       "dps": 266,
+       "skillFactor": 1.42,
+       "skillGain": 1.86,
+       "skillDamage": "true"
       }
      },
      "elite": {
       "skill": {
-       "name": "精神爆发",
-       "description": "每次攻击变为攻击力45%的7连发，随机攻击范围内的目标\n技能自动开启，持续时间结束后阿米娅晕眩10秒",
-       "spCost": 100,
-       "initSp": 0,
-       "duration": 25.0,
+       "name": "慈悲愿景",
+       "description": "立刻对攻击范围内所有敌人造成进行一次攻击力为170%的攻击并使目标在7秒内攻击速度-60，移动速度-60%，该次攻击每击中一个敌人获得攻击力+25%（最多叠加5次），接下来的伤害类型变为真实且可以同时攻击2名敌人；整场战斗中该技能只能释放一次",
+       "spCost": 25,
+       "initSp": 10,
+       "duration": 32.0,
        "spType": "自动回复"
       },
       "range": {
-       "base": "3-1",
+       "base": "3-3",
        "skill": null
       },
       "stats": {
-       "atk": 612,
-       "hp": 1509,
-       "def": 118,
+       "atk": 530,
+       "hp": 1466,
+       "def": 100,
        "res": 20.0,
        "interval": 1.6,
        "aspd": 100,
        "block": 1,
        "level": 60,
        "phase": 2,
-       "dps": 382,
-       "skillFactor": 1.0,
-       "skillGain": 3.15
-      }
-     }
-    },
-    "skchr_amiya_3": {
-     "normal": {
-      "skill": {
-       "name": "奇美拉",
-       "description": "攻击力+130%，生命上限+50%，攻击范围扩大，伤害类型变为真实\n技能结束后阿米娅强制退出战场",
-       "spCost": 120,
-       "initSp": 0,
-       "duration": 30.0,
-       "spType": "自动回复"
-      },
-      "range": {
-       "base": "3-1",
-       "skill": "3-4"
-      },
-      "stats": {
-       "atk": 514,
-       "hp": 1198,
-       "def": 110,
-       "res": 20.0,
-       "interval": 1.6,
-       "aspd": 100,
-       "block": 1,
-       "level": 1,
-       "phase": 2,
-       "dps": 321,
-       "skillFactor": 1.0,
-       "skillGain": 2.3,
-       "skillDamage": "true",
-       "skillHp": 0.5
-      }
-     },
-     "elite": {
-      "skill": {
-       "name": "奇美拉",
-       "description": "攻击力+160%，生命上限+75%，攻击范围扩大，伤害类型变为真实\n技能结束后阿米娅强制退出战场",
-       "spCost": 120,
-       "initSp": 0,
-       "duration": 30.0,
-       "spType": "自动回复"
-      },
-      "range": {
-       "base": "3-1",
-       "skill": "3-4"
-      },
-      "stats": {
-       "atk": 612,
-       "hp": 1509,
-       "def": 118,
-       "res": 20.0,
-       "interval": 1.6,
-       "aspd": 100,
-       "block": 1,
-       "level": 60,
-       "phase": 2,
-       "dps": 382,
-       "skillFactor": 1.0,
-       "skillGain": 2.6,
-       "skillDamage": "true",
-       "skillHp": 0.75
+       "dps": 331,
+       "skillFactor": 1.75,
+       "skillGain": 2.125,
+       "skillDamage": "true"
       }
      }
     }
@@ -91118,6 +92911,13 @@
       "talents": [
        {
         "pot": 0,
+        "auras": [
+         {
+          "scope": "all",
+          "hp": 0.08,
+          "regen": 0.01
+         }
+        ],
         "sp": 1.5
        }
       ]
@@ -91135,6 +92935,13 @@
       "talents": [
        {
         "pot": 0,
+        "auras": [
+         {
+          "scope": "all",
+          "hp": 0.08,
+          "regen": 0.01
+         }
+        ],
         "sp": 1.5
        }
       ]
@@ -91154,6 +92961,13 @@
       "talents": [
        {
         "pot": 0,
+        "auras": [
+         {
+          "scope": "all",
+          "hp": 0.08,
+          "regen": 0.01
+         }
+        ],
         "sp": 1.5
        }
       ]
@@ -91171,6 +92985,13 @@
       "talents": [
        {
         "pot": 0,
+        "auras": [
+         {
+          "scope": "all",
+          "hp": 0.08,
+          "regen": 0.01
+         }
+        ],
         "sp": 1.5
        }
       ]
@@ -91190,6 +93011,13 @@
       "talents": [
        {
         "pot": 0,
+        "auras": [
+         {
+          "scope": "all",
+          "hp": 0.08,
+          "regen": 0.01
+         }
+        ],
         "sp": 1.5
        }
       ]
@@ -91207,6 +93035,13 @@
       "talents": [
        {
         "pot": 0,
+        "auras": [
+         {
+          "scope": "all",
+          "hp": 0.08,
+          "regen": 0.01
+         }
+        ],
         "sp": 1.5
        }
       ]
@@ -91226,6 +93061,13 @@
       "talents": [
        {
         "pot": 0,
+        "auras": [
+         {
+          "scope": "all",
+          "hp": 0.08,
+          "regen": 0.01
+         }
+        ],
         "sp": 1.5
        }
       ]
@@ -91243,6 +93085,13 @@
       "talents": [
        {
         "pot": 0,
+        "auras": [
+         {
+          "scope": "all",
+          "hp": 0.08,
+          "regen": 0.01
+         }
+        ],
         "sp": 1.5
        }
       ]
@@ -91727,18 +93576,18 @@
         "pot": 0,
         "atk": 0.05,
         "def": 0.05,
+        "defIgnore": 70.0,
         "notes": [
-         "在场时每4秒回复全场友方角色1点攻击/受击技力",
-         "攻击时无视敌人70点的防御力"
+         "在场时每4秒回复全场友方角色1点攻击/受击技力"
         ]
        },
        {
         "pot": 4,
         "atk": 0.06,
         "def": 0.06,
+        "defIgnore": 70.0,
         "notes": [
-         "在场时每4秒回复全场友方角色1点攻击/受击技力",
-         "攻击时无视敌人70点的防御力"
+         "在场时每4秒回复全场友方角色1点攻击/受击技力"
         ]
        }
       ]
@@ -91829,11 +93678,23 @@
    "stack": {
     "kind": "covenant",
     "covenants": [
-     "迅捷"
+     "迅捷",
+     "灵巧"
     ],
     "amount": 1,
     "cap": 2,
     "perRound": 1.5,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "迅捷",
+     "灵巧"
+    ],
+    "amount": 2,
+    "cap": 4,
+    "perRound": 3.0,
     "temporary": false
    },
    "consumes": [],
@@ -92025,9 +93886,7 @@
        {
         "pot": 0,
         "crit": 0.18,
-        "notes": [
-         "攻击时无视敌人100点的防御力"
-        ]
+        "defIgnore": 100.0
        }
       ]
      }
@@ -92144,11 +94003,23 @@
     {}
    ],
    "roles": [],
-   "stack": null,
-   "consumes": [
-    "不屈",
-    "灵巧"
-   ],
+   "stack": {
+    "kind": "self",
+    "covenants": [],
+    "amount": 12,
+    "cap": null,
+    "perRound": 12,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "self",
+    "covenants": [],
+    "amount": 24,
+    "cap": null,
+    "perRound": 24,
+    "temporary": false
+   },
+   "consumes": [],
    "defaultModule": "uniequip_002_etlchi",
    "skills": {
     "skchr_etlchi_1": {
@@ -92989,8 +94860,16 @@
     "kind": "self",
     "covenants": [],
     "amount": 4,
-    "cap": 12,
-    "perRound": 9.0,
+    "cap": 8,
+    "perRound": 6.0,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "self",
+    "covenants": [],
+    "amount": 8,
+    "cap": 16,
+    "perRound": 12.0,
     "temporary": false
    },
    "consumes": [],
@@ -93819,6 +95698,14 @@
     "perRound": 3,
     "temporary": false
    },
+   "eliteStack": {
+    "kind": "adjacent",
+    "covenants": [],
+    "amount": 6,
+    "cap": null,
+    "perRound": 6,
+    "temporary": false
+   },
    "consumes": [],
    "defaultModule": "uniequip_002_buildr",
    "skills": {
@@ -94373,6 +96260,16 @@
     "amount": 2,
     "cap": 10,
     "perRound": 7.5,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "不屈"
+    ],
+    "amount": 4,
+    "cap": 20,
+    "perRound": 15.0,
     "temporary": false
    },
    "consumes": [],
@@ -95712,6 +97609,17 @@
     "perRound": 12.0,
     "temporary": false
    },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "炎",
+     "聚合"
+    ],
+    "amount": 4,
+    "cap": 32,
+    "perRound": 24.0,
+    "temporary": false
+   },
    "consumes": [],
    "defaultModule": "",
    "skills": {
@@ -96351,6 +98259,17 @@
     "amount": 4,
     "cap": 16,
     "perRound": 12.0,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "萨尔贡",
+     "精准"
+    ],
+    "amount": 8,
+    "cap": 32,
+    "perRound": 24.0,
     "temporary": false
    },
    "consumes": [],
@@ -98439,6 +100358,7 @@
          "奥斯塔",
          "娜仁图亚",
          "安哲拉",
+         "截云",
          "承曦格雷伊",
          "提丰",
          "早露",
@@ -98479,6 +100399,7 @@
          "奥斯塔",
          "娜仁图亚",
          "安哲拉",
+         "截云",
          "承曦格雷伊",
          "提丰",
          "早露",
@@ -98535,6 +100456,7 @@
          "奥斯塔",
          "娜仁图亚",
          "安哲拉",
+         "截云",
          "承曦格雷伊",
          "提丰",
          "早露",
@@ -98575,6 +100497,7 @@
          "奥斯塔",
          "娜仁图亚",
          "安哲拉",
+         "截云",
          "承曦格雷伊",
          "提丰",
          "早露",
@@ -98819,6 +100742,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -98859,6 +100783,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -98912,6 +100837,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -98952,6 +100878,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -99007,6 +100934,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -99047,6 +100975,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -99100,6 +101029,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -99140,6 +101070,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -99195,6 +101126,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -99235,6 +101167,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -99289,6 +101222,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -99330,6 +101264,7 @@
            "奥斯塔",
            "娜仁图亚",
            "安哲拉",
+           "截云",
            "承曦格雷伊",
            "提丰",
            "早露",
@@ -99464,12 +101399,21 @@
    "stack": {
     "kind": "covenant",
     "covenants": [
-     "莱塔尼亚",
-     "精准"
+     "莱塔尼亚"
     ],
     "amount": 1,
-    "cap": 8,
-    "perRound": 6.0,
+    "cap": 14,
+    "perRound": 10.5,
+    "temporary": false
+   },
+   "eliteStack": {
+    "kind": "covenant",
+    "covenants": [
+     "莱塔尼亚"
+    ],
+    "amount": 2,
+    "cap": 28,
+    "perRound": 21.0,
     "temporary": false
    },
    "consumes": [],

@@ -2,6 +2,8 @@ using System.Text.Json.Serialization;
 
 namespace ASPAssistant.Core.Models;
 
+public record EquipmentDraw(string Pool, int Count);
+
 public class TraitEntry
 {
     [JsonPropertyName("traitType")]
@@ -9,6 +11,10 @@ public class TraitEntry
 
     [JsonPropertyName("traitDescription")]
     public string TraitDescription { get; set; } = "";
+
+    // 获得棋子时从上游指定的装备池抽取；站位模拟只读取已经穿戴的装备。
+    [JsonPropertyName("equipmentDraw")]
+    public EquipmentDraw? EquipmentDraw { get; set; }
 }
 
 public class OperatorVariant
@@ -27,6 +33,16 @@ public class Operator
 
     [JsonPropertyName("obtain")]
     public string? Obtain { get; set; }
+
+    [JsonPropertyName("inShopPool")]
+    public bool InShopPool { get; set; } = true;
+
+    [JsonPropertyName("previousCovenants")]
+    public List<string> PreviousCovenants { get; set; } = [];
+
+    // 旧录像仍可能读到已出池的棋子。
+    [JsonIgnore]
+    public bool HasShopAppearance => Obtain is null || !InShopPool;
 
     [JsonPropertyName("diy")]
     public bool Diy { get; set; }

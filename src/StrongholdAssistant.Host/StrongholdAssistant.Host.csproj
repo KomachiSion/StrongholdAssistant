@@ -12,31 +12,26 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <SatelliteResourceLanguages>zh-Hans</SatelliteResourceLanguages>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(ReleaseBuild)' == 'true'">
-    <PublishSingleFile>true</PublishSingleFile>
-    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
-  </PropertyGroup>
   <PropertyGroup Condition="'$(ForkPreview)' == 'true'">
     <DefineConstants>$(DefineConstants);FORK_PREVIEW</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
     <Using Include="System.IO" />
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />
     <Resource Include="../../branding/icon.ico" Link="icon.ico" />
     <ProjectReference Include="../ASPAssistant.Core/ASPAssistant.Core.csproj" />
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.22.1" />
     <Content Include="../../data/**/*" Link="data/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../ui/dist/**/*" Link="ui/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- 干员和皮肤头像由数据更新器补充；Pith 同名头像以数据目录为准。 -->
+    <DataOperatorIcons Include="../../data/operator_icons/*.webp" />
+    <Content Remove="@(DataOperatorIcons->'../ui/dist/assets/data/operators/%(Filename)%(Extension)')" />
+    <Content Include="@(DataOperatorIcons)" Link="ui/assets/data/operators/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../data/skins/*.webp" Link="ui/assets/data/skins/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../data/skills/skchr_acast_1.webp;../../data/skills/skchr_pithst_1.webp" Link="ui/assets/data/skills/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../data/modules/uniequip_002_pithst.webp" Link="ui/assets/data/modules/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
-  <!-- Maa 按程序目录定位原生库、插件；数据和网页也必须留在磁盘上。 -->
-  <Target Name="KeepExternalPackageFiles" BeforeTargets="_ComputeFilesToBundle">
-    <ItemGroup>
-      <!-- 产品不解码视频，避免视频插件封入单文件。 -->
-      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(Filename)', '^opencv_videoio_ffmpeg'))" />
-      <ResolvedFileToPublish Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(RelativePath)', '^(runtimes|plugins|data|ui)[/\\]'))">
-        <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-      </ResolvedFileToPublish>
-    </ItemGroup>
-  </Target>
   <Target Name="RequireBuiltUi" BeforeTargets="PrepareForBuild">
     <Error Condition="!Exists('$(MSBuildProjectDirectory)/../ui/dist/index.html')" Text="界面产物不存在，请先运行 npm --prefix src/ui run build" />
   </Target>

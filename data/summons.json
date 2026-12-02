@@ -1,9 +1,9 @@
 {
-  "season": "act3autochess/V3_1",
+  "season": "act3autochess/V3_1_1",
   "source": "https://github.com/Kengxxiao/ArknightsGameData/tree/master/zh_CN/gamedata/excel",
   "hashes": {
-    "activity_table": "26dc00605d5f7cd46d491b108c16beda388fbc94ea94bb33eb0809d9275fb23e",
-    "character_table": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52"
+    "activity_table": "354058e773ef2b88fea593b521bc3cbc0f03d2d19867a0545c128a015d7cc457",
+    "character_table": "f33a2c26f49ae2267088d32074dc018a9ec93cb2159dc90617a3ae601ba2e8e5"
   },
   "occupancyEvidence": "独立部署的 token 占据部署格；不等同于占用干员部署人数。角标未知项保留 null。",
   "unresolved": [

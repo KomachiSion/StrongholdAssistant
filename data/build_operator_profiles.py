@@ -5,7 +5,7 @@
 生成 data/operator_profiles.json：卫戍协议干员的职业 / 分支 / 阻挡 / 技能，以及规划用的角色标签。
 
 数据来源：Kengxxiao/ArknightsGameData（activity_table / character_table / skill_table / uniequip_table /
-battle_equip_table），赛季 act3autochess。默认技能取 chess_skill_overrides.json，没有列出时
+battle_equip_table 和形态表），赛季取 strategies.json。默认技能取 chess_skill_overrides.json，没有列出时
 用 charShopChessDatas.defaultSkillIndex；同时导出全部技能和模组供运行时选择。等级取棋子自身的
 status.skillLevel（普通 / 精锐各一份）。自选干员按 operators.json 的 tier 绑定赛季 DIY 模板，
 默认技能沿用模板 defaultSkillIndex（S1，允许 overrides 覆盖），默认模组沿用模板的空配置。
@@ -18,7 +18,8 @@ status.skillLevel（普通 / 精锐各一份）。自选干员按 operators.json
   consumes —— 作战能力随【盟约】层数成长的干员（吃层核心）
 
 用法：python build_operator_profiles.py [--gamedata DIR] [--extra-gamedata DIR ...]
-  按顺序从目录中读取 TABLES 中的七张表；不给目录则从 GitHub 下载。
+  按顺序从目录中读取 TABLES 所列的表；不给目录则从 GitHub 下载。
+  同时按原表同步两名 Pith 的目录、技能、模组和皮肤选项；产品名以显式 charId 区分。
 """
 from __future__ import annotations
 
@@ -30,13 +31,14 @@ import sys
 import urllib.request
 from pathlib import Path
 
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from gamedata_season import season_key
 from talent_effects import Groups, apply_override, merge, parse_talent  # noqa: E402
 
 GAMEDATA_URL = "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/master/zh_CN/gamedata/excel/{}.json"
-SEASON = ("act3autochess", "V3_1")
 TABLES = ["activity_table", "character_table", "skill_table", "uniequip_table", "range_table", "battle_equip_table",
-          "handbook_team_table"]
+          "handbook_team_table", "skin_table", "char_patch_table"]
 
 PROFESSION = {"PIONEER": "先锋", "WARRIOR": "近卫", "SNIPER": "狙击", "SUPPORT": "辅助",
               "CASTER": "术师", "SPECIAL": "特种", "MEDIC": "医疗", "TANK": "重装"}
@@ -144,6 +146,8 @@ def parse_stack(text: str, kind: str, own: list[str], covenant_names: set[str]) 
         stack_kind = "adjacent"
     elif "自身已激活的盟约" in text or "整备区每名干员已激活的盟约" in text:
         stack_kind = "self"
+    elif "已激活的附加盟约" in text:
+        stack_kind = "additional"
     elif named:
         stack_kind = "covenant"
     else:
@@ -171,17 +175,19 @@ def build_groups(chars: dict, teams: dict, season: dict, data_dir: Path) -> Grou
             members.setdefault(c, set()).add(o["name"])
     names = {o["name"] for o in operators}
     power = {k: v["powerName"] for k, v in teams.items()}
-    for c in chars.values():
-        if c.get("name") not in names:
+    identities = json.loads((data_dir / "codex_extra.json").read_text(encoding="utf-8-sig"))["operators"]
+    for name in names:
+        c = chars.get(identities[name]["charId"])
+        if c is None:
             continue
         for key in ("nationId", "groupId", "teamId"):
             if pid := c.get(key):
                 full = power.get(pid, "")
                 for n in {full, full.split("-")[-1]} - {""}:
-                    members.setdefault(n, set()).add(c["name"])
+                    members.setdefault(n, set()).add(name)
         prof = PROFESSION.get(c["profession"])
         if prof:
-            members.setdefault(prof, set()).add(c["name"])
+            members.setdefault(prof, set()).add(name)
     return Groups(members)
 
 
@@ -463,6 +469,20 @@ def skill_effect(char: dict, index: int | None, level: int, skills: dict, interv
         out["skillZone"] = round(zone, 3)
     if m := re.search(r"(?:敌人|敌方)[^，；。]*?移动速度-(\d+)%", text):
         out["skillSlow"] = int(m.group(1)) / 100
+    # 炼金单元是独立留场的投掷物；持续时间不占干员的技力回复周期。
+    sid = char["skills"][index]["skillId"]
+    if sid in ("skchr_thorn2_2", "skchr_hbound_2"):
+        field = {"seconds": val("projectile_delay_time"), "radius": val("projectile_range"), "damage": val("atk_scale")}
+        if sid == "skchr_thorn2_2":
+            field.update(drift=val("projectile_move_speed"), growth=val("value"))
+        else:
+            field.update(heavyWeight=int(val("value")), heavyDamage=val("heavy_atk_scale"), heavySlow=-val("move_speed"))
+        out["groundField"] = field
+    if sid == "skchr_blkkgt_3":
+        out["slashes"] = {"count": int(re.search(r"总计(\d+)次斩击", text).group(1)), "interval": val("d_hit_interval"),
+                          "damage": val("d_atk_scale"), "finisher": val("e_atk_scale_end")}
+    if sid == "skchr_gnosis_2":
+        out["areaBurst"] = val("atk_scale")
     if push := push_of(text):
         out["skillPush"] = push
     return out
@@ -539,10 +559,54 @@ def stack_info(traits: list[dict], own: list[str], covenant_names: set[str]) -> 
             consumes = sorted(set(consumes) | set(named))
         if kind == "作战能力" or kind not in STACK_TRAIT_TYPES:
             continue
-        parsed = parse_stack(text.split("\n")[0], kind, own, covenant_names)
-        if parsed is not None and (stack is None or stack["kind"] == "once"):
-            stack = parsed
+        for clause in re.split(r"[；\n](?=<)", text):
+            event = "持续叠加" if clause.startswith("<战斗中>") else kind
+            parsed = parse_stack(clause, event, own, covenant_names)
+            if parsed is not None and (stack is None or stack["kind"] == "once"):
+                stack = parsed
     return stack, consumes
+
+
+def sync_pith_catalog(tables: dict, season: dict) -> None:
+    """同名角色显式绑定 ID；特殊棋子的阶数、盟约与特质从赛季原表生成。"""
+    path = DATA_DIR / "operators.json"
+    catalog = json.loads(path.read_text(encoding="utf-8-sig"))
+    extra_path = DATA_DIR / "codex_extra.json"
+    extra = json.loads(extra_path.read_text(encoding="utf-8-sig"))
+    bonds = tables["activity_table"]["autoChessData"]["bondInfoDict"]
+    for name, cid in {"Pith": "char_509_acast", "Pith（优等生）": "char_616_pithst"}.items():
+        char = tables["character_table"][cid]
+        shop = next((v for v in season["charShopChessDatas"].values() if v.get("charId") == cid), None)
+        if shop:
+            states = {k: season["charChessDataDict"][shop[field]]
+                      for k, field in (("normal", "chessId"), ("elite", "goldenChessId"))}
+            op = {"name": name, "iconPath": f"icons/operators/{name}.png", "tier": shop["chessLevel"],
+                  "coreCovenants": [bonds[b]["name"] for b in states["normal"]["bondIds"] if bonds[b]["isPower"]],
+                  "additionalCovenants": [bonds[b]["name"] for b in states["normal"]["bondIds"] if not bonds[b]["isPower"]]}
+            for kind, state in states.items():
+                op[kind] = {"traits": [{"traitType": season["garrisonDataDict"][g]["eventTypeDesc"],
+                    "traitDescription": re.sub(r"<[@$][^>]*>|</>", "", season["garrisonDataDict"][g]["description"])}
+                    for g in state["garrisonIds"]]}
+            if shop["isHidden"]:
+                op["obtain"] = "策略「优等生」第 1 回合赠送"
+            index = next((i for i, row in enumerate(catalog["operators"]) if row["name"] == name), None)
+            if index is None:
+                catalog["operators"].append(op)
+            else:
+                catalog["operators"][index] = op
+        skills = [{"id": s["skillId"], "name": tables["skill_table"][s["skillId"]]["levels"][0]["name"]}
+                  for s in char["skills"]]
+        modules = [{"id": key, "name": m["uniEquipName"]} for key, m in tables["uniequip_table"]["equipDict"].items()
+                   if m.get("charId") == cid and m["type"] != "INITIAL"]
+        skins = [{"id": s["skinId"], "name": s["displaySkin"]["skinName"] or
+                  ("精英化二" if s["skinId"].endswith("#2") else "默认服装")}
+                 for s in tables["skin_table"]["charSkins"].values() if s["charId"] == cid]
+        extra["operators"][name] = {"equipSlots": {k: s["equipSlotNum"] for k, s in states.items()} if shop else {"normal": 2, "elite": 2},
+            "charId": cid, "skills": skills, "modules": modules,
+            "defaultSkill": skills[shop["defaultSkillIndex"] if shop else 0]["id"],
+            "defaultModule": shop["defaultUniEquipId"] if shop else (modules[0]["id"] if modules else None), "skins": skins}
+    path.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    extra_path.write_text(json.dumps(extra, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def main() -> None:
@@ -553,7 +617,9 @@ def main() -> None:
     tables = {name: load_table(name, next((p for p in [args.gamedata, *args.extra_gamedata]
               if p and (p / f"{name}.json").exists()), args.gamedata)) for name in TABLES}
 
-    season = tables["activity_table"]["activity"]["AUTOCHESS"][SEASON[0]][SEASON[1]]
+    act, version = season_key()
+    season = tables["activity_table"]["activity"]["AUTOCHESS"][act][version]
+    sync_pith_catalog(tables, season)
     chars, skills = tables["character_table"], tables["skill_table"]
     subprof = {k: v["subProfessionName"] for k, v in tables["uniequip_table"]["subProfDict"].items()}
     chess_dict, shop = season["charChessDataDict"], season["charShopChessDatas"]
@@ -571,7 +637,9 @@ def main() -> None:
     used_ranges: set[str] = set()
     # 自选槽没有 charId；按产品目录的阶数绑定对应赛季模板。
     entries = [(key, entry) for key, entry in shop.items() if entry["chessType"] != "DIY"]
-    char_ids = {c["name"].strip('“”'): key for key, c in chars.items() if key.startswith("char_")}
+    catalog_ids = json.loads((DATA_DIR / "codex_extra.json").read_text(encoding="utf-8-sig"))["operators"]
+    char_ids = {name: op["charId"] for name, op in catalog_ids.items()}
+    names_by_id = {cid: name for name, cid in char_ids.items()}
     for op in operators:
         if op.get("diy"):
             key = f"chess_char_{op['tier']}_diy1_a"
@@ -580,10 +648,11 @@ def main() -> None:
         chess = chess_dict.get(chess_id)
         if not chess or not chess.get("upgradeChessId"):
             continue
-        char = chars.get(entry["charId"])
-        if not char or char["name"].strip('“”') not in by_name:
+        # 商店可以为同一角色指定独立形态，其技能、天赋、职业和攻击范围都随形态改变。
+        char = tables["char_patch_table"]["patchChars"][entry["tmplId"]] if entry.get("tmplId") else chars.get(entry["charId"])
+        if not char or entry["charId"] not in names_by_id:
             continue
-        name = char["name"].strip('“”')
+        name = names_by_id[entry["charId"]]
         elite = chess_dict.get(chess["upgradeChessId"]) or chess
         phase = phase_index(elite["status"])
         normal_phase = phase_index(chess["status"])
@@ -601,6 +670,7 @@ def main() -> None:
         own = by_name[name]["coreCovenants"] + by_name[name]["additionalCovenants"]
         # 规划按普通版本计算（精锐需要三连，道中不能指望）
         stack, consumes = stack_info(by_name[name]["normal"]["traits"], own, covenant_names)
+        elite_stack, _ = stack_info(by_name[name]["elite"]["traits"], own, covenant_names)
 
         profile = {
             "profession": profession,
@@ -617,6 +687,7 @@ def main() -> None:
             "potential": potential_bonus(char),
             "roles": roles,
             "stack": stack,
+            **({"eliteStack": elite_stack} if elite_stack != stack else {}),
             "consumes": consumes,
         }
         for key, st in (("normalStats", chess["status"]), ("eliteStats", elite["status"])):
@@ -654,17 +725,23 @@ def main() -> None:
             profile["modules"][mid] = choices
         profiles[name] = profile
 
+    # 出池保留最后一份资料，旧阵容仍可读取技能与攻击范围。
+    previous = json.loads((DATA_DIR / "operator_profiles.json").read_bytes()) if any(
+        o.get("inShopPool") is False for o in operators) else {}
+    for op in operators:
+        if op.get("inShopPool") is False:
+            profiles[op["name"]] = previous["operators"][op["name"]]
     missing = sorted(set(by_name) - set(profiles))
     if missing:
         print(f"警告：{len(missing)} 名干员没有匹配到游戏数据：{missing}", file=sys.stderr)
     out = {
         "_modificationNotice": "Generated for ASP Assistant Arknights; see NOTICE.",
         "_notice": "由 build_operator_profiles.py 从 ArknightsGameData 生成；角色标签供规划器使用，可在脚本 OVERRIDES 中手工修正；攻击范围见 ranges（不含天赋和模组带来的范围变化）。",
-        "season": "/".join(SEASON),
+        "season": f"{act}/{version}",
         "operators": dict(sorted(profiles.items())),
         # 攻击范围格子：[前方格数, 横向格数]，按朝右摆放；朝其他方向时整体旋转
-        "ranges": {rid: sorted([g["col"], g["row"]] for g in tables["range_table"][rid]["grids"])
-                   for rid in sorted(used_ranges) if rid in tables["range_table"]},
+        "ranges": {**previous.get("ranges", {}), **{rid: sorted([g["col"], g["row"]] for g in tables["range_table"][rid]["grids"])
+                   for rid in sorted(used_ranges) if rid in tables["range_table"]}},
     }
     (DATA_DIR / "operator_profiles.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"已写入 {len(profiles)} 名干员", file=sys.stderr)

@@ -121,6 +121,11 @@ export interface Post {
   favorited: boolean
   /** 分享码的数据指纹和当期一致：false 表示旧赛季的帖子，只能看、不能导入 */
   current: boolean
+  /**
+   * 分享码数据对应的游戏客户端版本（431，如 '2.7.91'），按 share-versions.json 由指纹查（gameVersionOf）；
+   * 不在记录里的更早赛季为 null。和当前版本不同、但 current 为 true 的就是「旧版本」帖：照常能导入，界面打标记、列受影响干员
+   */
+  gameVersion: string | null
 }
 
 /**

@@ -39,3 +39,13 @@ test('truncated SA5 is rejected instead of silently dropping recommendations', (
   const {code}=roundtrip({...base,members:[{name:'op0',recommended:true}]})
   assert.equal(decodeLineup(code.slice(0,-4),catalog).ok,false)
 })
+
+// Emitted against the actual v1.2.7-keyban.1 catalog (fingerprint 981d).
+test('a v1.2.7 fork SA5 imports without losing operator identities or priority', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const newCatalog = JSON.parse(await readFile(new URL('../src/lib/mock/catalog.json', import.meta.url), 'utf8'))
+  const code = 'SA5-BZgdDOaXp-eJiOi_geenuwADAgBnBAEAAAAA_wAAAAAAAA'
+  const migrated = decodeLineup(code, newCatalog)
+  assert.equal(migrated.ok, true)
+  assert.deepEqual(migrated.lineup.members, [{ name: '黑键', recommended: true }, { name: '折光' }, { name: '乌有', key: true }])
+})

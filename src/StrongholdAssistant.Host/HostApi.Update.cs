@@ -1,4 +1,5 @@
 using ASPAssistant.Core.Services;
+using ASPAssistant.Core;
 using System.Net.Http;
 
 namespace StrongholdAssistant.Host;
@@ -19,11 +20,23 @@ public sealed partial class HostApi
         return status;
     }
 
+    internal async Task RecoverUpdateOnStartupAsync()
+    {
+        if (AssistantProfile.Current.Name is not null) return;
+        if (Updater.PreviousInstallFailure is { } reason)
+            ReportUpdate(UpdateFailure("上次更新没装上：" + reason));
+        if (!Updater.RetryFullOnStartup) return;
+        AppLogger.Info("Update", "开始全量回退检查");
+        await CheckUpdateAsync();
+        if (_availableUpdate is not null) await ApplyUpdateAsync();
+    }
+
     public async Task<object> CheckUpdateAsync()
     {
 #if FORK_PREVIEW
         return ReportUpdate(new { state = "error", message = "Fork 试用版请到 KomachiSion/StrongholdAssistant Releases 手动更新，避免被上游版本覆盖。" });
 #else
+        if (AssistantProfile.Current.Name is not null) return new { state = "latest" };
         if (Volatile.Read(ref _downloadStatus) is { } downloading) return downloading;
         if (UpdatePrepared && _availableUpdate is { } prepared) return ReportUpdate(new { state = "ready", version = prepared.Version });
         Updater.GetUpdateProxy = () => Settings.UpdateProxy;
@@ -71,6 +84,7 @@ public sealed partial class HostApi
     /// <summary>玩家点「更新」：没下就下、在下就等，下好了马上安装并重启。</summary>
     public Task ApplyUpdateAsync()
     {
+        if (AssistantProfile.Current.Name is not null) throw new ArgumentException("请在默认配置中安装更新。");
         _installWhenReady = true;
         if (UpdatePrepared) { UpdateReady?.Invoke(); return Task.CompletedTask; }
         return DownloadUpdateAsync();
@@ -100,6 +114,7 @@ public sealed partial class HostApi
         var lastProgress = -0.05;
         try
         {
+            AppLogger.Info("Update", $"开始下载 {info.AssetName}");
             if (info.Source == "mirrorchyan")
             {
                 var refreshed = await Updater.ReadMirrorChyanAsync(Settings.MirrorChyanCdk);
@@ -124,6 +139,7 @@ public sealed partial class HostApi
                 ReportUpdate(status);
             }));
             UpdatePrepared = true;
+            AppLogger.Info("Update", $"更新已准备好 v{info.Version}");
             ReportUpdate(new { state = "ready", version = info.Version });
             if (_installWhenReady) UpdateReady?.Invoke();
         }
@@ -139,6 +155,7 @@ public sealed partial class HostApi
 
     private Dictionary<string, object> UpdateFailure(string message)
     {
+        AppLogger.Warn("Update", message);
         var status = new Dictionary<string, object> { ["state"] = "failed", ["message"] = message };
         if (Updater.CdkProblem) status["cdkProblem"] = true;
         if (Updater.TokenProblem) status["githubTokenProblem"] = true;

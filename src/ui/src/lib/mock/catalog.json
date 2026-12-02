@@ -53,7 +53,7 @@
     },
     {
      "condition": "在场6名不同的【卡西米尔】干员",
-     "text": "【卡西米尔】地面干员被击倒时离场并召唤整备区最右侧【卡西米尔】干员加入战斗（不改变当前盟约的激活状态）；【卡西米尔】干员开启技能或部署后30秒内攻击时附带攻击力65%的真实伤害"
+     "text": "【卡西米尔】地面干员被击倒时离场并召唤整备区最右侧【卡西米尔】干员加入战斗（不改变当前盟约的激活状态）；【卡西米尔】干员开启技能或部署后30秒内攻击时附带攻击力55%的真实伤害"
     }
    ]
   },
@@ -72,7 +72,7 @@
     },
     {
      "condition": "在场6名不同的【叙拉古】干员",
-     "text": "每次攻击时有30%概率为敌人随机附加一个异常状态，持续(1+0.0018×层数)秒；敌人存在2种或以上异常状态时，每秒对自身及周围一定范围内的敌人造成(800+10×层数)点真实伤害"
+     "text": "【叙拉古】干员部署后隐匿(32+0.4×层数)秒。隐匿期间及脱离隐匿后10秒内，每次攻击有3%概率造成(5000+50×层数)点真实伤害，并使目标恐惧3秒。"
     }
    ]
   },
@@ -91,7 +91,7 @@
     },
     {
      "condition": "在场6名不同的【炎】干员",
-     "text": "战斗开始时，【炎】干员每次攻击时造成攻击力6%的随机元素损伤；全场敌人元素损伤恢复速度增加(40+0.3×层数)%"
+     "text": "战斗开始时，【炎】干员每次攻击造成攻击力20%的随机元素损伤。全场敌人的元素损伤恢复速度增加(80+1.5×层数)%，最高增加3000%。"
     }
    ]
   },
@@ -152,7 +152,7 @@
     },
     {
      "condition": "在场6名不同的【萨尔贡】干员",
-     "text": "【萨尔贡】干员每次开启技能时，在攻击范围内制造一个流沙地面。位于流沙地面上的敌人受到(20+0.025×层数)%的迟钝效果，每5秒造成一次(5000+25×层数)点法术伤害并束缚1秒；【萨尔贡】干员技能持续期间，攻击范围内的流沙地面使敌人的迟钝效果变为2倍，每秒受到(800+4×层数)点法术伤害"
+     "text": "【萨尔贡】干员每次开启技能时，在攻击范围内制造一个流沙地面。位于流沙地面上的敌人受到(20+0.025×层数)%的迟钝效果，每5秒造成一次(5000+25×层数)点法术伤害并束缚1秒；【萨尔贡】干员技能持续期间，攻击范围内的流沙地面使敌人的迟钝效果变为2倍，每秒受到(1200+8×层数)点法术伤害"
     }
    ]
   },
@@ -175,7 +175,7 @@
     },
     {
      "condition": "在场6名不同的【谢拉格】干员",
-     "text": "战斗开始时召唤可自主行动的雪山巨人，其攻击力和生命值随谢拉格层数提升而提升。雪山巨人将在巨人和雪山形态转换，雪山形态可以阻挡敌人并造成溅射伤害，雪山形态攻击被冻结的敌人时造成高额法术伤害并解除目标的冻结状态；巨人形态可以移动并对敌人造成远程溅射伤害"
+     "text": "战场上每25秒吹过一阵寒风，使场上敌人寒冷(20+0.1×层数)秒。"
     }
    ]
   },
@@ -518,17 +518,19 @@
    "core": [
     "lethania"
    ],
-   "extra": [],
+   "extra": [
+    "preci"
+   ],
    "normal": [
     {
      "type": "持续叠加",
-     "text": "<休整期结束时>使已激活的【莱塔尼亚】层数+4"
+     "text": "<休整期结束时>使已激活的【莱塔尼亚】【精准】层数+3"
     }
    ],
    "elite": [
     {
      "type": "持续叠加",
-     "text": "<休整期结束时>使已激活的【莱塔尼亚】层数+8"
+     "text": "<休整期结束时>使已激活的【莱塔尼亚】【精准】层数+6"
     }
    ],
    "equipSlots": {
@@ -553,7 +555,21 @@
     }
    ],
    "defaultSkill": "skchr_kaitou_2",
-   "defaultModule": "uniequip_002_kaitou"
+   "defaultModule": "uniequip_002_kaitou",
+   "skins": [
+    {
+     "id": "char_499_kaitou#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_499_kaitou#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_499_kaitou@epoque#37",
+     "name": "斜照"
+    }
+   ]
   },
   {
    "name": "车尔尼",
@@ -603,7 +619,21 @@
     }
    ],
    "defaultSkill": "skchr_pianst_2",
-   "defaultModule": "uniequip_002_pianst"
+   "defaultModule": "uniequip_002_pianst",
+   "skins": [
+    {
+     "id": "char_4047_pianst#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4047_pianst#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4047_pianst@wild#8",
+     "name": "荒野寻音"
+    }
+   ]
   },
   {
    "name": "黑键",
@@ -613,19 +643,17 @@
    "core": [
     "lethania"
    ],
-   "extra": [
-    "preci"
-   ],
+   "extra": [],
    "normal": [
     {
      "type": "持续叠加",
-     "text": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】【精准】层数+1（每回合至多叠加8层）"
+     "text": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】层数+1（每回合至多叠加14层）"
     }
    ],
    "elite": [
     {
      "type": "持续叠加",
-     "text": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】【精准】层数+2（每回合至多叠加16层）"
+     "text": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】层数+2（每回合至多叠加28层）"
     }
    ],
    "equipSlots": {
@@ -662,7 +690,21 @@
     }
    ],
    "defaultSkill": "skchr_ebnhlz_2",
-   "defaultModule": "uniequip_004_ebnhlz"
+   "defaultModule": "uniequip_004_ebnhlz",
+   "skins": [
+    {
+     "id": "char_4046_ebnhlz#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4046_ebnhlz#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4046_ebnhlz@boc#6",
+     "name": "变奏"
+    }
+   ]
   },
   {
    "name": "卡涅利安",
@@ -721,7 +763,25 @@
     }
    ],
    "defaultSkill": "skchr_billro_3",
-   "defaultModule": "uniequip_002_billro"
+   "defaultModule": "uniequip_002_billro",
+   "skins": [
+    {
+     "id": "char_426_billro#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_426_billro#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_426_billro@summer#8",
+     "name": "灿阳朝露 SD08"
+    },
+    {
+     "id": "char_426_billro@snow#3",
+     "name": "霍恩洛厄的寒沙"
+    }
+   ]
   },
   {
    "name": "艾雅法拉",
@@ -776,7 +836,25 @@
     }
    ],
    "defaultSkill": "skchr_amgoat_3",
-   "defaultModule": "uniequip_002_amgoat"
+   "defaultModule": "uniequip_002_amgoat",
+   "skins": [
+    {
+     "id": "char_180_amgoat#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_180_amgoat#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_180_amgoat@summer#5",
+     "name": "夏卉 FA018"
+    },
+    {
+     "id": "char_180_amgoat@sanrio#2",
+     "name": "绵绒小魔女"
+    }
+   ]
   },
   {
    "name": "纯烬艾雅法拉",
@@ -832,7 +910,25 @@
     }
    ],
    "defaultSkill": "skchr_agoat2_3",
-   "defaultModule": "uniequip_002_agoat2"
+   "defaultModule": "uniequip_002_agoat2",
+   "skins": [
+    {
+     "id": "char_1016_agoat2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1016_agoat2#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1016_agoat2@epoque#34",
+     "name": "远行前的野餐"
+    },
+    {
+     "id": "char_1016_agoat2@epoque#57",
+     "name": "后来的故事"
+    }
+   ]
   },
   {
    "name": "折桠",
@@ -879,7 +975,21 @@
     }
    ],
    "defaultSkill": "skchr_branch_2",
-   "defaultModule": "uniequip_002_branch"
+   "defaultModule": "uniequip_002_branch",
+   "skins": [
+    {
+     "id": "char_4207_branch#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4207_branch#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4207_branch@yun#10",
+     "name": "撷香霭"
+    }
+   ]
   },
   {
    "name": "乌啾",
@@ -926,7 +1036,17 @@
     }
    ],
    "defaultSkill": "skchr_turdus_2",
-   "defaultModule": "uniequip_002_turdus"
+   "defaultModule": "uniequip_002_turdus",
+   "skins": [
+    {
+     "id": "char_4224_turdus#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4224_turdus#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "赫拉格",
@@ -981,7 +1101,25 @@
     }
    ],
    "defaultSkill": "skchr_helage_2",
-   "defaultModule": "uniequip_002_helage"
+   "defaultModule": "uniequip_002_helage",
+   "skins": [
+    {
+     "id": "char_188_helage#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_188_helage#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_188_helage@boc#2",
+     "name": "歧路幻影"
+    },
+    {
+     "id": "char_188_helage@snow#9",
+     "name": "严霜之下"
+    }
+   ]
   },
   {
    "name": "维伊",
@@ -991,9 +1129,7 @@
    "core": [
     "ursus"
    ],
-   "extra": [
-    "arcane"
-   ],
+   "extra": [],
    "normal": [
     {
      "type": "作战能力",
@@ -1032,7 +1168,17 @@
     }
    ],
    "defaultSkill": "skchr_veen_3",
-   "defaultModule": "uniequip_002_veen"
+   "defaultModule": "uniequip_002_veen",
+   "skins": [
+    {
+     "id": "char_4226_veen#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4226_veen#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "怒潮凛冬",
@@ -1083,7 +1229,17 @@
     }
    ],
    "defaultSkill": "skchr_headb2_2",
-   "defaultModule": "uniequip_002_headb2"
+   "defaultModule": "uniequip_002_headb2",
+   "skins": [
+    {
+     "id": "char_1051_headb2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1051_headb2#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "蓝毒",
@@ -1128,7 +1284,25 @@
     }
    ],
    "defaultSkill": "skchr_bluep_1",
-   "defaultModule": "uniequip_002_bluep"
+   "defaultModule": "uniequip_002_bluep",
+   "skins": [
+    {
+     "id": "char_129_bluep#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_129_bluep#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_129_bluep@marthe#3",
+     "name": "浅滩律动"
+    },
+    {
+     "id": "char_129_bluep@iteration#2",
+     "name": "哀律西昂夜曲"
+    }
+   ]
   },
   {
    "name": "海沫",
@@ -1139,7 +1313,7 @@
     "iberia"
    ],
    "extra": [
-    "indom"
+    "skillful"
    ],
    "normal": [
     {
@@ -1175,7 +1349,25 @@
     }
    ],
    "defaultSkill": "skchr_highmo_1",
-   "defaultModule": "uniequip_002_highmo"
+   "defaultModule": "uniequip_002_highmo",
+   "skins": [
+    {
+     "id": "char_4066_highmo#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4066_highmo#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4066_highmo@epoque#45",
+     "name": "搁浅"
+    },
+    {
+     "id": "char_4066_highmo@nian#10",
+     "name": "及山海"
+    }
+   ]
   },
   {
    "name": "旅骨",
@@ -1222,7 +1414,17 @@
     }
    ],
    "defaultSkill": "skchr_hbound_2",
-   "defaultModule": "uniequip_002_hbound"
+   "defaultModule": "uniequip_002_hbound",
+   "skins": [
+    {
+     "id": "char_4232_hbound#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4232_hbound#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "艾丽妮",
@@ -1232,17 +1434,19 @@
    "core": [
     "iberia"
    ],
-   "extra": [],
+   "extra": [
+    "solo"
+   ],
    "normal": [
     {
      "type": "作战能力",
-     "text": "<战斗中>周围12格每有一名敌人被击倒自身回复3点技力"
+     "text": "<战斗中>【伊比利亚】每叠加2层，本干员攻击力+1%"
     }
    ],
    "elite": [
     {
      "type": "作战能力",
-     "text": "<战斗中>周围12格每有一名敌人被击倒自身回复6点技力"
+     "text": "<战斗中>【伊比利亚】每叠加1层，本干员攻击力+1%"
     }
    ],
    "equipSlots": {
@@ -1279,7 +1483,25 @@
     }
    ],
    "defaultSkill": "skchr_irene_3",
-   "defaultModule": "uniequip_002_irene"
+   "defaultModule": "uniequip_002_irene",
+   "skins": [
+    {
+     "id": "char_4009_irene#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4009_irene#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4009_irene@ambienceSynesthesia#3",
+     "name": "飞羽"
+    },
+    {
+     "id": "char_4009_irene@game#3",
+     "name": "至高判决"
+    }
+   ]
   },
   {
    "name": "温蒂",
@@ -1334,7 +1556,25 @@
     }
    ],
    "defaultSkill": "skchr_weedy_3",
-   "defaultModule": "uniequip_002_weedy"
+   "defaultModule": "uniequip_002_weedy",
+   "skins": [
+    {
+     "id": "char_400_weedy#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_400_weedy#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_400_weedy@snow#2",
+     "name": "糖果仙子"
+    },
+    {
+     "id": "char_400_weedy@sightseer#1",
+     "name": "倾听"
+    }
+   ]
   },
   {
    "name": "流明",
@@ -1389,7 +1629,25 @@
     }
    ],
    "defaultSkill": "skchr_lumen_3",
-   "defaultModule": "uniequip_002_lumen"
+   "defaultModule": "uniequip_002_lumen",
+   "skins": [
+    {
+     "id": "char_4042_lumen#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4042_lumen#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4042_lumen@ambienceSynesthesia#3",
+     "name": "灿海浮梦"
+    },
+    {
+     "id": "char_4042_lumen@sanrio#2",
+     "name": "雨霓行游客"
+    }
+   ]
   },
   {
    "name": "棘刺",
@@ -1405,13 +1663,13 @@
    "normal": [
     {
      "type": "持续叠加",
-     "text": "<休整期结束时>使已激活的【伊比利亚】叠加等同于场上所有干员售出价格的层数（每回合至多叠加12层）"
+     "text": "<休整期结束时>使已激活的【伊比利亚】【奥术】叠加等同于场上所有干员售出价格的层数（每回合至多叠加16层）"
     }
    ],
    "elite": [
     {
      "type": "持续叠加",
-     "text": "<休整期结束时>使已激活的【伊比利亚】叠加等同于场上所有干员售出价格2倍的层数（每回合至多叠加24层）"
+     "text": "<休整期结束时>使已激活的【伊比利亚】【奥术】叠加等同于场上所有干员售出价格2倍的层数（每回合至多叠加32层）"
     }
    ],
    "equipSlots": {
@@ -1444,7 +1702,25 @@
     }
    ],
    "defaultSkill": "skchr_thorns_3",
-   "defaultModule": "uniequip_002_thorns"
+   "defaultModule": "uniequip_002_thorns",
+   "skins": [
+    {
+     "id": "char_293_thorns#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_293_thorns#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_293_thorns@boc#8",
+     "name": "锋潮"
+    },
+    {
+     "id": "char_293_thorns@it#1",
+     "name": "惬意"
+    }
+   ]
   },
   {
    "name": "引星棘刺",
@@ -1460,13 +1736,13 @@
    "normal": [
     {
      "type": "持续叠加",
-     "text": "<休整期结束时>使已激活的【伊比利亚】【迅捷】层数+12"
+     "text": "<休整期结束时>使已激活的【伊比利亚】【迅捷】层数+16"
     }
    ],
    "elite": [
     {
      "type": "持续叠加",
-     "text": "<休整期结束时>使已激活的【伊比利亚】【迅捷】层数+24"
+     "text": "<休整期结束时>使已激活的【伊比利亚】【迅捷】层数+32"
     }
    ],
    "equipSlots": {
@@ -1492,10 +1768,28 @@
     {
      "id": "uniequip_002_thorn2",
      "name": "三面的金币"
+    },
+    {
+     "id": "uniequip_003_thorn2",
+     "name": "“边界感”"
     }
    ],
    "defaultSkill": "skchr_thorn2_2",
-   "defaultModule": "uniequip_002_thorn2"
+   "defaultModule": "uniequip_002_thorn2",
+   "skins": [
+    {
+     "id": "char_1039_thorn2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1039_thorn2#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1039_thorn2@marthe#9",
+     "name": "无际之帆"
+    }
+   ]
   },
   {
    "name": "风絮",
@@ -1511,13 +1805,13 @@
    "normal": [
     {
      "type": "持续叠加",
-     "text": "<休整期结束时>本回合每获得过一名干员(已获得{showtag_value_1}名)，使已激活的【炎】【聚合】层数+2（每回合至多叠加16层）"
+     "text": "<休整期结束时>本回合每获得过一名干员，使已激活的【炎】【聚合】层数+2（每回合至多叠加16层）"
     }
    ],
    "elite": [
     {
      "type": "持续叠加",
-     "text": "<休整期结束时>本回合每获得过一名干员(已获得{showtag_value_1}名)，使已激活的【炎】【聚合】层数+4（每回合至多叠加32层）"
+     "text": "<休整期结束时>本回合每获得过一名干员，使已激活的【炎】【聚合】层数+4（每回合至多叠加32层）"
     }
    ],
    "equipSlots": {
@@ -1537,7 +1831,17 @@
    ],
    "modules": [],
    "defaultSkill": "skchr_taraxa_2",
-   "defaultModule": null
+   "defaultModule": null,
+   "skins": [
+    {
+     "id": "char_4222_taraxa#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4222_taraxa#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "余",
@@ -1547,9 +1851,7 @@
    "core": [
     "yan"
    ],
-   "extra": [
-    "stead"
-   ],
+   "extra": [],
    "normal": [
     {
      "type": "持续叠加",
@@ -1588,7 +1890,21 @@
     }
    ],
    "defaultSkill": "skchr_yu_3",
-   "defaultModule": "uniequip_002_yu"
+   "defaultModule": "uniequip_002_yu",
+   "skins": [
+    {
+     "id": "char_2026_yu#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_2026_yu#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_2026_yu@nian#12",
+     "name": "愿清晓"
+    }
+   ]
   },
   {
    "name": "黍",
@@ -1643,7 +1959,25 @@
     }
    ],
    "defaultSkill": "skchr_shu_3",
-   "defaultModule": "uniequip_002_shu"
+   "defaultModule": "uniequip_002_shu",
+   "skins": [
+    {
+     "id": "char_2025_shu#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_2025_shu#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_2025_shu@nian#11",
+     "name": "春日宴"
+    },
+    {
+     "id": "char_2025_shu@nlc#1",
+     "name": "源远流长"
+    }
+   ]
   },
   {
    "name": "烛煌",
@@ -1699,7 +2033,25 @@
     }
    ],
    "defaultSkill": "skchr_blaze2_3",
-   "defaultModule": "uniequip_002_blaze2"
+   "defaultModule": "uniequip_002_blaze2",
+   "skins": [
+    {
+     "id": "char_1040_blaze2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1040_blaze2#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1040_blaze2@winter#5",
+     "name": "夜归人"
+    },
+    {
+     "id": "char_1040_blaze2@nlc#1",
+     "name": "夜行烛火"
+    }
+   ]
   },
   {
    "name": "艾丝黛尔",
@@ -1715,13 +2067,13 @@
    "normal": [
     {
      "type": "持续叠加",
-     "text": "<战斗中>每次开启技能时使已激活的【萨尔贡】层数+1（每回合至多叠加2层）"
+     "text": "<战斗中>每次开启技能时使已激活的【萨尔贡】层数+3（每回合至多叠加3层）"
     }
    ],
    "elite": [
     {
      "type": "持续叠加",
-     "text": "<战斗中>每次开启技能时使已激活的【萨尔贡】层数+2（每回合至多叠加4层）"
+     "text": "<战斗中>每次开启技能时使已激活的【萨尔贡】层数+6（每回合至多叠加6层）"
     }
    ],
    "equipSlots": {
@@ -1746,7 +2098,21 @@
     }
    ],
    "defaultSkill": "skcom_atk_up[2]",
-   "defaultModule": "uniequip_002_estell"
+   "defaultModule": "uniequip_002_estell",
+   "skins": [
+    {
+     "id": "char_127_estell#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_127_estell#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_127_estell@epoque#50",
+     "name": "花冕圆舞曲"
+    }
+   ]
   },
   {
    "name": "泡泡",
@@ -1762,13 +2128,13 @@
    "normal": [
     {
      "type": "持续叠加",
-     "text": "<战斗中>每次开启技能时使已激活的【萨尔贡】【坚守】层数+2（每回合至多叠加4层）"
+     "text": "<战斗中>每次开启技能时使已激活的【萨尔贡】【坚守】层数+5（每回合至多叠加5层）"
     }
    ],
    "elite": [
     {
      "type": "持续叠加",
-     "text": "<战斗中>每次开启技能时使已激活的【萨尔贡】【坚守】层数+4（每回合至多叠加8层）"
+     "text": "<战斗中>每次开启技能时使已激活的【萨尔贡】【坚守】层数+10（每回合至多叠加10层）"
     }
    ],
    "equipSlots": {
@@ -1793,7 +2159,21 @@
     }
    ],
    "defaultSkill": "skchr_bubble_2",
-   "defaultModule": "uniequip_002_bubble"
+   "defaultModule": "uniequip_002_bubble",
+   "skins": [
+    {
+     "id": "char_381_bubble#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_381_bubble#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_381_bubble@marthe#11",
+     "name": "迎风之轮"
+    }
+   ]
   },
   {
    "name": "莎草",
@@ -1840,7 +2220,21 @@
     }
    ],
    "defaultSkill": "skchr_papyrs_1",
-   "defaultModule": "uniequip_002_papyrs"
+   "defaultModule": "uniequip_002_papyrs",
+   "skins": [
+    {
+     "id": "char_4139_papyrs#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4139_papyrs#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4139_papyrs@game#8",
+     "name": "下一个任务"
+    }
+   ]
   },
   {
    "name": "森蚺",
@@ -1856,13 +2250,13 @@
    "normal": [
     {
      "type": "持续叠加",
-     "text": "<战斗中>部署时使已激活的【萨尔贡】【不屈】盟约层数+4（每回合至多叠加12层）"
+     "text": "<战斗中>部署时使已激活的【萨尔贡】【不屈】盟约层数+6（每回合至多叠加12层）"
     }
    ],
    "elite": [
     {
      "type": "持续叠加",
-     "text": "<战斗中>部署时使已激活的【萨尔贡】【不屈】盟约层数+8（每回合至多叠加24层）"
+     "text": "<战斗中>部署时使已激活的【萨尔贡】【不屈】盟约层数+12（每回合至多叠加24层）"
     }
    ],
    "equipSlots": {
@@ -1899,7 +2293,21 @@
     }
    ],
    "defaultSkill": "skchr_zumama_3",
-   "defaultModule": "uniequip_002_zumama"
+   "defaultModule": "uniequip_002_zumama",
+   "skins": [
+    {
+     "id": "char_416_zumama#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_416_zumama#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_416_zumama@boc#3",
+     "name": "熔锻铸匠"
+    }
+   ]
   },
   {
    "name": "佩佩",
@@ -1954,7 +2362,21 @@
     }
    ],
    "defaultSkill": "skchr_pepe_3",
-   "defaultModule": "uniequip_002_pepe"
+   "defaultModule": "uniequip_002_pepe",
+   "skins": [
+    {
+     "id": "char_4058_pepe#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4058_pepe#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4058_pepe@sightseer#2",
+     "name": "星移"
+    }
+   ]
   },
   {
    "name": "极光",
@@ -1967,14 +2389,14 @@
    "extra": [],
    "normal": [
     {
-     "type": "单次叠加",
-     "text": "<获得时>【谢拉格】层数+{showtag_value_1}（每次触发后升级，至多叠加12层）"
+     "type": "作战能力",
+     "text": "<战斗中>对每名敌人首次造成伤害时使目标陷入4秒寒冷"
     }
    ],
    "elite": [
     {
-     "type": "单次叠加",
-     "text": "<获得时>【谢拉格】层数+{showtag_value_1}（每次触发后升级，至多叠加12层）"
+     "type": "作战能力",
+     "text": "<战斗中>对每名敌人首次造成伤害时使目标陷入8秒寒冷"
     }
    ],
    "equipSlots": {
@@ -1999,7 +2421,21 @@
     }
    ],
    "defaultSkill": "skchr_aurora_2",
-   "defaultModule": "uniequip_002_aurora"
+   "defaultModule": "uniequip_002_aurora",
+   "skins": [
+    {
+     "id": "char_422_aurora#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_422_aurora#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_422_aurora@boc#4",
+     "name": "极昼捕手"
+    }
+   ]
   },
   {
    "name": "雪猎",
@@ -2046,7 +2482,17 @@
     }
    ],
    "defaultSkill": "skchr_snhunt_2",
-   "defaultModule": "uniequip_002_snhunt"
+   "defaultModule": "uniequip_002_snhunt",
+   "skins": [
+    {
+     "id": "char_4211_snhunt#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4211_snhunt#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "耶拉",
@@ -2096,7 +2542,21 @@
     }
    ],
    "defaultSkill": "skchr_kjera_2",
-   "defaultModule": "uniequip_002_kjera"
+   "defaultModule": "uniequip_002_kjera",
+   "skins": [
+    {
+     "id": "char_4013_kjera#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4013_kjera#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4013_kjera@epoque#18",
+     "name": "灵巧侍者"
+    }
+   ]
   },
   {
    "name": "初雪",
@@ -2107,7 +2567,8 @@
     "kjerag"
    ],
    "extra": [
-    "empty"
+    "empty",
+    "swift"
    ],
    "normal": [
     {
@@ -2143,7 +2604,21 @@
     }
    ],
    "defaultSkill": "skchr_slbell_2",
-   "defaultModule": "uniequip_002_slbell"
+   "defaultModule": "uniequip_002_slbell",
+   "skins": [
+    {
+     "id": "char_174_slbell#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_174_slbell#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_174_slbell@snow#1",
+     "name": "开斯特之霜"
+    }
+   ]
   },
   {
    "name": "灵知",
@@ -2153,9 +2628,7 @@
    "core": [
     "kjerag"
    ],
-   "extra": [
-    "swift"
-   ],
+   "extra": [],
    "normal": [
     {
      "type": "整备能力",
@@ -2202,7 +2675,21 @@
     }
    ],
    "defaultSkill": "skchr_gnosis_2",
-   "defaultModule": "uniequip_002_gnosis"
+   "defaultModule": "uniequip_002_gnosis",
+   "skins": [
+    {
+     "id": "char_206_gnosis#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_206_gnosis#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_206_gnosis@boc#4",
+     "name": "先驱"
+    }
+   ]
   },
   {
    "name": "圣聆初雪",
@@ -2253,7 +2740,21 @@
     }
    ],
    "defaultSkill": "skchr_sbell2_3",
-   "defaultModule": "uniequip_002_sbell2"
+   "defaultModule": "uniequip_002_sbell2",
+   "skins": [
+    {
+     "id": "char_1046_sbell2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1046_sbell2#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1046_sbell2@ambienceSynesthesia#8",
+     "name": "曙光祝颂"
+    }
+   ]
   },
   {
    "name": "凛御银灰",
@@ -2270,13 +2771,13 @@
    "normal": [
     {
      "type": "持续叠加",
-     "text": "<战斗中>身前一格【谢拉格】【灵巧】干员每场战斗的叠层上限+75%"
+     "text": "<战斗中>自身及身前一格【谢拉格】【灵巧】干员每场战斗的叠层上限+75%"
     }
    ],
    "elite": [
     {
      "type": "持续叠加",
-     "text": "<战斗中>身前一格【谢拉格】【灵巧】干员每场战斗的叠层上限+150%"
+     "text": "<战斗中>自身及身前一格【谢拉格】【灵巧】干员每场战斗的叠层上限+150%"
     }
    ],
    "equipSlots": {
@@ -2305,7 +2806,21 @@
     }
    ],
    "defaultSkill": "skchr_svash2_3",
-   "defaultModule": "uniequip_002_svash2"
+   "defaultModule": "uniequip_002_svash2",
+   "skins": [
+    {
+     "id": "char_1045_svash2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1045_svash2#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1045_svash2@sale#20",
+     "name": "雪覆伦城"
+    }
+   ]
   },
   {
    "name": "幽灵鲨",
@@ -2315,7 +2830,9 @@
    "core": [
     "egir"
    ],
-   "extra": [],
+   "extra": [
+    "indom"
+   ],
    "normal": [
     {
      "type": "持续叠加",
@@ -2350,7 +2867,21 @@
     }
    ],
    "defaultSkill": "skcom_atk_up[3]",
-   "defaultModule": "uniequip_002_ghost"
+   "defaultModule": "uniequip_002_ghost",
+   "skins": [
+    {
+     "id": "char_143_ghost#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_143_ghost#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_143_ghost@winter#1",
+     "name": "暗流"
+    }
+   ]
   },
   {
    "name": "深巡",
@@ -2397,7 +2928,21 @@
     }
    ],
    "defaultSkill": "skchr_udflow_2",
-   "defaultModule": "uniequip_002_udflow"
+   "defaultModule": "uniequip_002_udflow",
+   "skins": [
+    {
+     "id": "char_4137_udflow#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4137_udflow#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4137_udflow@epoque#46",
+     "name": "层流"
+    }
+   ]
   },
   {
    "name": "斯卡蒂",
@@ -2452,7 +2997,25 @@
     }
    ],
    "defaultSkill": "skchr_skadi_2",
-   "defaultModule": "uniequip_002_skadi"
+   "defaultModule": "uniequip_002_skadi",
+   "skins": [
+    {
+     "id": "char_263_skadi#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_263_skadi#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_263_skadi@summer#3",
+     "name": "驭浪 WR04"
+    },
+    {
+     "id": "char_263_skadi@marthe#5",
+     "name": "下一顿午茶"
+    }
+   ]
   },
   {
    "name": "歌蕾蒂娅",
@@ -2505,7 +3068,25 @@
     }
    ],
    "defaultSkill": "skchr_glady_3",
-   "defaultModule": "uniequip_002_glady"
+   "defaultModule": "uniequip_002_glady",
+   "skins": [
+    {
+     "id": "char_474_glady#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_474_glady#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_474_glady@epoque#33",
+     "name": "我即潮汐"
+    },
+    {
+     "id": "char_474_glady@boc#5",
+     "name": "返航"
+    }
+   ]
   },
   {
    "name": "归溟幽灵鲨",
@@ -2515,9 +3096,7 @@
    "core": [
     "egir"
    ],
-   "extra": [
-    "indom"
-   ],
+   "extra": [],
    "normal": [
     {
      "type": "作战能力",
@@ -2564,7 +3143,21 @@
     }
    ],
    "defaultSkill": "skchr_ghost2_2",
-   "defaultModule": "uniequip_002_ghost2"
+   "defaultModule": "uniequip_002_ghost2",
+   "skins": [
+    {
+     "id": "char_1023_ghost2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1023_ghost2#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1023_ghost2@boc#6",
+     "name": "生而为一"
+    }
+   ]
   },
   {
    "name": "乌尔比安",
@@ -2617,7 +3210,21 @@
     }
    ],
    "defaultSkill": "skchr_ulpia_3",
-   "defaultModule": "uniequip_002_ulpia"
+   "defaultModule": "uniequip_002_ulpia",
+   "skins": [
+    {
+     "id": "char_4145_ulpia#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4145_ulpia#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4145_ulpia@epoque#48",
+     "name": "注目深渊"
+    }
+   ]
   },
   {
    "name": "浊心斯卡蒂",
@@ -2672,7 +3279,25 @@
     }
    ],
    "defaultSkill": "skchr_skadi2_3",
-   "defaultModule": "uniequip_002_skadi2"
+   "defaultModule": "uniequip_002_skadi2",
+   "skins": [
+    {
+     "id": "char_1012_skadi2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1012_skadi2#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1012_skadi2@boc#4",
+     "name": "升华"
+    },
+    {
+     "id": "char_1012_skadi2@iteration#2",
+     "name": "红女爵"
+    }
+   ]
   },
   {
    "name": "克莱门莎",
@@ -2716,7 +3341,17 @@
    ],
    "modules": [],
    "defaultSkill": "skchr_clemnt_2",
-   "defaultModule": null
+   "defaultModule": null,
+   "skins": [
+    {
+     "id": "char_4231_clemnt#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4231_clemnt#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "水月",
@@ -2775,7 +3410,25 @@
     }
    ],
    "defaultSkill": "skchr_mizuki_2",
-   "defaultModule": "uniequip_002_mizuki"
+   "defaultModule": "uniequip_002_mizuki",
+   "skins": [
+    {
+     "id": "char_437_mizuki#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_437_mizuki#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_437_mizuki@sale#7",
+     "name": "夏日餮宴"
+    },
+    {
+     "id": "char_437_mizuki@game#6",
+     "name": "永恒玩家"
+    }
+   ]
   },
   {
    "name": "砾",
@@ -2822,7 +3475,21 @@
     }
    ],
    "defaultSkill": "skchr_gravel_1",
-   "defaultModule": "uniequip_002_gravel"
+   "defaultModule": "uniequip_002_gravel",
+   "skins": [
+    {
+     "id": "char_237_gravel#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_237_gravel#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_237_gravel@winter#2",
+     "name": "模特之夜"
+    }
+   ]
   },
   {
    "name": "野鬃",
@@ -2869,7 +3536,21 @@
     }
    ],
    "defaultSkill": "skchr_wildmn_2",
-   "defaultModule": "uniequip_002_wildmn"
+   "defaultModule": "uniequip_002_wildmn",
+   "skins": [
+    {
+     "id": "char_496_wildmn#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_496_wildmn#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_496_wildmn@epoque#16",
+     "name": "正义缔造者"
+    }
+   ]
   },
   {
    "name": "瑕光",
@@ -2924,7 +3605,25 @@
     }
    ],
    "defaultSkill": "skchr_blemsh_3",
-   "defaultModule": "uniequip_002_blemsh"
+   "defaultModule": "uniequip_002_blemsh",
+   "skins": [
+    {
+     "id": "char_423_blemsh#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_423_blemsh#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_423_blemsh@witch#2",
+     "name": "异月灾裔"
+    },
+    {
+     "id": "char_423_blemsh@littlePony#1",
+     "name": "善良坚强之心"
+    }
+   ]
   },
   {
    "name": "远牙",
@@ -2979,7 +3678,21 @@
     }
    ],
    "defaultSkill": "skchr_fartth_2",
-   "defaultModule": "uniequip_002_fartth"
+   "defaultModule": "uniequip_002_fartth",
+   "skins": [
+    {
+     "id": "char_430_fartth#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_430_fartth#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_430_fartth@whirlwind#5",
+     "name": "捉风"
+    }
+   ]
   },
   {
    "name": "玛恩纳",
@@ -3028,7 +3741,25 @@
     }
    ],
    "defaultSkill": "skchr_mlynar_3",
-   "defaultModule": "uniequip_002_mlynar"
+   "defaultModule": "uniequip_002_mlynar",
+   "skins": [
+    {
+     "id": "char_4064_mlynar#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4064_mlynar#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4064_mlynar@epoque#28",
+     "name": "远路"
+    },
+    {
+     "id": "char_4064_mlynar@iteration#3",
+     "name": "苍茫怒号"
+    }
+   ]
   },
   {
    "name": "耀骑士临光",
@@ -3083,7 +3814,21 @@
     }
    ],
    "defaultSkill": "skchr_nearl2_3",
-   "defaultModule": "uniequip_002_nearl2"
+   "defaultModule": "uniequip_002_nearl2",
+   "skins": [
+    {
+     "id": "char_1014_nearl2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1014_nearl2#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1014_nearl2@epoque#17",
+     "name": "复现荣光"
+    }
+   ]
   },
   {
    "name": "薇薇安娜",
@@ -3139,7 +3884,25 @@
     }
    ],
    "defaultSkill": "skchr_vvana_3",
-   "defaultModule": "uniequip_002_vvana"
+   "defaultModule": "uniequip_002_vvana",
+   "skins": [
+    {
+     "id": "char_4098_vvana#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4098_vvana#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4098_vvana@epoque#40",
+     "name": "寄自奥格尼斯科"
+    },
+    {
+     "id": "char_4098_vvana@epoque#59",
+     "name": "还愿礼"
+    }
+   ]
   },
   {
    "name": "复奏",
@@ -3156,13 +3919,13 @@
    "normal": [
     {
      "type": "持续叠加",
-     "text": "<刷新时>若为本回合首次主动刷新，使已激活的【莱塔尼亚】【叙拉古】层数+2（此干员在整备区也生效）"
+     "text": "<刷新时>若为本回合首次主动刷新，使已激活的【莱塔尼亚】【叙拉古】层数+3（此干员在整备区也生效）"
     }
    ],
    "elite": [
     {
      "type": "持续叠加",
-     "text": "<刷新时>若为本回合首次主动刷新，使已激活的【叙拉古】【莱塔尼亚】层数+4（此干员在整备区也生效）"
+     "text": "<刷新时>若为本回合首次主动刷新，使已激活的【叙拉古】【莱塔尼亚】层数+6（此干员在整备区也生效）"
     }
    ],
    "equipSlots": {
@@ -3187,7 +3950,17 @@
     }
    ],
    "defaultSkill": "skchr_liesel_2",
-   "defaultModule": "uniequip_002_liesel"
+   "defaultModule": "uniequip_002_liesel",
+   "skins": [
+    {
+     "id": "char_4031_liesel#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4031_liesel#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "奥斯塔",
@@ -3201,13 +3974,13 @@
    "normal": [
     {
      "type": "整备能力",
-     "text": "<获得时>获得一次免费刷新"
+     "text": "<获得时>获得1次免费刷新（触发2次后升级，至多获得3次免费刷新）"
     }
    ],
    "elite": [
     {
      "type": "整备能力",
-     "text": "<获得时>获得两次免费刷新"
+     "text": "<获得时>获得1次免费刷新（触发2次后升级，至多获得3次免费刷新）"
     }
    ],
    "equipSlots": {
@@ -3232,7 +4005,21 @@
     }
    ],
    "defaultSkill": "skchr_aosta_2",
-   "defaultModule": "uniequip_002_aosta"
+   "defaultModule": "uniequip_002_aosta",
+   "skins": [
+    {
+     "id": "char_346_aosta#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_346_aosta#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_346_aosta@game#2",
+     "name": "光铳调试员"
+    }
+   ]
   },
   {
    "name": "忍冬",
@@ -3247,14 +4034,14 @@
    ],
    "normal": [
     {
-     "type": "整备能力",
-     "text": "<获得时>获得{showtag_value_1}次免费刷新（触发2次后升级，至多获得3次免费刷新）"
+     "type": "单次叠加",
+     "text": "<获得时>自身所属盟约层数+6（无需激活盟约）"
     }
    ],
    "elite": [
     {
-     "type": "整备能力",
-     "text": "<获得时>获得{showtag_value_1}次免费刷新（触发2次后升级，至多获得3次免费刷新）"
+     "type": "单次叠加",
+     "text": "<获得时>自身所属盟约层数+12（无需激活盟约）"
     }
    ],
    "equipSlots": {
@@ -3287,7 +4074,21 @@
     }
    ],
    "defaultSkill": "skchr_vulpis_3",
-   "defaultModule": "uniequip_002_vulpis"
+   "defaultModule": "uniequip_002_vulpis",
+   "skins": [
+    {
+     "id": "char_4026_vulpis#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4026_vulpis#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4026_vulpis@epoque#55",
+     "name": "失焦"
+    }
+   ]
   },
   {
    "name": "伺夜",
@@ -3342,7 +4143,21 @@
     }
    ],
    "defaultSkill": "skchr_vigil_3",
-   "defaultModule": "uniequip_002_vigil"
+   "defaultModule": "uniequip_002_vigil",
+   "skins": [
+    {
+     "id": "char_427_vigil#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_427_vigil#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_427_vigil@epoque#27",
+     "name": "叙拉古的彼面"
+    }
+   ]
   },
   {
    "name": "铃兰",
@@ -3352,7 +4167,9 @@
    "core": [
     "siracusa"
    ],
-   "extra": [],
+   "extra": [
+    "doc"
+   ],
    "normal": [
     {
      "type": "特异化",
@@ -3395,7 +4212,29 @@
     }
    ],
    "defaultSkill": "skchr_lisa_3",
-   "defaultModule": "uniequip_002_lisa"
+   "defaultModule": "uniequip_002_lisa",
+   "skins": [
+    {
+     "id": "char_358_lisa#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_358_lisa#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_358_lisa@epoque#22",
+     "name": "雪霁"
+    },
+    {
+     "id": "char_358_lisa@wild#3",
+     "name": "弃土花开"
+    },
+    {
+     "id": "char_358_lisa@lxh#1",
+     "name": "春之颂"
+    }
+   ]
   },
   {
    "name": "贝洛内",
@@ -3411,13 +4250,13 @@
    "normal": [
     {
      "type": "作战能力",
-     "text": "<战斗中>【叙拉古】【突袭】每叠加3层，本干员攻击力+1%"
+     "text": "<战斗中>【叙拉古】【突袭】每叠加2层，本干员攻击力+1%"
     }
    ],
    "elite": [
     {
      "type": "作战能力",
-     "text": "<战斗中>【叙拉古】【突袭】每叠加3层，本干员攻击力+2%"
+     "text": "<战斗中>【叙拉古】【突袭】每叠加2层，本干员攻击力+2%"
     }
    ],
    "equipSlots": {
@@ -3446,7 +4285,17 @@
     }
    ],
    "defaultSkill": "skchr_demetr_2",
-   "defaultModule": "uniequip_002_demetr"
+   "defaultModule": "uniequip_002_demetr",
+   "skins": [
+    {
+     "id": "char_4037_demetr#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4037_demetr#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "荒芜拉普兰德",
@@ -3456,7 +4305,9 @@
    "core": [
     "siracusa"
    ],
-   "extra": [],
+   "extra": [
+    "arcane"
+   ],
    "normal": [
     {
      "type": "持续叠加",
@@ -3495,7 +4346,21 @@
     }
    ],
    "defaultSkill": "skchr_whitw2_3",
-   "defaultModule": "uniequip_002_whitw2"
+   "defaultModule": "uniequip_002_whitw2",
+   "skins": [
+    {
+     "id": "char_1038_whitw2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1038_whitw2#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1038_whitw2@sale#15",
+     "name": "无序的谦卑"
+    }
+   ]
   },
   {
    "name": "慕斯",
@@ -3509,13 +4374,13 @@
    "normal": [
     {
      "type": "持续叠加",
-     "text": "<休整期结束时>使已激活的【维多利亚】层数+1"
+     "text": "<休整期结束时>使已激活的【维多利亚】层数+3"
     }
    ],
    "elite": [
     {
      "type": "持续叠加",
-     "text": "<休整期结束时>使已激活的【维多利亚】层数+2"
+     "text": "<休整期结束时>使已激活的【维多利亚】层数+6"
     }
    ],
    "equipSlots": {
@@ -3540,7 +4405,25 @@
     }
    ],
    "defaultSkill": "skchr_frncat_1",
-   "defaultModule": "uniequip_002_frncat"
+   "defaultModule": "uniequip_002_frncat",
+   "skins": [
+    {
+     "id": "char_185_frncat#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_185_frncat#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_185_frncat@marthe#12",
+     "name": "补水时间"
+    },
+    {
+     "id": "char_185_frncat@wild#7",
+     "name": "营地炊烟"
+    }
+   ]
   },
   {
    "name": "水灯心",
@@ -3588,7 +4471,21 @@
     }
    ],
    "defaultSkill": "skchr_brigid_2",
-   "defaultModule": "uniequip_002_brigid"
+   "defaultModule": "uniequip_002_brigid",
+   "skins": [
+    {
+     "id": "char_4177_brigid#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4177_brigid#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4177_brigid@epoque#53",
+     "name": "轻语入梦"
+    }
+   ]
   },
   {
    "name": "Miss.Christine",
@@ -3635,7 +4532,21 @@
     }
    ],
    "defaultSkill": "skchr_christ_2",
-   "defaultModule": "uniequip_002_christ"
+   "defaultModule": "uniequip_002_christ",
+   "skins": [
+    {
+     "id": "char_4198_christ#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4198_christ#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4198_christ@epoque#56",
+     "name": "底绒舞会"
+    }
+   ]
   },
   {
    "name": "涤火杰西卡",
@@ -3690,7 +4601,21 @@
     }
    ],
    "defaultSkill": "skchr_jesca2_3",
-   "defaultModule": "uniequip_002_jesca2"
+   "defaultModule": "uniequip_002_jesca2",
+   "skins": [
+    {
+     "id": "char_1034_jesca2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1034_jesca2#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1034_jesca2@cfa#1",
+     "name": "《上任达维镇》"
+    }
+   ]
   },
   {
    "name": "白铁",
@@ -3745,7 +4670,25 @@
     }
    ],
    "defaultSkill": "skchr_ironmn_3",
-   "defaultModule": "uniequip_002_ironmn"
+   "defaultModule": "uniequip_002_ironmn",
+   "skins": [
+    {
+     "id": "char_4072_ironmn#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4072_ironmn#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4072_ironmn@summer#11",
+     "name": "沙滩护卫 GT003"
+    },
+    {
+     "id": "char_4072_ironmn@ambienceSynesthesia#5",
+     "name": "空心王冠"
+    }
+   ]
   },
   {
    "name": "酒神",
@@ -3794,7 +4737,21 @@
     }
    ],
    "defaultSkill": "skchr_phatm2_3",
-   "defaultModule": "uniequip_002_phatm2"
+   "defaultModule": "uniequip_002_phatm2",
+   "skins": [
+    {
+     "id": "char_1042_phatm2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1042_phatm2#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1042_phatm2@sightseer#4",
+     "name": "真我自扼"
+    }
+   ]
   },
   {
    "name": "维娜·维多利亚",
@@ -3849,7 +4806,21 @@
     }
    ],
    "defaultSkill": "skchr_siege2_3",
-   "defaultModule": "uniequip_002_siege2"
+   "defaultModule": "uniequip_002_siege2",
+   "skins": [
+    {
+     "id": "char_1019_siege2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1019_siege2#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1019_siege2@epoque#50",
+     "name": "光耀之途"
+    }
+   ]
   },
   {
    "name": "角峰",
@@ -3864,14 +4835,14 @@
    ],
    "normal": [
     {
-     "type": "作战能力",
-     "text": "<战斗中>对每名敌人首次造成伤害时使目标陷入2秒寒冷"
+     "type": "单次叠加",
+     "text": "<获得时>【谢拉格】层数+1（每次触发后升级，至多叠加8层）"
     }
    ],
    "elite": [
     {
-     "type": "作战能力",
-     "text": "<战斗中>对每名敌人首次造成伤害时使目标陷入4秒寒冷"
+     "type": "单次叠加",
+     "text": "<获得时>【谢拉格】层数+1（每次触发后升级，至多叠加8层）"
     }
    ],
    "equipSlots": {
@@ -3896,7 +4867,21 @@
     }
    ],
    "defaultSkill": "skchr_yak_2",
-   "defaultModule": "uniequip_002_yak"
+   "defaultModule": "uniequip_002_yak",
+   "skins": [
+    {
+     "id": "char_199_yak#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_199_yak#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_199_yak@summer#1",
+     "name": "沙滩护卫 GT.001"
+    }
+   ]
   },
   {
    "name": "哈洛德",
@@ -3911,13 +4896,13 @@
    "normal": [
     {
      "type": "作战能力",
-     "text": "<战斗中>【维多利亚】【谢拉格】每叠加5层，本干员攻击力+1%"
+     "text": "<获得时>自身所属盟约层数+4（无需激活盟约）；<战斗中>【维多利亚】【谢拉格】每叠加5层，本干员攻击力+1%"
     }
    ],
    "elite": [
     {
      "type": "作战能力",
-     "text": "<战斗中>【维多利亚】【谢拉格】每叠加5层，本干员攻击力+2%"
+     "text": "<获得时>自身所属盟约层数+8（无需激活盟约）；<战斗中>【维多利亚】【谢拉格】每叠加5层，本干员攻击力+2%"
     }
    ],
    "equipSlots": {
@@ -3942,7 +4927,21 @@
     }
    ],
    "defaultSkill": "skchr_harold_2",
-   "defaultModule": "uniequip_002_harold"
+   "defaultModule": "uniequip_002_harold",
+   "skins": [
+    {
+     "id": "char_4114_harold#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4114_harold#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4114_harold@snow#7",
+     "name": "邀雪"
+    }
+   ]
   },
   {
    "name": "斥罪",
@@ -3997,7 +4996,25 @@
     }
    ],
    "defaultSkill": "skchr_judge_2",
-   "defaultModule": "uniequip_002_judge"
+   "defaultModule": "uniequip_002_judge",
+   "skins": [
+    {
+     "id": "char_4065_judge#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4065_judge#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4065_judge@epoque#33",
+     "name": "记叙"
+    },
+    {
+     "id": "char_4065_judge@snow#6",
+     "name": "偶尔醉陶"
+    }
+   ]
   },
   {
    "name": "逻各斯",
@@ -4051,7 +5068,21 @@
     }
    ],
    "defaultSkill": "skchr_logos_3",
-   "defaultModule": "uniequip_003_logos"
+   "defaultModule": "uniequip_003_logos",
+   "skins": [
+    {
+     "id": "char_4133_logos#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4133_logos#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4133_logos@ambienceSynesthesia#6",
+     "name": "辉煌的静谧"
+    }
+   ]
   },
   {
    "name": "空弦",
@@ -4109,7 +5140,25 @@
     }
    ],
    "defaultSkill": "skchr_archet_3",
-   "defaultModule": "uniequip_002_archet"
+   "defaultModule": "uniequip_002_archet",
+   "skins": [
+    {
+     "id": "char_332_archet#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_332_archet#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_332_archet@sale#14",
+     "name": "至虔者荣光"
+    },
+    {
+     "id": "char_332_archet@shining#1",
+     "name": "宣传策略"
+    }
+   ]
   },
   {
    "name": "迷迭香",
@@ -4163,7 +5212,25 @@
     }
    ],
    "defaultSkill": "skchr_rosmon_2",
-   "defaultModule": "uniequip_002_rosmon"
+   "defaultModule": "uniequip_002_rosmon",
+   "skins": [
+    {
+     "id": "char_391_rosmon#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_391_rosmon#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_391_rosmon@sale#16",
+     "name": "轻盈一梦"
+    },
+    {
+     "id": "char_391_rosmon@epoque#17",
+     "name": "拥抱新生"
+    }
+   ]
   },
   {
    "name": "真言",
@@ -4212,7 +5279,21 @@
     }
    ],
    "defaultSkill": "skchr_mantra_3",
-   "defaultModule": "uniequip_002_mantra"
+   "defaultModule": "uniequip_002_mantra",
+   "skins": [
+    {
+     "id": "char_4204_mantra#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4204_mantra#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4204_mantra@sightseer#4",
+     "name": "万籁俱寂"
+    }
+   ]
   },
   {
    "name": "灰喉",
@@ -4257,7 +5338,21 @@
     }
    ],
    "defaultSkill": "skchr_swllow_2",
-   "defaultModule": "uniequip_002_swllow"
+   "defaultModule": "uniequip_002_swllow",
+   "skins": [
+    {
+     "id": "char_367_swllow#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_367_swllow#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_367_swllow@boc#1",
+     "name": "归巢"
+    }
+   ]
   },
   {
    "name": "吉星",
@@ -4302,7 +5397,21 @@
     }
    ],
    "defaultSkill": "skchr_kichi_2",
-   "defaultModule": "uniequip_002_kichi"
+   "defaultModule": "uniequip_002_kichi",
+   "skins": [
+    {
+     "id": "char_4203_kichi#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4203_kichi#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4203_kichi@epoque#61",
+     "name": "幻梦奇境"
+    }
+   ]
   },
   {
    "name": "妮芙",
@@ -4356,7 +5465,25 @@
     }
    ],
    "defaultSkill": "skchr_nymph_2",
-   "defaultModule": "uniequip_002_nymph"
+   "defaultModule": "uniequip_002_nymph",
+   "skins": [
+    {
+     "id": "char_4146_nymph#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4146_nymph#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4146_nymph@epoque#42",
+     "name": "甜美配方"
+    },
+    {
+     "id": "char_4146_nymph@ambienceSynesthesia#6",
+     "name": "繁花梦幻谈"
+    }
+   ]
   },
   {
    "name": "W",
@@ -4369,14 +5496,14 @@
    ],
    "normal": [
     {
-     "type": "作战能力",
-     "text": "<战斗中>【迅捷】每叠加3层，本干员攻击力+1%"
+     "type": "持续叠加",
+     "text": "<休整期结束时>使已激活的【迅捷】层数+12"
     }
    ],
    "elite": [
     {
-     "type": "作战能力",
-     "text": "<战斗中>【迅捷】每叠加3层，本干员攻击力+2%"
+     "type": "持续叠加",
+     "text": "<休整期结束时>使已激活的【迅捷】层数+24"
     }
    ],
    "equipSlots": {
@@ -4409,7 +5536,21 @@
     }
    ],
    "defaultSkill": "skchr_cqbw_2",
-   "defaultModule": "uniequip_002_cqbw"
+   "defaultModule": "uniequip_002_cqbw",
+   "skins": [
+    {
+     "id": "char_113_cqbw#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_113_cqbw#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_113_cqbw@epoque#7",
+     "name": "恍惚"
+    }
+   ]
   },
   {
    "name": "霍尔海雅",
@@ -4424,13 +5565,13 @@
    "normal": [
     {
      "type": "持续叠加",
-     "text": "<战斗中>每次开启技能时使自身已激活的盟约层数+4（每场战斗至多叠加12层）"
+     "text": "<战斗中>每次开启技能时使自身已激活的盟约层数+4（每场战斗至多叠加8层）"
     }
    ],
    "elite": [
     {
      "type": "持续叠加",
-     "text": "<战斗中>每次开启技能时使自身已激活的盟约层数+8（每场战斗至多叠加24层）"
+     "text": "<战斗中>每次开启技能时使自身已激活的盟约层数+8（每场战斗至多叠加16层）"
     }
    ],
    "equipSlots": {
@@ -4467,7 +5608,25 @@
     }
    ],
    "defaultSkill": "skchr_heyak_2",
-   "defaultModule": "uniequip_002_heyak"
+   "defaultModule": "uniequip_002_heyak",
+   "skins": [
+    {
+     "id": "char_4027_heyak#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4027_heyak#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4027_heyak@epoque#50",
+     "name": "恒久祭礼"
+    },
+    {
+     "id": "char_4027_heyak@ambienceSynesthesia#4",
+     "name": "历世流风"
+    }
+   ]
   },
   {
    "name": "云迹",
@@ -4508,7 +5667,21 @@
    ],
    "modules": [],
    "defaultSkill": "skchr_ctrail_2",
-   "defaultModule": null
+   "defaultModule": null,
+   "skins": [
+    {
+     "id": "char_4165_ctrail#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4165_ctrail#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4165_ctrail@yun#11",
+     "name": "渡澄空"
+    }
+   ]
   },
   {
    "name": "隐德来希",
@@ -4522,14 +5695,14 @@
    ],
    "normal": [
     {
-     "type": "作战能力",
-     "text": "<战斗中>【灵巧】【不屈】每叠加3层，本干员攻击力+1%"
+     "type": "持续叠加",
+     "text": "<休整期结束时>使自身已激活的盟约层数+12"
     }
    ],
    "elite": [
     {
-     "type": "作战能力",
-     "text": "<战斗中>【灵巧】【不屈】每叠加3层，本干员攻击力+2%"
+     "type": "持续叠加",
+     "text": "<休整期结束时>使自身已激活的盟约层数+24"
     }
    ],
    "equipSlots": {
@@ -4562,7 +5735,21 @@
     }
    ],
    "defaultSkill": "skchr_etlchi_3",
-   "defaultModule": "uniequip_002_etlchi"
+   "defaultModule": "uniequip_002_etlchi",
+   "skins": [
+    {
+     "id": "char_4010_etlchi#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4010_etlchi#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4010_etlchi@winter#5",
+     "name": "耀目之蓝"
+    }
+   ]
   },
   {
    "name": "伊桑",
@@ -4608,7 +5795,21 @@
     }
    ],
    "defaultSkill": "skchr_ethan_2",
-   "defaultModule": "uniequip_002_ethan"
+   "defaultModule": "uniequip_002_ethan",
+   "skins": [
+    {
+     "id": "char_355_ethan#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_355_ethan#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_355_ethan@epoque#7",
+     "name": "渗透"
+    }
+   ]
   },
   {
    "name": "深靛",
@@ -4622,13 +5823,13 @@
    "normal": [
     {
      "type": "持续叠加",
-     "text": "<休整期结束时>使已激活的【伊比利亚】层数+2"
+     "text": "<休整期结束时>使已激活的【伊比利亚】层数+3"
     }
    ],
    "elite": [
     {
      "type": "持续叠加",
-     "text": "<休整期结束时>使已激活的【伊比利亚】层数+4"
+     "text": "<休整期结束时>使已激活的【伊比利亚】层数+6"
     }
    ],
    "equipSlots": {
@@ -4653,7 +5854,21 @@
     }
    ],
    "defaultSkill": "skchr_indigo_2",
-   "defaultModule": "uniequip_002_indigo"
+   "defaultModule": "uniequip_002_indigo",
+   "skins": [
+    {
+     "id": "char_469_indigo#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_469_indigo#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_469_indigo@nian#7",
+     "name": "待晴日"
+    }
+   ]
   },
   {
    "name": "卡达",
@@ -4662,18 +5877,19 @@
    "diy": false,
    "core": [],
    "extra": [
-    "arcane"
+    "arcane",
+    "skillful"
    ],
    "normal": [
     {
      "type": "持续叠加",
-     "text": "<休整期结束时>使已激活的【奥术】层数+1"
+     "text": "<休整期结束时>使已激活的【奥术】【灵巧】层数+1"
     }
    ],
    "elite": [
     {
      "type": "持续叠加",
-     "text": "<休整期结束时>使已激活的【奥术】层数+2"
+     "text": "<休整期结束时>使已激活的【奥术】【灵巧】层数+2"
     }
    ],
    "equipSlots": {
@@ -4698,7 +5914,25 @@
     }
    ],
    "defaultSkill": "skchr_cammou_2",
-   "defaultModule": "uniequip_002_cammou"
+   "defaultModule": "uniequip_002_cammou",
+   "skins": [
+    {
+     "id": "char_328_cammou#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_328_cammou#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_328_cammou@summer#22",
+     "name": "悠然假日 HD59"
+    },
+    {
+     "id": "char_328_cammou@witch#2",
+     "name": "安息处的怪盗"
+    }
+   ]
   },
   {
    "name": "蛇屠箱",
@@ -4743,7 +5977,25 @@
     }
    ],
    "defaultSkill": "skchr_snakek_2",
-   "defaultModule": "uniequip_002_snakek"
+   "defaultModule": "uniequip_002_snakek",
+   "skins": [
+    {
+     "id": "char_150_snakek#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_150_snakek#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_150_snakek@wild#1",
+     "name": "四边形"
+    },
+    {
+     "id": "char_150_snakek@yun#7",
+     "name": "与荷"
+    }
+   ]
   },
   {
    "name": "罗比菈塔",
@@ -4789,7 +6041,25 @@
     }
    ],
    "defaultSkill": "skchr_robrta_2",
-   "defaultModule": "uniequip_002_robrta"
+   "defaultModule": "uniequip_002_robrta",
+   "skins": [
+    {
+     "id": "char_484_robrta#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_484_robrta#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_484_robrta@summer#10",
+     "name": "夏卉 FA374"
+    },
+    {
+     "id": "char_484_robrta@ambienceSynesthesia#3",
+     "name": "待绘的作品"
+    }
+   ]
   },
   {
    "name": "摆渡人",
@@ -4835,7 +6105,17 @@
     }
    ],
    "defaultSkill": "skchr_varkis_2",
-   "defaultModule": "uniequip_002_varkis"
+   "defaultModule": "uniequip_002_varkis",
+   "skins": [
+    {
+     "id": "char_4166_varkis#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4166_varkis#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "塞雷娅",
@@ -4889,7 +6169,29 @@
     }
    ],
    "defaultSkill": "skchr_demkni_1",
-   "defaultModule": "uniequip_002_demkni"
+   "defaultModule": "uniequip_002_demkni",
+   "skins": [
+    {
+     "id": "char_202_demkni#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_202_demkni#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_202_demkni@test#1",
+     "name": "铁律"
+    },
+    {
+     "id": "char_202_demkni@boc#1",
+     "name": "坚城"
+    },
+    {
+     "id": "char_202_demkni@ambienceSynesthesia#7",
+     "name": "黑白冷峻"
+    }
+   ]
   },
   {
    "name": "遥",
@@ -4939,7 +6241,21 @@
     }
    ],
    "defaultSkill": "skchr_haruka_2",
-   "defaultModule": "uniequip_002_haruka"
+   "defaultModule": "uniequip_002_haruka",
+   "skins": [
+    {
+     "id": "char_4202_haruka#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4202_haruka#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4202_haruka@iteration#6",
+     "name": "常世之幻"
+    }
+   ]
   },
   {
    "name": "魔王",
@@ -4988,7 +6304,21 @@
     }
    ],
    "defaultSkill": "skchr_cetsyr_3",
-   "defaultModule": "uniequip_002_cetsyr"
+   "defaultModule": "uniequip_002_cetsyr",
+   "skins": [
+    {
+     "id": "char_4134_cetsyr#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4134_cetsyr#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4134_cetsyr@epoque#50",
+     "name": "追悼"
+    }
+   ]
   },
   {
    "name": "波登可",
@@ -5034,7 +6364,21 @@
     }
    ],
    "defaultSkill": "skchr_podego_2",
-   "defaultModule": "uniequip_002_podego"
+   "defaultModule": "uniequip_002_podego",
+   "skins": [
+    {
+     "id": "char_258_podego#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_258_podego#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_258_podego@epoque#9",
+     "name": "小憩初醒"
+    }
+   ]
   },
   {
    "name": "史尔特尔",
@@ -5049,13 +6393,13 @@
    "normal": [
     {
      "type": "持续叠加",
-     "text": "<战斗中>每击倒一名敌人使已激活的【突袭】【不屈】层数+4（每回合至多叠加16层）"
+     "text": "<战斗中>部署时使已激活的【突袭】【不屈】层数+4（每回合至多叠加16层）"
     }
    ],
    "elite": [
     {
      "type": "持续叠加",
-     "text": "<战斗中>每击倒一名敌人使已激活的【突袭】【不屈】层数+8（每回合至多叠加32层）"
+     "text": "<战斗中>部署时使已激活的【突袭】【不屈】层数+8（每回合至多叠加32层）"
     }
    ],
    "equipSlots": {
@@ -5088,7 +6432,29 @@
     }
    ],
    "defaultSkill": "skchr_surtr_3",
-   "defaultModule": "uniequip_003_surtr"
+   "defaultModule": "uniequip_003_surtr",
+   "skins": [
+    {
+     "id": "char_350_surtr#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_350_surtr#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_350_surtr@summer#9",
+     "name": "缤纷奇境 CW03"
+    },
+    {
+     "id": "char_350_surtr@ambienceSynesthesia#6",
+     "name": "超然序曲"
+    },
+    {
+     "id": "char_350_surtr@it#1",
+     "name": "自由//失效"
+    }
+   ]
   },
   {
    "name": "承曦格雷伊",
@@ -5103,13 +6469,13 @@
    "normal": [
     {
      "type": "整备能力",
-     "text": "<获得时>获得一件精准狙击镜"
+     "text": "<获得时>获得一件灵巧涡轮手套、精准狙击镜或随身身份牌"
     }
    ],
    "elite": [
     {
      "type": "整备能力",
-     "text": "<获得时>获得两件精准狙击镜"
+     "text": "<获得时>获得一件灵巧涡轮手套、精准狙击镜或随身身份牌，重复一次"
     }
    ],
    "equipSlots": {
@@ -5118,6 +6484,8 @@
    },
    "charId": "char_1027_greyy2",
    "givesEquipment": [
+    "随身身份牌",
+    "灵巧涡轮手套",
     "精准狙击镜"
    ],
    "skills": [
@@ -5137,7 +6505,29 @@
     }
    ],
    "defaultSkill": "skchr_greyy2_2",
-   "defaultModule": "uniequip_002_greyy2"
+   "defaultModule": "uniequip_002_greyy2",
+   "skins": [
+    {
+     "id": "char_1027_greyy2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1027_greyy2#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1027_greyy2@snow#5",
+     "name": "演出后的王子"
+    },
+    {
+     "id": "char_1027_greyy2@wild#12",
+     "name": "千尺俯瞰"
+    },
+    {
+     "id": "char_1027_greyy2@breaker#1",
+     "name": "生化沉溺"
+    }
+   ]
   },
   {
    "name": "锡人",
@@ -5182,7 +6572,21 @@
     }
    ],
    "defaultSkill": "skchr_tinman_2",
-   "defaultModule": "uniequip_002_tinman"
+   "defaultModule": "uniequip_002_tinman",
+   "skins": [
+    {
+     "id": "char_4151_tinman#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4151_tinman#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4151_tinman@sale#11",
+     "name": "相位面容"
+    }
+   ]
   },
   {
    "name": "溯光星源",
@@ -5191,18 +6595,19 @@
    "diy": false,
    "core": [],
    "extra": [
-    "arcane"
+    "arcane",
+    "swift"
    ],
    "normal": [
     {
      "type": "持续叠加",
-     "text": "<休整期结束时>本回合每消耗3资金(已消耗{showtag_value_1}资金)，使已激活的【奥术】层数+2（每回合至多叠加18层）"
+     "text": "<休整期结束时>本回合每消耗3资金，使已激活的【奥术】层数+2（每回合至多叠加18层）"
     }
    ],
    "elite": [
     {
      "type": "持续叠加",
-     "text": "<休整期结束时>本回合每消耗3资金(已消耗{showtag_value_1}资金)，使已激活的【奥术】层数+4（每回合至多叠加36层）"
+     "text": "<休整期结束时>本回合每消耗3资金，使已激活的【奥术】层数+4（每回合至多叠加36层）"
     }
    ],
    "equipSlots": {
@@ -5235,7 +6640,21 @@
     }
    ],
    "defaultSkill": "skchr_halo2_3",
-   "defaultModule": "uniequip_002_halo2"
+   "defaultModule": "uniequip_002_halo2",
+   "skins": [
+    {
+     "id": "char_1047_halo2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1047_halo2#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1047_halo2@striker#4",
+     "name": "暗能质子"
+    }
+   ]
   },
   {
    "name": "宴",
@@ -5248,14 +6667,14 @@
    ],
    "normal": [
     {
-     "type": "单次叠加",
-     "text": "<获得时>【不屈】层数+4"
+     "type": "整备能力",
+     "text": "<休整期结束时>自身售出价格+1（自身售出价格至多为3）"
     }
    ],
    "elite": [
     {
-     "type": "单次叠加",
-     "text": "<获得时>【不屈】层数+8"
+     "type": "整备能力",
+     "text": "<休整期结束时>自身售出价格+2（自身售出价格至多为6）"
     }
    ],
    "equipSlots": {
@@ -5280,7 +6699,25 @@
     }
    ],
    "defaultSkill": "skchr_utage_2",
-   "defaultModule": "uniequip_002_utage"
+   "defaultModule": "uniequip_002_utage",
+   "skins": [
+    {
+     "id": "char_337_utage#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_337_utage#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_337_utage@epoque#15",
+     "name": "伪装"
+    },
+    {
+     "id": "char_337_utage@summer#4",
+     "name": "夏卉 FA661"
+    }
+   ]
   },
   {
    "name": "山",
@@ -5333,7 +6770,29 @@
     }
    ],
    "defaultSkill": "skchr_f12yin_3",
-   "defaultModule": "uniequip_002_f12yin"
+   "defaultModule": "uniequip_002_f12yin",
+   "skins": [
+    {
+     "id": "char_264_f12yin#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_264_f12yin#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_264_f12yin@epoque#15",
+     "name": "读者"
+    },
+    {
+     "id": "char_264_f12yin@marthe#13",
+     "name": "硬派速度"
+    },
+    {
+     "id": "char_264_f12yin@boc#3",
+     "name": "乌云"
+    }
+   ]
   },
   {
    "name": "锏",
@@ -5348,14 +6807,14 @@
    "extra": [],
    "normal": [
     {
-     "type": "作战能力",
-     "text": "<战斗中>【卡西米尔】【谢拉格】【莱塔尼亚】每叠加6层，本干员技力自然回复速度+0.01/秒，生命上限+1%"
+     "type": "单次叠加",
+     "text": "<获得时>自身所属盟约层数+8（无需激活盟约）\n<战斗中>部署时使自身已激活的盟约层数+8（每场战斗至多叠加24层）"
     }
    ],
    "elite": [
     {
-     "type": "作战能力",
-     "text": "<战斗中>【卡西米尔】【谢拉格】【莱塔尼亚】每叠加3层，本干员技力自然回复速度+0.01/秒，生命上限+1%"
+     "type": "单次叠加",
+     "text": "<获得时>自身所属盟约层数+16（无需激活盟约）\n<战斗中>部署时使自身已激活的盟约层数+16（每场战斗至多叠加48层）"
     }
    ],
    "equipSlots": {
@@ -5388,7 +6847,21 @@
     }
    ],
    "defaultSkill": "skchr_blkkgt_3",
-   "defaultModule": "uniequip_002_blkkgt"
+   "defaultModule": "uniequip_002_blkkgt",
+   "skins": [
+    {
+     "id": "char_4116_blkkgt#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4116_blkkgt#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4116_blkkgt@witch#5",
+     "name": "暗月的影子"
+    }
+   ]
   },
   {
    "name": "老鲤",
@@ -5403,14 +6876,14 @@
    ],
    "normal": [
     {
-     "type": "作战能力",
-     "text": "<战斗中>【炎】【投资人】每叠加3层，本干员攻击力+1%"
+     "type": "整备能力",
+     "text": "<休整期结束时>使下个休整期额外获得1资金（此特质在整备区也生效）"
     }
    ],
    "elite": [
     {
-     "type": "作战能力",
-     "text": "<战斗中>【炎】【投资人】每叠加3层，本干员攻击力+2%"
+     "type": "整备能力",
+     "text": "<休整期结束时>使下个休整期额外获得2资金（此特质在整备区也生效）"
     }
    ],
    "equipSlots": {
@@ -5443,7 +6916,29 @@
     }
    ],
    "defaultSkill": "skchr_lmlee_2",
-   "defaultModule": "uniequip_002_lmlee"
+   "defaultModule": "uniequip_002_lmlee",
+   "skins": [
+    {
+     "id": "char_322_lmlee#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_322_lmlee#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_322_lmlee@whirlwind#10",
+     "name": "鉴浮生"
+    },
+    {
+     "id": "char_322_lmlee@witch#3",
+     "name": "手到牌来"
+    },
+    {
+     "id": "char_322_lmlee@sanrio#1",
+     "name": "坊间凉茶铺"
+    }
+   ]
   },
   {
    "name": "淬羽赫默",
@@ -5496,7 +6991,21 @@
     }
    ],
    "defaultSkill": "skchr_slent2_3",
-   "defaultModule": "uniequip_002_slent2"
+   "defaultModule": "uniequip_002_slent2",
+   "skins": [
+    {
+     "id": "char_1031_slent2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1031_slent2#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1031_slent2@epoque#32",
+     "name": "栖息"
+    }
+   ]
   },
   {
    "name": "夏栎",
@@ -5541,7 +7050,25 @@
     }
    ],
    "defaultSkill": "skchr_quercu_2",
-   "defaultModule": "uniequip_002_quercu"
+   "defaultModule": "uniequip_002_quercu",
+   "skins": [
+    {
+     "id": "char_492_quercu#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_492_quercu#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_492_quercu@epoque#17",
+     "name": "遥乡之径"
+    },
+    {
+     "id": "char_492_quercu@witch#4",
+     "name": "树影吟游"
+    }
+   ]
   },
   {
    "name": "杰克",
@@ -5555,13 +7082,13 @@
    "normal": [
     {
      "type": "作战能力",
-     "text": "<战斗中>造成的伤害变为弱点伤害（根据敌人的防御力与法术抗性变换伤害类型）"
+     "text": "<战斗中>攻击力和生命上限+25%，造成的伤害变为弱点伤害（根据敌人的防御力与法术抗性变换伤害类型）"
     }
    ],
    "elite": [
     {
      "type": "作战能力",
-     "text": "<战斗中>造成的伤害变为弱点伤害（根据敌人的防御力与法术抗性变换伤害类型）"
+     "text": "<战斗中>攻击力和生命上限+50%，造成的伤害变为弱点伤害（根据敌人的防御力与法术抗性变换伤害类型）"
     }
    ],
    "equipSlots": {
@@ -5586,7 +7113,21 @@
     }
    ],
    "defaultSkill": "skchr_jaksel_1",
-   "defaultModule": "uniequip_002_jaksel"
+   "defaultModule": "uniequip_002_jaksel",
+   "skins": [
+    {
+     "id": "char_347_jaksel#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_347_jaksel#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_347_jaksel@whirlwind#2",
+     "name": "纵身一跃"
+    }
+   ]
   },
   {
    "name": "赫德雷",
@@ -5639,7 +7180,21 @@
     }
    ],
    "defaultSkill": "skchr_hodrer_3",
-   "defaultModule": "uniequip_002_hodrer"
+   "defaultModule": "uniequip_002_hodrer",
+   "skins": [
+    {
+     "id": "char_4088_hodrer#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4088_hodrer#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4088_hodrer@sightseer#1",
+     "name": "沉思之庭"
+    }
+   ]
   },
   {
    "name": "夜莺",
@@ -5693,7 +7248,25 @@
     }
    ],
    "defaultSkill": "skchr_cgbird_3",
-   "defaultModule": "uniequip_002_cgbird"
+   "defaultModule": "uniequip_002_cgbird",
+   "skins": [
+    {
+     "id": "char_179_cgbird#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_179_cgbird#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_179_cgbird@witch#1",
+     "name": "挽歌"
+    },
+    {
+     "id": "char_179_cgbird@sightseer#1",
+     "name": "流辉"
+    }
+   ]
   },
   {
    "name": "霜叶",
@@ -5738,12 +7311,26 @@
     }
    ],
    "defaultSkill": "skchr_frostl_2",
-   "defaultModule": "uniequip_002_frostl"
+   "defaultModule": "uniequip_002_frostl",
+   "skins": [
+    {
+     "id": "char_193_frostl#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_193_frostl#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_193_frostl@boc#4",
+     "name": "破冰"
+    }
+   ]
   },
   {
    "name": "乌有",
    "tier": 3,
-   "obtain": null,
+   "obtain": "已出商店卡池",
    "diy": false,
    "core": [
     "yan"
@@ -5786,7 +7373,21 @@
     }
    ],
    "defaultSkill": "skchr_nothin_2",
-   "defaultModule": "uniequip_002_nothin"
+   "defaultModule": "uniequip_002_nothin",
+   "skins": [
+    {
+     "id": "char_455_nothin#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_455_nothin#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_455_nothin@nian#7",
+     "name": "冷山月"
+    }
+   ]
   },
   {
    "name": "历阵锐枪芬",
@@ -5833,7 +7434,21 @@
     }
    ],
    "defaultSkill": "skchr_fang2_2",
-   "defaultModule": "uniequip_002_fang2"
+   "defaultModule": "uniequip_002_fang2",
+   "skins": [
+    {
+     "id": "char_1036_fang2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1036_fang2#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1036_fang2@snow#8",
+     "name": "纯净乐段"
+    }
+   ]
   },
   {
    "name": "渡桥",
@@ -5878,7 +7493,21 @@
     }
    ],
    "defaultSkill": "skchr_mitm_2",
-   "defaultModule": "uniequip_002_mitm"
+   "defaultModule": "uniequip_002_mitm",
+   "skins": [
+    {
+     "id": "char_4147_mitm#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4147_mitm#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4147_mitm@breaker#1",
+     "name": "无影灯下"
+    }
+   ]
   },
   {
    "name": "Mon3tr",
@@ -5927,7 +7556,21 @@
     }
    ],
    "defaultSkill": "skchr_monstr_3",
-   "defaultModule": "uniequip_002_monstr"
+   "defaultModule": "uniequip_002_monstr",
+   "skins": [
+    {
+     "id": "char_4179_monstr#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4179_monstr#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4179_monstr@boc#11",
+     "name": "锋锐"
+    }
+   ]
   },
   {
    "name": "凯瑟琳",
@@ -5977,7 +7620,21 @@
     }
    ],
    "defaultSkill": "skchr_cathy_2",
-   "defaultModule": "uniequip_002_cathy"
+   "defaultModule": "uniequip_002_cathy",
+   "skins": [
+    {
+     "id": "char_4162_cathy#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4162_cathy#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4162_cathy@kitchen#5",
+     "name": "暖冬教室"
+    }
+   ]
   },
   {
    "name": "可露希尔",
@@ -5991,13 +7648,13 @@
    "normal": [
     {
      "type": "持续叠加",
-     "text": "<休整期结束时>本回合每获得过一名干员，使已激活的【投资人】层数+2(已获得{showtag_value_1}名)（每回合至多叠加16层）"
+     "text": "<休整期结束时>本回合每获得过一名干员，使已激活的【投资人】层数+2（每回合至多叠加16层）"
     }
    ],
    "elite": [
     {
      "type": "持续叠加",
-     "text": "<休整期结束时>本回合每获得过一名干员，使已激活的【投资人】层数+4(已获得{showtag_value_1}名)（每回合至多叠加32层）"
+     "text": "<休整期结束时>本回合每获得过一名干员，使已激活的【投资人】层数+4（每回合至多叠加32层）"
     }
    ],
    "equipSlots": {
@@ -6026,12 +7683,22 @@
     }
    ],
    "defaultSkill": "skchr_closur_3",
-   "defaultModule": "uniequip_002_closur"
+   "defaultModule": "uniequip_002_closur",
+   "skins": [
+    {
+     "id": "char_4228_closur#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4228_closur#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "矩",
    "tier": 2,
-   "obtain": null,
+   "obtain": "已出商店卡池",
    "diy": false,
    "core": [
     "yan"
@@ -6071,7 +7738,17 @@
     }
    ],
    "defaultSkill": "skchr_ju_2",
-   "defaultModule": "uniequip_002_ju"
+   "defaultModule": "uniequip_002_ju",
+   "skins": [
+    {
+     "id": "char_4221_ju#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4221_ju#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "拜松",
@@ -6081,17 +7758,19 @@
    "core": [
     "yan"
    ],
-   "extra": [],
+   "extra": [
+    "stead"
+   ],
    "normal": [
     {
      "type": "单次叠加",
-     "text": "<获得时>【炎】层数+2"
+     "text": "<获得时>【炎】【坚守】层数+2"
     }
    ],
    "elite": [
     {
      "type": "单次叠加",
-     "text": "<获得时>【炎】层数+4"
+     "text": "<获得时>【炎】【坚守】层数+4"
     }
    ],
    "equipSlots": {
@@ -6116,7 +7795,21 @@
     }
    ],
    "defaultSkill": "skcom_def_up[3]",
-   "defaultModule": "uniequip_002_bison"
+   "defaultModule": "uniequip_002_bison",
+   "skins": [
+    {
+     "id": "char_325_bison#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_325_bison#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_325_bison@yun#7",
+     "name": "凌云意"
+    }
+   ]
   },
   {
    "name": "褐果",
@@ -6129,14 +7822,14 @@
    ],
    "normal": [
     {
-     "type": "单次叠加",
-     "text": "<获得时>【聚合】层数+2"
+     "type": "整备能力",
+     "text": "<售出时>下回合额外获得1资金"
     }
    ],
    "elite": [
     {
-     "type": "单次叠加",
-     "text": "<获得时>【聚合】层数+4"
+     "type": "整备能力",
+     "text": "<售出时>下回合额外获得2资金"
     }
    ],
    "equipSlots": {
@@ -6161,7 +7854,21 @@
     }
    ],
    "defaultSkill": "skchr_chnut_1",
-   "defaultModule": "uniequip_002_chnut"
+   "defaultModule": "uniequip_002_chnut",
+   "skins": [
+    {
+     "id": "char_4041_chnut#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4041_chnut#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4041_chnut@summer#12",
+     "name": "悠然假日 HDm57"
+    }
+   ]
   },
   {
    "name": "风丸",
@@ -6206,7 +7913,21 @@
     }
    ],
    "defaultSkill": "skchr_kazema_2",
-   "defaultModule": "uniequip_002_kazema"
+   "defaultModule": "uniequip_002_kazema",
+   "skins": [
+    {
+     "id": "char_4016_kazema#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4016_kazema#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4016_kazema@witch#3",
+     "name": "幻影轻悄"
+    }
+   ]
   },
   {
    "name": "鸿雪",
@@ -6261,7 +7982,25 @@
     }
    ],
    "defaultSkill": "skchr_bgsnow_2",
-   "defaultModule": "uniequip_003_bgsnow"
+   "defaultModule": "uniequip_003_bgsnow",
+   "skins": [
+    {
+     "id": "char_4055_bgsnow#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4055_bgsnow#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4055_bgsnow@wild#7",
+     "name": "字句中的雪原"
+    },
+    {
+     "id": "char_4055_bgsnow@yun#7",
+     "name": "行梦侧畔"
+    }
+   ]
   },
   {
    "name": "仇白",
@@ -6316,7 +8055,25 @@
     }
    ],
    "defaultSkill": "skchr_qiubai_3",
-   "defaultModule": "uniequip_002_qiubai"
+   "defaultModule": "uniequip_002_qiubai",
+   "skins": [
+    {
+     "id": "char_4082_qiubai#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4082_qiubai#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4082_qiubai@epoque#31",
+     "name": "礼遇"
+    },
+    {
+     "id": "char_4082_qiubai@ncg#1",
+     "name": "霜林醉"
+    }
+   ]
   },
   {
    "name": "星极",
@@ -6361,7 +8118,29 @@
     }
    ],
    "defaultSkill": "skchr_astesi_2",
-   "defaultModule": "uniequip_002_astesi"
+   "defaultModule": "uniequip_002_astesi",
+   "skins": [
+    {
+     "id": "char_274_astesi#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_274_astesi#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_274_astesi@epoque#5",
+     "name": "寻耀"
+    },
+    {
+     "id": "char_274_astesi@epoque#23",
+     "name": "奇工妙想"
+    },
+    {
+     "id": "char_274_astesi@shining#1",
+     "name": "殿堂上的游禽"
+    }
+   ]
   },
   {
    "name": "焰尾",
@@ -6377,13 +8156,13 @@
    "normal": [
     {
      "type": "持续叠加",
-     "text": "<休整期结束时>整备区每有一名干员，使已激活的【卡西米尔】【迅捷】层数+1"
+     "text": "<休整期结束时>整备区每有一名干员，使已激活的【卡西米尔】层数+2，【迅捷】层数+1"
     }
    ],
    "elite": [
     {
      "type": "持续叠加",
-     "text": "<休整期结束时>整备区每有一名干员，使已激活的【卡西米尔】【迅捷】层数+2"
+     "text": "<休整期结束时>整备区每有一名干员，使已激活的【卡西米尔】层数+4，【迅捷】层数+2"
     }
    ],
    "equipSlots": {
@@ -6416,7 +8195,21 @@
     }
    ],
    "defaultSkill": "skchr_flamtl_3",
-   "defaultModule": "uniequip_002_flamtl"
+   "defaultModule": "uniequip_002_flamtl",
+   "skins": [
+    {
+     "id": "char_420_flamtl#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_420_flamtl#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_420_flamtl@game#2",
+     "name": "小健将"
+    }
+   ]
   },
   {
    "name": "瑰盐",
@@ -6463,7 +8256,21 @@
     }
    ],
    "defaultSkill": "skchr_rosesa_2",
-   "defaultModule": "uniequip_002_rosesa"
+   "defaultModule": "uniequip_002_rosesa",
+   "skins": [
+    {
+     "id": "char_4163_rosesa#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4163_rosesa#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4163_rosesa@game#7",
+     "name": "冒险启程"
+    }
+   ]
   },
   {
    "name": "烈夏",
@@ -6508,7 +8315,21 @@
     }
    ],
    "defaultSkill": "skchr_leto_2",
-   "defaultModule": "uniequip_002_leto"
+   "defaultModule": "uniequip_002_leto",
+   "skins": [
+    {
+     "id": "char_194_leto#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_194_leto#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_194_leto@sightseer#4",
+     "name": "来日欢歌"
+    }
+   ]
   },
   {
    "name": "至简",
@@ -6553,7 +8374,21 @@
     }
    ],
    "defaultSkill": "skchr_malist_2",
-   "defaultModule": "uniequip_002_malist"
+   "defaultModule": "uniequip_002_malist",
+   "skins": [
+    {
+     "id": "char_4054_malist#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4054_malist#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4054_malist@summer#14",
+     "name": "悠然假日 HDm74"
+    }
+   ]
   },
   {
    "name": "陨星",
@@ -6562,18 +8397,19 @@
    "diy": false,
    "core": [],
    "extra": [
-    "swift"
+    "swift",
+    "skillful"
    ],
    "normal": [
     {
      "type": "持续叠加",
-     "text": "<战斗中>每次开启技能时使已激活的【迅捷】层数+1（每回合至多叠加2层）"
+     "text": "<战斗中>每次开启技能时使已激活的【迅捷】【灵巧】层数+1（每回合至多叠加2层）"
     }
    ],
    "elite": [
     {
      "type": "持续叠加",
-     "text": "<战斗中>每次开启技能时使已激活的【迅捷】层数+2（每回合至多叠加4层）"
+     "text": "<战斗中>每次开启技能时使已激活的【迅捷】【灵巧】层数+2（每回合至多叠加4层）"
     }
    ],
    "equipSlots": {
@@ -6598,7 +8434,25 @@
     }
    ],
    "defaultSkill": "skchr_meteo_1",
-   "defaultModule": "uniequip_002_meteo"
+   "defaultModule": "uniequip_002_meteo",
+   "skins": [
+    {
+     "id": "char_219_meteo#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_219_meteo#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_219_meteo@summer#22",
+     "name": "夏卉 FA240"
+    },
+    {
+     "id": "char_219_meteo@sweep#1",
+     "name": "石墨"
+    }
+   ]
   },
   {
    "name": "机械师",
@@ -6648,7 +8502,17 @@
     }
    ],
    "defaultSkill": "skchr_mcnist_3",
-   "defaultModule": "uniequip_002_mcnist"
+   "defaultModule": "uniequip_002_mcnist",
+   "skins": [
+    {
+     "id": "char_4230_mcnist#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4230_mcnist#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "异客",
@@ -6712,7 +8576,21 @@
     }
    ],
    "defaultSkill": "skchr_pasngr_1",
-   "defaultModule": "uniequip_002_pasngr"
+   "defaultModule": "uniequip_002_pasngr",
+   "skins": [
+    {
+     "id": "char_472_pasngr#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_472_pasngr#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_472_pasngr@epoque#17",
+     "name": "今昔须臾之梦"
+    }
+   ]
   },
   {
    "name": "塔露拉",
@@ -6759,7 +8637,17 @@
    ],
    "modules": [],
    "defaultSkill": "skchr_oxi_3",
-   "defaultModule": null
+   "defaultModule": null,
+   "skins": [
+    {
+     "id": "char_4247_oxi#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4247_oxi#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "真理",
@@ -6769,7 +8657,9 @@
    "core": [
     "ursus"
    ],
-   "extra": [],
+   "extra": [
+    "arcane"
+   ],
    "normal": [
     {
      "type": "整备能力",
@@ -6804,7 +8694,21 @@
     }
    ],
    "defaultSkill": "skchr_glassb_2",
-   "defaultModule": "uniequip_002_glassb"
+   "defaultModule": "uniequip_002_glassb",
+   "skins": [
+    {
+     "id": "char_195_glassb#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_195_glassb#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_195_glassb@kitchen#1",
+     "name": "书味"
+    }
+   ]
   },
   {
    "name": "奥尔佳",
@@ -6854,7 +8758,17 @@
     }
    ],
    "defaultSkill": "skchr_alga_2",
-   "defaultModule": "uniequip_002_alga"
+   "defaultModule": "uniequip_002_alga",
+   "skins": [
+    {
+     "id": "char_4245_alga#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4245_alga#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "安洁莉娜",
@@ -6870,13 +8784,13 @@
    "normal": [
     {
      "type": "持续叠加",
-     "text": "<休整期结束时>本回合每进行过1次刷新(已刷新{showtag_value_1}次)，使已激活的【叙拉古】层数+2（每回合至多叠加8层），【奇迹】层数+1（每回合至多叠加4层）"
+     "text": "<休整期结束时>本回合每进行过1次刷新，使已激活的【叙拉古】层数+2（每回合至多叠加8层），【奇迹】层数+1（每回合至多叠加4层）"
     }
    ],
    "elite": [
     {
      "type": "持续叠加",
-     "text": "<休整期结束时>本回合每进行过1次刷新(已刷新{showtag_value_1}次)，使已激活的【叙拉古】层数+4（每回合至多叠加16层），【奇迹】层数+2（每回合至多叠加8层）"
+     "text": "<休整期结束时>本回合每进行过1次刷新，使已激活的【叙拉古】层数+4（每回合至多叠加16层），【奇迹】层数+2（每回合至多叠加8层）"
     }
    ],
    "equipSlots": {
@@ -6913,7 +8827,25 @@
     }
    ],
    "defaultSkill": "skchr_aglina_3",
-   "defaultModule": "uniequip_002_aglina"
+   "defaultModule": "uniequip_002_aglina",
+   "skins": [
+    {
+     "id": "char_291_aglina#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_291_aglina#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_291_aglina@summer#5",
+     "name": "夏卉 FA017"
+    },
+    {
+     "id": "char_291_aglina@boc#1",
+     "name": "质素访客"
+    }
+   ]
   },
   {
    "name": "夕",
@@ -6929,13 +8861,13 @@
    "normal": [
     {
      "type": "持续叠加",
-     "text": "<休整期结束时>本回合每获得过一名干员(已获得{showtag_value_1}名)，使已激活的【炎】【奥术】层数+2（每回合至多叠加24层）"
+     "text": "<休整期结束时>本回合每获得过一名干员，使已激活的【炎】【奥术】层数+2（每回合至多叠加24层）"
     }
    ],
    "elite": [
     {
      "type": "持续叠加",
-     "text": "<休整期结束时>本回合每获得过一名干员(已获得{showtag_value_1}名)，使已激活的【炎】【奥术】层数+4（每回合至多叠加48层）"
+     "text": "<休整期结束时>本回合每获得过一名干员，使已激活的【炎】【奥术】层数+4（每回合至多叠加48层）"
     }
    ],
    "equipSlots": {
@@ -6972,7 +8904,25 @@
     }
    ],
    "defaultSkill": "skchr_dusk_2",
-   "defaultModule": "uniequip_002_dusk"
+   "defaultModule": "uniequip_002_dusk",
+   "skins": [
+    {
+     "id": "char_2015_dusk#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_2015_dusk#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_2015_dusk@nian#7",
+     "name": "染尘烟"
+    },
+    {
+     "id": "char_2015_dusk@nian#12",
+     "name": "青玉砚"
+    }
+   ]
   },
   {
    "name": "冻河",
@@ -6988,13 +8938,13 @@
    "normal": [
     {
      "type": "持续叠加",
-     "text": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【乌萨斯】【迅捷】层数+1（每场战斗至多叠加16层）"
+     "text": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【乌萨斯】层数+1（每场战斗至多叠加16层），【迅捷】层数+1（每场战斗至多叠加8层）"
     }
    ],
    "elite": [
     {
      "type": "持续叠加",
-     "text": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【乌萨斯】【迅捷】层数+2（每场战斗至多叠加32层）"
+     "text": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【乌萨斯】层数+2（每场战斗至多叠加32层），【迅捷】层数+2（每场战斗至多叠加16层）"
     }
    ],
    "equipSlots": {
@@ -7018,7 +8968,17 @@
    ],
    "modules": [],
    "defaultSkill": "skchr_tocka_3",
-   "defaultModule": null
+   "defaultModule": null,
+   "skins": [
+    {
+     "id": "char_4244_tocka#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4244_tocka#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "青枳",
@@ -7064,7 +9024,21 @@
     }
    ],
    "defaultSkill": "skcom_charge_cost[3]",
-   "defaultModule": "uniequip_002_buildr"
+   "defaultModule": "uniequip_002_buildr",
+   "skins": [
+    {
+     "id": "char_488_buildr#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_488_buildr#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_488_buildr@epoque#34",
+     "name": "晚风休憩"
+    }
+   ]
   },
   {
    "name": "铸铁",
@@ -7077,14 +9051,14 @@
    ],
    "normal": [
     {
-     "type": "持续叠加",
-     "text": "<休整期结束时>使已激活的【突袭】层数+3"
+     "type": "整备能力",
+     "text": "售出价格为2"
     }
    ],
    "elite": [
     {
-     "type": "持续叠加",
-     "text": "<休整期结束时>使已激活的【突袭】层数+6"
+     "type": "整备能力",
+     "text": "售出价格为4"
     }
    ],
    "equipSlots": {
@@ -7109,7 +9083,21 @@
     }
    ],
    "defaultSkill": "skcom_heal_self[3]",
-   "defaultModule": "uniequip_002_sidero"
+   "defaultModule": "uniequip_002_sidero",
+   "skins": [
+    {
+     "id": "char_333_sidero#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_333_sidero#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_333_sidero@summer#6",
+     "name": "轻风 LB03"
+    }
+   ]
   },
   {
    "name": "华法琳",
@@ -7155,7 +9143,25 @@
     }
    ],
    "defaultSkill": "skchr_bldsk_1",
-   "defaultModule": "uniequip_002_bldsk"
+   "defaultModule": "uniequip_002_bldsk",
+   "skins": [
+    {
+     "id": "char_171_bldsk#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_171_bldsk#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_171_bldsk@summer#7",
+     "name": "悠然假日 HD31"
+    },
+    {
+     "id": "char_171_bldsk@witch#1",
+     "name": "盛宴"
+    }
+   ]
   },
   {
    "name": "拉普兰德",
@@ -7165,17 +9171,19 @@
    "core": [
     "siracusa"
    ],
-   "extra": [],
+   "extra": [
+    "solo"
+   ],
    "normal": [
     {
      "type": "单次叠加",
-     "text": "<获得时>【叙拉古】层数+2"
+     "text": "<获得时>【叙拉古】层数+3"
     }
    ],
    "elite": [
     {
      "type": "单次叠加",
-     "text": "<获得时>【叙拉古】层数+4"
+     "text": "<获得时>【叙拉古】层数+6"
     }
    ],
    "equipSlots": {
@@ -7200,7 +9208,21 @@
     }
    ],
    "defaultSkill": "skchr_whitew_2",
-   "defaultModule": "uniequip_002_whitew"
+   "defaultModule": "uniequip_002_whitew",
+   "skins": [
+    {
+     "id": "char_140_whitew#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_140_whitew#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_140_whitew@boc#1",
+     "name": "典雅噩兆"
+    }
+   ]
   },
   {
    "name": "蕾缪安",
@@ -7209,18 +9231,19 @@
    "diy": false,
    "core": [],
    "extra": [
-    "preci"
+    "preci",
+    "swift"
    ],
    "normal": [
     {
      "type": "作战能力",
-     "text": "<战斗中>【精准】每叠加4层，本干员技力自然回复速度+0.01/秒"
+     "text": "<战斗中>【精准】【迅捷】每叠加5层，本干员攻击力+1%"
     }
    ],
    "elite": [
     {
      "type": "作战能力",
-     "text": "<战斗中>【精准】每叠加2层，本干员技力自然回复速度+0.01/秒"
+     "text": "<战斗中>【精准】【迅捷】每叠加5层，本干员攻击力+2%"
     }
    ],
    "equipSlots": {
@@ -7246,10 +9269,28 @@
     {
      "id": "uniequip_002_lemuen",
      "name": "“弹匣与花窗”"
+    },
+    {
+     "id": "uniequip_003_lemuen",
+     "name": "胜算"
     }
    ],
    "defaultSkill": "skchr_lemuen_3",
-   "defaultModule": "uniequip_002_lemuen"
+   "defaultModule": "uniequip_002_lemuen",
+   "skins": [
+    {
+     "id": "char_4193_lemuen#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4193_lemuen#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4193_lemuen@ambienceSynesthesia#7",
+     "name": "暮星安魂曲"
+    }
+   ]
   },
   {
    "name": "星源",
@@ -7258,7 +9299,8 @@
    "diy": false,
    "core": [],
    "extra": [
-    "deput"
+    "deput",
+    "mira"
    ],
    "normal": [
     {
@@ -7294,7 +9336,21 @@
     }
    ],
    "defaultSkill": "skchr_halo_1",
-   "defaultModule": "uniequip_002_halo"
+   "defaultModule": "uniequip_002_halo",
+   "skins": [
+    {
+     "id": "char_135_halo#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_135_halo#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_135_halo@epoque#25",
+     "name": "所愿"
+    }
+   ]
   },
   {
    "name": "寒檀",
@@ -7339,7 +9395,21 @@
     }
    ],
    "defaultSkill": "skchr_sntlla_2",
-   "defaultModule": "uniequip_002_sntlla"
+   "defaultModule": "uniequip_002_sntlla",
+   "skins": [
+    {
+     "id": "char_341_sntlla#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_341_sntlla#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_341_sntlla@summer#15",
+     "name": "悠然假日 HD71"
+    }
+   ]
   },
   {
    "name": "地灵",
@@ -7355,13 +9425,13 @@
    "normal": [
     {
      "type": "持续叠加",
-     "text": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】层数+1（每回合至多叠加1层）"
+     "text": "<战斗中>攻击范围内每有一名敌人被击倒，使已激活的【莱塔尼亚】层数+2（每回合至多叠加4层）"
     }
    ],
    "elite": [
     {
      "type": "持续叠加",
-     "text": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】层数+2（每回合至多叠加2层）"
+     "text": "<战斗中>攻击范围内每有一名敌人被击倒，使已激活的【莱塔尼亚】层数+4（每回合至多叠加8层）"
     }
    ],
    "equipSlots": {
@@ -7386,7 +9456,21 @@
     }
    ],
    "defaultSkill": "skcom_atk_up[2]",
-   "defaultModule": "uniequip_002_skgoat"
+   "defaultModule": "uniequip_002_skgoat",
+   "skins": [
+    {
+     "id": "char_183_skgoat#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_183_skgoat#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_183_skgoat@epoque#30",
+     "name": "主修领域"
+    }
+   ]
   },
   {
    "name": "缪尔赛思",
@@ -7446,7 +9530,25 @@
     }
    ],
    "defaultSkill": "skchr_mlyss_3",
-   "defaultModule": "uniequip_002_mlyss"
+   "defaultModule": "uniequip_002_mlyss",
+   "skins": [
+    {
+     "id": "char_249_mlyss#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_249_mlyss#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_249_mlyss@boc#8",
+     "name": "新枝"
+    },
+    {
+     "id": "char_249_mlyss@ambienceSynesthesia#6",
+     "name": "漫步于黄金之梦"
+    }
+   ]
   },
   {
    "name": "阿米娅",
@@ -7491,7 +9593,53 @@
     }
    ],
    "defaultSkill": "skchr_amiya3_2",
-   "defaultModule": "uniequip_002_amiya3"
+   "defaultModule": "uniequip_002_amiya3",
+   "skins": [
+    {
+     "id": "char_002_amiya#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_002_amiya#1+",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_002_amiya#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_002_amiya@winter#1",
+     "name": "报童"
+    },
+    {
+     "id": "char_002_amiya@epoque#4",
+     "name": "见习联结者"
+    },
+    {
+     "id": "char_002_amiya@test#1",
+     "name": "播种者"
+    },
+    {
+     "id": "char_1037_amiya3@sale#13",
+     "name": "寰宇独奏"
+    },
+    {
+     "id": "char_1001_amiya2@sale#16",
+     "name": "于万千宇宙之中"
+    },
+    {
+     "id": "char_1001_amiya2@casc#1",
+     "name": "触及星辰"
+    },
+    {
+     "id": "char_1001_amiya2#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1037_amiya3#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "安哲拉",
@@ -7538,7 +9686,21 @@
     }
    ],
    "defaultSkill": "skcom_atk_up[3]",
-   "defaultModule": "uniequip_002_cuttle"
+   "defaultModule": "uniequip_002_cuttle",
+   "skins": [
+    {
+     "id": "char_218_cuttle#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_218_cuttle#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_218_cuttle@epoque#12",
+     "name": "暗矢"
+    }
+   ]
   },
   {
    "name": "帕拉斯",
@@ -7592,7 +9754,25 @@
     }
    ],
    "defaultSkill": "skchr_pallas_3",
-   "defaultModule": "uniequip_002_pallas"
+   "defaultModule": "uniequip_002_pallas",
+   "skins": [
+    {
+     "id": "char_485_pallas#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_485_pallas#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_485_pallas@epoque#12",
+     "name": "传承"
+    },
+    {
+     "id": "char_485_pallas@epoque#19",
+     "name": "山川的酿造"
+    }
+   ]
   },
   {
    "name": "暴躁铁皮",
@@ -7633,7 +9813,17 @@
     }
    ],
    "defaultSkill": "skchr_acrbot_1",
-   "defaultModule": "uniequip_002_acrbot"
+   "defaultModule": "uniequip_002_acrbot",
+   "skins": [
+    {
+     "id": "char_618_acrbot#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_618_acrbot#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "凯尔希",
@@ -7680,7 +9870,25 @@
     }
    ],
    "defaultSkill": "skchr_kalts_3",
-   "defaultModule": "uniequip_004_kalts"
+   "defaultModule": "uniequip_004_kalts",
+   "skins": [
+    {
+     "id": "char_003_kalts#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_003_kalts#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_003_kalts@sale#14",
+     "name": "时遗"
+    },
+    {
+     "id": "char_003_kalts@boc#6",
+     "name": "残余"
+    }
+   ]
   },
   {
    "name": "陈",
@@ -7723,7 +9931,25 @@
     }
    ],
    "defaultSkill": "skchr_chen_3",
-   "defaultModule": "uniequip_002_chen"
+   "defaultModule": "uniequip_002_chen",
+   "skins": [
+    {
+     "id": "char_010_chen#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_010_chen#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_010_chen@sale#10",
+     "name": "初晴"
+    },
+    {
+     "id": "char_010_chen@nian#2",
+     "name": "岁红霞"
+    }
+   ]
   },
   {
    "name": "煌",
@@ -7766,7 +9992,25 @@
     }
    ],
    "defaultSkill": "skchr_huang_3",
-   "defaultModule": "uniequip_002_huang"
+   "defaultModule": "uniequip_002_huang",
+   "skins": [
+    {
+     "id": "char_017_huang#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_017_huang#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_017_huang@witch#5",
+     "name": "易爆蓝焰"
+    },
+    {
+     "id": "char_017_huang@as#1",
+     "name": "爆裂菲林"
+    }
+   ]
   },
   {
    "name": "假日威龙陈",
@@ -7809,7 +10053,25 @@
     }
    ],
    "defaultSkill": "skchr_chen2_3",
-   "defaultModule": "uniequip_002_chen2"
+   "defaultModule": "uniequip_002_chen2",
+   "skins": [
+    {
+     "id": "char_1013_chen2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1013_chen2#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1013_chen2@summer#20",
+     "name": "悠然假日 HD79"
+    },
+    {
+     "id": "char_1013_chen2@boc#6",
+     "name": "万重山"
+    }
+   ]
   },
   {
    "name": "予愿安洁莉娜",
@@ -7843,7 +10105,17 @@
    ],
    "modules": [],
    "defaultSkill": "skchr_aglna2_3",
-   "defaultModule": null
+   "defaultModule": null,
+   "skins": [
+    {
+     "id": "char_1015_aglna2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1015_aglna2#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "焰影苇草",
@@ -7886,7 +10158,29 @@
     }
    ],
    "defaultSkill": "skchr_reed2_3",
-   "defaultModule": "uniequip_002_reed2"
+   "defaultModule": "uniequip_002_reed2",
+   "skins": [
+    {
+     "id": "char_1020_reed2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1020_reed2#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1020_reed2@epoque#30",
+     "name": "博物"
+    },
+    {
+     "id": "char_1020_reed2@summer#17",
+     "name": "夏卉 FA075"
+    },
+    {
+     "id": "char_1020_reed2@snow#8",
+     "name": "闪焰之夜"
+    }
+   ]
   },
   {
    "name": "百炼嘉维尔",
@@ -7933,7 +10227,21 @@
     }
    ],
    "defaultSkill": "skchr_gvial2_3",
-   "defaultModule": "uniequip_004_gvial2"
+   "defaultModule": "uniequip_004_gvial2",
+   "skins": [
+    {
+     "id": "char_1026_gvial2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1026_gvial2#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1026_gvial2@summer#12",
+     "name": "悠然假日 HD26"
+    }
+   ]
   },
   {
    "name": "缄默德克萨斯",
@@ -7976,7 +10284,25 @@
     }
    ],
    "defaultSkill": "skchr_texas2_3",
-   "defaultModule": "uniequip_003_texas2"
+   "defaultModule": "uniequip_003_texas2",
+   "skins": [
+    {
+     "id": "char_1028_texas2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1028_texas2#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1028_texas2@epoque#36",
+     "name": "幽兰秘辛"
+    },
+    {
+     "id": "char_1028_texas2@iteration#1",
+     "name": "破翼者"
+    }
+   ]
   },
   {
    "name": "麒麟R夜刀",
@@ -8019,7 +10345,17 @@
     }
    ],
    "defaultSkill": "skchr_yato2_3",
-   "defaultModule": "uniequip_002_yato2"
+   "defaultModule": "uniequip_002_yato2",
+   "skins": [
+    {
+     "id": "char_1029_yato2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1029_yato2#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "圣约送葬人",
@@ -8062,7 +10398,25 @@
     }
    ],
    "defaultSkill": "skchr_excu2_3",
-   "defaultModule": "uniequip_002_excu2"
+   "defaultModule": "uniequip_002_excu2",
+   "skins": [
+    {
+     "id": "char_1032_excu2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1032_excu2#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1032_excu2@sale#12",
+     "name": "众志归一"
+    },
+    {
+     "id": "char_1032_excu2@sanrio#2",
+     "name": "蒸汽寻踪者"
+    }
+   ]
   },
   {
    "name": "琳琅诗怀雅",
@@ -8109,7 +10463,25 @@
     }
    ],
    "defaultSkill": "skchr_swire2_3",
-   "defaultModule": "uniequip_004_swire2"
+   "defaultModule": "uniequip_004_swire2",
+   "skins": [
+    {
+     "id": "char_1033_swire2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1033_swire2#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1033_swire2@ambienceSynesthesia#4",
+     "name": "律动方格"
+    },
+    {
+     "id": "char_1033_swire2@nlc#1",
+     "name": "盛世之象"
+    }
+   ]
   },
   {
    "name": "维什戴尔",
@@ -8148,7 +10520,25 @@
     }
    ],
    "defaultSkill": "skchr_wisdel_3",
-   "defaultModule": "uniequip_002_wisdel"
+   "defaultModule": "uniequip_002_wisdel",
+   "skins": [
+    {
+     "id": "char_1035_wisdel#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1035_wisdel#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1035_wisdel@sale#14",
+     "name": "超新星"
+    },
+    {
+     "id": "char_1035_wisdel@game#9",
+     "name": "绝对主角"
+    }
+   ]
   },
   {
    "name": "能天使",
@@ -8191,7 +10581,29 @@
     }
    ],
    "defaultSkill": "skchr_angel_3",
-   "defaultModule": "uniequip_002_angel"
+   "defaultModule": "uniequip_002_angel",
+   "skins": [
+    {
+     "id": "char_103_angel#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_103_angel#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_103_angel@sale#8",
+     "name": "午夜邮差"
+    },
+    {
+     "id": "char_103_angel@wild#1",
+     "name": "野地秘行"
+    },
+    {
+     "id": "char_103_angel@kfc#1",
+     "name": "城市骑手"
+    }
+   ]
   },
   {
    "name": "新约能天使",
@@ -8230,7 +10642,21 @@
     }
    ],
    "defaultSkill": "skchr_angel2_3",
-   "defaultModule": "uniequip_002_angel2"
+   "defaultModule": "uniequip_002_angel2",
+   "skins": [
+    {
+     "id": "char_1041_angel2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1041_angel2#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1041_angel2@iteration#6",
+     "name": "寻翼之歌"
+    }
+   ]
   },
   {
    "name": "司霆惊蛰",
@@ -8269,7 +10695,21 @@
     }
    ],
    "defaultSkill": "skchr_leizi2_3",
-   "defaultModule": "uniequip_002_leizi2"
+   "defaultModule": "uniequip_002_leizi2",
+   "skins": [
+    {
+     "id": "char_1043_leizi2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1043_leizi2#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1043_leizi2@game#8",
+     "name": "血翼蔷薇"
+    }
+   ]
   },
   {
    "name": "斩业星熊",
@@ -8308,7 +10748,21 @@
     }
    ],
    "defaultSkill": "skchr_hsgma2_3",
-   "defaultModule": "uniequip_002_hsgma2"
+   "defaultModule": "uniequip_002_hsgma2",
+   "skins": [
+    {
+     "id": "char_1044_hsgma2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1044_hsgma2#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1044_hsgma2@whirlwind#11",
+     "name": "一闪极意"
+    }
+   ]
   },
   {
    "name": "焰狐龙梓兰",
@@ -8347,7 +10801,17 @@
     }
    ],
    "defaultSkill": "skchr_orchd2_3",
-   "defaultModule": "uniequip_002_orchd2"
+   "defaultModule": "uniequip_002_orchd2",
+   "skins": [
+    {
+     "id": "char_1048_orchd2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1048_orchd2#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "赤刃明霄陈",
@@ -8386,7 +10850,17 @@
     }
    ],
    "defaultSkill": "skchr_chen3_3",
-   "defaultModule": "uniequip_002_chen3"
+   "defaultModule": "uniequip_002_chen3",
+   "skins": [
+    {
+     "id": "char_1050_chen3#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1050_chen3#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "凯尔希·思衡托",
@@ -8420,7 +10894,17 @@
    ],
    "modules": [],
    "defaultSkill": "skchr_kalts2_3",
-   "defaultModule": null
+   "defaultModule": null,
+   "skins": [
+    {
+     "id": "char_1052_kalts2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1052_kalts2#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "推进之王",
@@ -8463,7 +10947,25 @@
     }
    ],
    "defaultSkill": "skchr_siege_3",
-   "defaultModule": "uniequip_002_siege"
+   "defaultModule": "uniequip_002_siege",
+   "skins": [
+    {
+     "id": "char_112_siege#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_112_siege#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_112_siege@wild#2",
+     "name": "遗石"
+    },
+    {
+     "id": "char_112_siege@striker#2",
+     "name": "摧城"
+    }
+   ]
   },
   {
    "name": "伊芙利特",
@@ -8506,7 +11008,29 @@
     }
    ],
    "defaultSkill": "skchr_ifrit_3",
-   "defaultModule": "uniequip_003_ifrit"
+   "defaultModule": "uniequip_003_ifrit",
+   "skins": [
+    {
+     "id": "char_134_ifrit#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_134_ifrit#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_134_ifrit@summer#1",
+     "name": "日晒 SS.SP"
+    },
+    {
+     "id": "char_134_ifrit@kfc#1",
+     "name": "儿童派对"
+    },
+    {
+     "id": "char_134_ifrit@rilakkuma#1",
+     "name": "轻松旅途"
+    }
+   ]
   },
   {
    "name": "星熊",
@@ -8549,7 +11073,25 @@
     }
    ],
    "defaultSkill": "skchr_hsguma_3",
-   "defaultModule": "uniequip_003_hsguma"
+   "defaultModule": "uniequip_003_hsguma",
+   "skins": [
+    {
+     "id": "char_136_hsguma#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_136_hsguma#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_136_hsguma@nian#3",
+     "name": "狩标浪人"
+    },
+    {
+     "id": "char_136_hsguma@summer#16",
+     "name": "探寻者 SK97"
+    }
+   ]
   },
   {
    "name": "闪灵",
@@ -8592,7 +11134,21 @@
     }
    ],
    "defaultSkill": "skchr_shining_3",
-   "defaultModule": "uniequip_003_shining"
+   "defaultModule": "uniequip_003_shining",
+   "skins": [
+    {
+     "id": "char_147_shining#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_147_shining#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_147_shining@summer#1",
+     "name": "静谧午夜 DN02"
+    }
+   ]
   },
   {
    "name": "弑君者",
@@ -8635,7 +11191,21 @@
     }
    ],
    "defaultSkill": "skchr_crosly_3",
-   "defaultModule": "uniequip_002_crosly"
+   "defaultModule": "uniequip_002_crosly",
+   "skins": [
+    {
+     "id": "char_1502_crosly#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_1502_crosly#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_1502_crosly@iteration#5",
+     "name": "夜之终局"
+    }
+   ]
   },
   {
    "name": "银灰",
@@ -8674,7 +11244,29 @@
     }
    ],
    "defaultSkill": "skchr_svrash_3",
-   "defaultModule": "uniequip_002_svrash"
+   "defaultModule": "uniequip_002_svrash",
+   "skins": [
+    {
+     "id": "char_172_svrash#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_172_svrash#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_172_svrash@summer#4",
+     "name": "探寻者 SKm01"
+    },
+    {
+     "id": "char_172_svrash@snow#1",
+     "name": "约克的寒风"
+    },
+    {
+     "id": "char_172_svrash@ambienceSynesthesia#4",
+     "name": "不融冰"
+    }
+   ]
   },
   {
    "name": "早露",
@@ -8717,7 +11309,25 @@
     }
    ],
    "defaultSkill": "skchr_poca_3",
-   "defaultModule": "uniequip_002_poca"
+   "defaultModule": "uniequip_002_poca",
+   "skins": [
+    {
+     "id": "char_197_poca#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_197_poca#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_197_poca@epoque#12",
+     "name": "杰作"
+    },
+    {
+     "id": "char_197_poca@rilakkuma#1",
+     "name": "常伴我身"
+    }
+   ]
   },
   {
    "name": "提丰",
@@ -8764,7 +11374,25 @@
     }
    ],
    "defaultSkill": "skchr_typhon_3",
-   "defaultModule": "uniequip_004_typhon"
+   "defaultModule": "uniequip_004_typhon",
+   "skins": [
+    {
+     "id": "char_2012_typhon#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_2012_typhon#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_2012_typhon@summer#17",
+     "name": "温差 RT.RX07"
+    },
+    {
+     "id": "char_2012_typhon@wild#9",
+     "name": "北地引路人"
+    }
+   ]
   },
   {
    "name": "刻俄柏",
@@ -8807,7 +11435,25 @@
     }
    ],
    "defaultSkill": "skchr_cerber_3",
-   "defaultModule": "uniequip_002_cerber"
+   "defaultModule": "uniequip_002_cerber",
+   "skins": [
+    {
+     "id": "char_2013_cerber#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_2013_cerber#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_2013_cerber@whirlwind#2",
+     "name": "无拘无束"
+    },
+    {
+     "id": "char_2013_cerber@summer#4",
+     "name": "夏卉 FA333"
+    }
+   ]
   },
   {
    "name": "年",
@@ -8850,7 +11496,25 @@
     }
    ],
    "defaultSkill": "skchr_nian_3",
-   "defaultModule": "uniequip_002_nian"
+   "defaultModule": "uniequip_002_nian",
+   "skins": [
+    {
+     "id": "char_2014_nian#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_2014_nian#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_2014_nian@nian#4",
+     "name": "乐逍遥"
+    },
+    {
+     "id": "char_2014_nian@cfa#1",
+     "name": "霹雳导演"
+    }
+   ]
   },
   {
    "name": "令",
@@ -8889,7 +11553,29 @@
     }
    ],
    "defaultSkill": "skchr_ling_3",
-   "defaultModule": "uniequip_002_ling"
+   "defaultModule": "uniequip_002_ling",
+   "skins": [
+    {
+     "id": "char_2023_ling#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_2023_ling#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_2023_ling@nian#9",
+     "name": "濯缨"
+    },
+    {
+     "id": "char_2023_ling@nian#12",
+     "name": "方遒卷"
+    },
+    {
+     "id": "char_2023_ling@ncg#1",
+     "name": "崖高梦远"
+    }
+   ]
   },
   {
    "name": "重岳",
@@ -8932,7 +11618,25 @@
     }
    ],
    "defaultSkill": "skchr_chyue_3",
-   "defaultModule": "uniequip_002_chyue"
+   "defaultModule": "uniequip_002_chyue",
+   "skins": [
+    {
+     "id": "char_2024_chyue#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_2024_chyue#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_2024_chyue@nian#10",
+     "name": "何处栖"
+    },
+    {
+     "id": "char_2024_chyue@cfa#1",
+     "name": "全能演员"
+    }
+   ]
   },
   {
    "name": "望",
@@ -8971,7 +11675,17 @@
     }
    ],
    "defaultSkill": "skchr_wang_3",
-   "defaultModule": "uniequip_002_wang"
+   "defaultModule": "uniequip_002_wang",
+   "skins": [
+    {
+     "id": "char_2027_wang#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_2027_wang#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "莫斯提马",
@@ -9014,7 +11728,25 @@
     }
    ],
    "defaultSkill": "skchr_mostma_3",
-   "defaultModule": "uniequip_003_mostma"
+   "defaultModule": "uniequip_003_mostma",
+   "skins": [
+    {
+     "id": "char_213_mostma#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_213_mostma#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_213_mostma@epoque#5",
+     "name": "除魅"
+    },
+    {
+     "id": "char_213_mostma@ambienceSynesthesia#6",
+     "name": "幻语乐痕"
+    }
+   ]
   },
   {
    "name": "风笛",
@@ -9057,7 +11789,29 @@
     }
    ],
    "defaultSkill": "skchr_bpipe_3",
-   "defaultModule": "uniequip_002_bpipe"
+   "defaultModule": "uniequip_002_bpipe",
+   "skins": [
+    {
+     "id": "char_222_bpipe#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_222_bpipe#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_222_bpipe@epoque#28",
+     "name": "皇家近卫"
+    },
+    {
+     "id": "char_222_bpipe@epoque#40",
+     "name": "风笛声声"
+    },
+    {
+     "id": "char_222_bpipe@race#1",
+     "name": "皇后一号"
+    }
+   ]
   },
   {
    "name": "阿",
@@ -9100,7 +11854,25 @@
     }
    ],
    "defaultSkill": "skchr_haak_3",
-   "defaultModule": "uniequip_002_haak"
+   "defaultModule": "uniequip_002_haak",
+   "skins": [
+    {
+     "id": "char_225_haak#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_225_haak#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_225_haak@nian#4",
+     "name": "百面郎中"
+    },
+    {
+     "id": "char_225_haak@nian#5",
+     "name": "妙手玄心"
+    }
+   ]
   },
   {
    "name": "塑心",
@@ -9143,7 +11915,21 @@
     }
    ],
    "defaultSkill": "skchr_cello_3",
-   "defaultModule": "uniequip_002_cello"
+   "defaultModule": "uniequip_002_cello",
+   "skins": [
+    {
+     "id": "char_245_cello#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_245_cello#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_245_cello@sale#12",
+     "name": "无我唯识"
+    }
+   ]
   },
   {
    "name": "麦哲伦",
@@ -9186,7 +11972,25 @@
     }
    ],
    "defaultSkill": "skchr_mgllan_3",
-   "defaultModule": "uniequip_002_mgllan"
+   "defaultModule": "uniequip_002_mgllan",
+   "skins": [
+    {
+     "id": "char_248_mgllan#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_248_mgllan#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_248_mgllan@kitchen#1",
+     "name": "回味冰霜雪"
+    },
+    {
+     "id": "char_248_mgllan@epoque#60",
+     "name": "绿影之下"
+    }
+   ]
   },
   {
    "name": "傀影",
@@ -9233,7 +12037,25 @@
     }
    ],
    "defaultSkill": "skchr_phatom_3",
-   "defaultModule": "uniequip_004_phatom"
+   "defaultModule": "uniequip_004_phatom",
+   "skins": [
+    {
+     "id": "char_250_phatom#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_250_phatom#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_250_phatom@sale#4",
+     "name": "焦点"
+    },
+    {
+     "id": "char_250_phatom@ghost#1",
+     "name": "梦魇之梦"
+    }
+   ]
   },
   {
    "name": "菲亚梅塔",
@@ -9280,7 +12102,25 @@
     }
    ],
    "defaultSkill": "skchr_phenxi_3",
-   "defaultModule": "uniequip_004_phenxi"
+   "defaultModule": "uniequip_004_phenxi",
+   "skins": [
+    {
+     "id": "char_300_phenxi#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_300_phenxi#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_300_phenxi@witch#4",
+     "name": "至圣誓言"
+    },
+    {
+     "id": "char_300_phenxi@boc#9",
+     "name": "审判日"
+    }
+   ]
   },
   {
    "name": "泥岩",
@@ -9323,7 +12163,29 @@
     }
    ],
    "defaultSkill": "skchr_mudrok_3",
-   "defaultModule": "uniequip_002_mudrok"
+   "defaultModule": "uniequip_002_mudrok",
+   "skins": [
+    {
+     "id": "char_311_mudrok#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_311_mudrok#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_311_mudrok@summer#6",
+     "name": "静谧午夜 DN06"
+    },
+    {
+     "id": "char_311_mudrok@wild#10",
+     "name": "砾瓦"
+    },
+    {
+     "id": "char_311_mudrok@ambienceSynesthesia#2",
+     "name": "黑曜石"
+    }
+   ]
   },
   {
    "name": "黑",
@@ -9366,7 +12228,25 @@
     }
    ],
    "defaultSkill": "skchr_shwaz_3",
-   "defaultModule": "uniequip_002_shwaz"
+   "defaultModule": "uniequip_002_shwaz",
+   "skins": [
+    {
+     "id": "char_340_shwaz#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_340_shwaz#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_340_shwaz@snow#1",
+     "name": "厚礼"
+    },
+    {
+     "id": "char_340_shwaz@striker#1",
+     "name": "天际线"
+    }
+   ]
   },
   {
    "name": "嵯峨",
@@ -9409,7 +12289,21 @@
     }
    ],
    "defaultSkill": "skchr_saga_3",
-   "defaultModule": "uniequip_003_saga"
+   "defaultModule": "uniequip_003_saga",
+   "skins": [
+    {
+     "id": "char_362_saga#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_362_saga#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_362_saga@sale#9",
+     "name": "彼有"
+    }
+   ]
   },
   {
    "name": "澄闪",
@@ -9452,7 +12346,29 @@
     }
    ],
    "defaultSkill": "skchr_gdglow_3",
-   "defaultModule": "uniequip_002_gdglow"
+   "defaultModule": "uniequip_002_gdglow",
+   "skins": [
+    {
+     "id": "char_377_gdglow#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_377_gdglow#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_377_gdglow@summer#12",
+     "name": "夏卉 FA394"
+    },
+    {
+     "id": "char_377_gdglow@snow#5",
+     "name": "喜夜侍者"
+    },
+    {
+     "id": "char_377_gdglow@sanrio#1",
+     "name": "花房茶话会"
+    }
+   ]
   },
   {
    "name": "止颂",
@@ -9495,7 +12411,21 @@
     }
    ],
    "defaultSkill": "skchr_lessng_3",
-   "defaultModule": "uniequip_002_lessng"
+   "defaultModule": "uniequip_002_lessng",
+   "skins": [
+    {
+     "id": "char_4011_lessng#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4011_lessng#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4011_lessng@whirlwind#7",
+     "name": "幻火"
+    }
+   ]
   },
   {
    "name": "号角",
@@ -9542,7 +12472,25 @@
     }
    ],
    "defaultSkill": "skchr_horn_3",
-   "defaultModule": "uniequip_004_horn"
+   "defaultModule": "uniequip_004_horn",
+   "skins": [
+    {
+     "id": "char_4039_horn#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4039_horn#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4039_horn@epoque#24",
+     "name": "化花"
+    },
+    {
+     "id": "char_4039_horn@epoque#59",
+     "name": "锋光初现"
+    }
+   ]
   },
   {
    "name": "多萝西",
@@ -9585,7 +12533,21 @@
     }
    ],
    "defaultSkill": "skchr_doroth_3",
-   "defaultModule": "uniequip_003_doroth"
+   "defaultModule": "uniequip_003_doroth",
+   "skins": [
+    {
+     "id": "char_4048_doroth#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4048_doroth#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4048_doroth@witch#4",
+     "name": "命运主宰"
+    }
+   ]
   },
   {
    "name": "缇缇",
@@ -9624,7 +12586,17 @@
     }
    ],
    "defaultSkill": "skchr_titi_3",
-   "defaultModule": "uniequip_002_titi"
+   "defaultModule": "uniequip_002_titi",
+   "skins": [
+    {
+     "id": "char_4056_titi#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4056_titi#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "林",
@@ -9667,7 +12639,29 @@
     }
    ],
    "defaultSkill": "skchr_lin_3",
-   "defaultModule": "uniequip_002_lin"
+   "defaultModule": "uniequip_002_lin",
+   "skins": [
+    {
+     "id": "char_4080_lin#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4080_lin#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4080_lin@nian#10",
+     "name": "列瑶台"
+    },
+    {
+     "id": "char_4080_lin@summer#19",
+     "name": "夏卉 FA137"
+    },
+    {
+     "id": "char_4080_lin@littlePony#1",
+     "name": "求知的魔法"
+    }
+   ]
   },
   {
    "name": "伊内丝",
@@ -9706,7 +12700,25 @@
     }
    ],
    "defaultSkill": "skchr_ines_3",
-   "defaultModule": "uniequip_002_ines"
+   "defaultModule": "uniequip_002_ines",
+   "skins": [
+    {
+     "id": "char_4087_ines#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4087_ines#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4087_ines@boc#8",
+     "name": "燃烧天穹下"
+    },
+    {
+     "id": "char_4087_ines@ambienceSynesthesia#5",
+     "name": "蝶舞华章"
+    }
+   ]
   },
   {
    "name": "莱伊",
@@ -9749,7 +12761,25 @@
     }
    ],
    "defaultSkill": "skchr_ray_3",
-   "defaultModule": "uniequip_002_ray"
+   "defaultModule": "uniequip_002_ray",
+   "skins": [
+    {
+     "id": "char_4117_ray#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4117_ray#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4117_ray@summer#22",
+     "name": "夏卉 FA098"
+    },
+    {
+     "id": "char_4117_ray@shining#2",
+     "name": "梦幻高空"
+    }
+   ]
   },
   {
    "name": "左乐",
@@ -9792,7 +12822,25 @@
     }
    ],
    "defaultSkill": "skchr_zuole_3",
-   "defaultModule": "uniequip_002_zuole"
+   "defaultModule": "uniequip_002_zuole",
+   "skins": [
+    {
+     "id": "char_4121_zuole#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4121_zuole#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4121_zuole@sale#16",
+     "name": "无息破局"
+    },
+    {
+     "id": "char_4121_zuole@nian#11",
+     "name": "少年游"
+    }
+   ]
   },
   {
    "name": "艾拉",
@@ -9831,7 +12879,21 @@
     }
    ],
    "defaultSkill": "skchr_ela_3",
-   "defaultModule": "uniequip_002_ela"
+   "defaultModule": "uniequip_002_ela",
+   "skins": [
+    {
+     "id": "char_4123_ela#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4123_ela#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4123_ela@rainbow6#2",
+     "name": "密室"
+    }
+   ]
   },
   {
    "name": "阿斯卡纶",
@@ -9874,7 +12936,21 @@
     }
    ],
    "defaultSkill": "skchr_ascln_3",
-   "defaultModule": "uniequip_002_ascln"
+   "defaultModule": "uniequip_002_ascln",
+   "skins": [
+    {
+     "id": "char_4132_ascln#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4132_ascln#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4132_ascln@iteration#4",
+     "name": "趋光之暗"
+    }
+   ]
   },
   {
    "name": "娜仁图亚",
@@ -9917,7 +12993,25 @@
     }
    ],
    "defaultSkill": "skchr_narant_3",
-   "defaultModule": "uniequip_002_narant"
+   "defaultModule": "uniequip_002_narant",
+   "skins": [
+    {
+     "id": "char_4138_narant#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4138_narant#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4138_narant@breaker#1",
+     "name": "链锯陪护者"
+    },
+    {
+     "id": "char_4138_narant@littlePony#1",
+     "name": "率直诚实之人"
+    }
+   ]
   },
   {
    "name": "玛露西尔",
@@ -9956,7 +13050,21 @@
     }
    ],
    "defaultSkill": "skchr_marcil_3",
-   "defaultModule": "uniequip_002_marcil"
+   "defaultModule": "uniequip_002_marcil",
+   "skins": [
+    {
+     "id": "char_4141_marcil#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4141_marcil#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4141_marcil@dungeon#1",
+     "name": "泰拉冒险"
+    }
+   ]
   },
   {
    "name": "丰川祥子",
@@ -9995,7 +13103,21 @@
     }
    ],
    "defaultSkill": "skchr_oblvns_3",
-   "defaultModule": "uniequip_002_oblvns"
+   "defaultModule": "uniequip_002_oblvns",
+   "skins": [
+    {
+     "id": "char_4182_oblvns#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4182_oblvns#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4182_oblvns@avemujica#1",
+     "name": "旋律的主人"
+    }
+   ]
   },
   {
    "name": "信仰搅拌机",
@@ -10038,7 +13160,21 @@
     }
    ],
    "defaultSkill": "skchr_rmixer_3",
-   "defaultModule": "uniequip_002_rmixer"
+   "defaultModule": "uniequip_002_rmixer",
+   "skins": [
+    {
+     "id": "char_4194_rmixer#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4194_rmixer#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4194_rmixer@boc#12",
+     "name": "天穹肇始"
+    }
+   ]
   },
   {
    "name": "电弧",
@@ -10081,7 +13217,21 @@
     }
    ],
    "defaultSkill": "skchr_radian_3",
-   "defaultModule": "uniequip_002_radian"
+   "defaultModule": "uniequip_002_radian",
+   "skins": [
+    {
+     "id": "char_4195_radian#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4195_radian#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4195_radian@game#8",
+     "name": "乱数法则"
+    }
+   ]
   },
   {
    "name": "娜斯提",
@@ -10120,7 +13270,17 @@
     }
    ],
    "defaultSkill": "skchr_nasti_3",
-   "defaultModule": "uniequip_002_nasti"
+   "defaultModule": "uniequip_002_nasti",
+   "skins": [
+    {
+     "id": "char_4212_nasti#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4212_nasti#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "结城理",
@@ -10159,7 +13319,21 @@
     }
    ],
    "defaultSkill": "skchr_makoto_3",
-   "defaultModule": "uniequip_002_makoto"
+   "defaultModule": "uniequip_002_makoto",
+   "skins": [
+    {
+     "id": "char_4217_makoto#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4217_makoto#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4217_makoto@p3r#1",
+     "name": "见证荣光"
+    }
+   ]
   },
   {
    "name": "谬因",
@@ -10198,7 +13372,17 @@
     }
    ],
    "defaultSkill": "skchr_aphris_3",
-   "defaultModule": "uniequip_002_aphris"
+   "defaultModule": "uniequip_002_aphris",
+   "skins": [
+    {
+     "id": "char_4229_aphris#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4229_aphris#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "珊比",
@@ -10237,7 +13421,17 @@
     }
    ],
    "defaultSkill": "skchr_thumpy_3",
-   "defaultModule": "uniequip_002_thumpy"
+   "defaultModule": "uniequip_002_thumpy",
+   "skins": [
+    {
+     "id": "char_4235_thumpy#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4235_thumpy#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "国度",
@@ -10276,7 +13470,17 @@
     }
    ],
    "defaultSkill": "skchr_dminon_3",
-   "defaultModule": "uniequip_002_dminon"
+   "defaultModule": "uniequip_002_dminon",
+   "skins": [
+    {
+     "id": "char_4246_dminon#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4246_dminon#2",
+     "name": "精英化二"
+    }
+   ]
   },
   {
    "name": "死芒",
@@ -10315,7 +13519,25 @@
     }
    ],
    "defaultSkill": "skchr_necras_3",
-   "defaultModule": "uniequip_002_necras"
+   "defaultModule": "uniequip_002_necras",
+   "skins": [
+    {
+     "id": "char_450_necras#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_450_necras#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_450_necras@summer#20",
+     "name": "夏卉 FA161"
+    },
+    {
+     "id": "char_450_necras@ambienceSynesthesia#7",
+     "name": "晶化信念"
+    }
+   ]
   },
   {
    "name": "灰烬",
@@ -10358,7 +13580,21 @@
     }
    ],
    "defaultSkill": "skchr_ash_3",
-   "defaultModule": "uniequip_003_ash"
+   "defaultModule": "uniequip_003_ash",
+   "skins": [
+    {
+     "id": "char_456_ash#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_456_ash#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_456_ash@rainbow6#1",
+     "name": "游侠"
+    }
+   ]
   },
   {
    "name": "琴柳",
@@ -10401,7 +13637,25 @@
     }
    ],
    "defaultSkill": "skchr_sleach_3",
-   "defaultModule": "uniequip_002_sleach"
+   "defaultModule": "uniequip_002_sleach",
+   "skins": [
+    {
+     "id": "char_479_sleach#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_479_sleach#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_479_sleach@epoque#14",
+     "name": "识芳"
+    },
+    {
+     "id": "char_479_sleach@summer#11",
+     "name": "夏卉 FA317"
+    }
+   ]
   },
   {
    "name": "郁金香",
@@ -10440,7 +13694,13 @@
     }
    ],
    "defaultSkill": "skchr_acpion_3",
-   "defaultModule": "uniequip_002_acpion"
+   "defaultModule": "uniequip_002_acpion",
+   "skins": [
+    {
+     "id": "char_608_acpion#1",
+     "name": "默认服装"
+    }
+   ]
   },
   {
    "name": "Sharp",
@@ -10479,7 +13739,13 @@
     }
    ],
    "defaultSkill": "skchr_acguad_3",
-   "defaultModule": "uniequip_002_acguad"
+   "defaultModule": "uniequip_002_acguad",
+   "skins": [
+    {
+     "id": "char_609_acguad#1",
+     "name": "默认服装"
+    }
+   ]
   },
   {
    "name": "Mechanist",
@@ -10518,7 +13784,13 @@
     }
    ],
    "defaultSkill": "skchr_acfend_3",
-   "defaultModule": "uniequip_002_acfend"
+   "defaultModule": "uniequip_002_acfend",
+   "skins": [
+    {
+     "id": "char_610_acfend#1",
+     "name": "默认服装"
+    }
+   ]
   },
   {
    "name": "Stormeye",
@@ -10557,7 +13829,13 @@
     }
    ],
    "defaultSkill": "skchr_acnipe_3",
-   "defaultModule": "uniequip_002_acnipe"
+   "defaultModule": "uniequip_002_acnipe",
+   "skins": [
+    {
+     "id": "char_611_acnipe#1",
+     "name": "默认服装"
+    }
+   ]
   },
   {
    "name": "Pith",
@@ -10574,29 +13852,22 @@
     "normal": 2,
     "elite": 2
    },
-   "charId": "char_612_accast",
+   "charId": "char_509_acast",
    "skills": [
     {
-     "id": "skchr_accast_1",
-     "name": "“书我所书”"
-    },
-    {
-     "id": "skchr_accast_2",
+     "id": "skchr_acast_1",
      "name": "“为我所为”"
-    },
-    {
-     "id": "skchr_accast_3",
-     "name": "“驭我所驭”"
     }
    ],
-   "modules": [
+   "modules": [],
+   "defaultSkill": "skchr_acast_1",
+   "defaultModule": null,
+   "skins": [
     {
-     "id": "uniequip_002_accast",
-     "name": "Pith证章"
+     "id": "char_509_acast#1",
+     "name": "默认服装"
     }
-   ],
-   "defaultSkill": "skchr_accast_3",
-   "defaultModule": "uniequip_002_accast"
+   ]
   },
   {
    "name": "Touch",
@@ -10635,7 +13906,13 @@
     }
    ],
    "defaultSkill": "skchr_acmedc_3",
-   "defaultModule": "uniequip_002_acmedc"
+   "defaultModule": "uniequip_002_acmedc",
+   "skins": [
+    {
+     "id": "char_613_acmedc#1",
+     "name": "默认服装"
+    }
+   ]
   },
   {
    "name": "Raidian",
@@ -10674,7 +13951,13 @@
     }
    ],
    "defaultSkill": "skchr_acsupo_3",
-   "defaultModule": "uniequip_002_acsupo"
+   "defaultModule": "uniequip_002_acsupo",
+   "skins": [
+    {
+     "id": "char_614_acsupo#1",
+     "name": "默认服装"
+    }
+   ]
   },
   {
    "name": "Misery",
@@ -10713,7 +13996,13 @@
     }
    ],
    "defaultSkill": "skchr_acspec_3",
-   "defaultModule": "uniequip_002_acspec"
+   "defaultModule": "uniequip_002_acspec",
+   "skins": [
+    {
+     "id": "char_615_acspec#1",
+     "name": "默认服装"
+    }
+   ]
   },
   {
    "name": "领主·Sharp",
@@ -10744,7 +14033,246 @@
     }
    ],
    "defaultSkill": "skchr_sharp2_1",
-   "defaultModule": "uniequip_002_sharp2"
+   "defaultModule": "uniequip_002_sharp2",
+   "skins": [
+    {
+     "id": "char_617_sharp2#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_617_sharp2#2",
+     "name": "精英化二"
+    }
+   ]
+  },
+  {
+   "name": "Pith（优等生）",
+   "tier": 3,
+   "obtain": "策略「优等生」第 1 回合赠送",
+   "diy": false,
+   "core": [],
+   "extra": [
+    "mani"
+   ],
+   "normal": [
+    {
+     "type": "作战能力",
+     "text": "<战斗中>攻击力和生命上限+20%"
+    }
+   ],
+   "elite": [
+    {
+     "type": "作战能力",
+     "text": "<战斗中>攻击力和生命上限+40%"
+    }
+   ],
+   "equipSlots": {
+    "normal": 2,
+    "elite": 2
+   },
+   "charId": "char_616_pithst",
+   "skills": [
+    {
+     "id": "skchr_pithst_1",
+     "name": "战术咏唱·双型"
+    }
+   ],
+   "modules": [
+    {
+     "id": "uniequip_002_pithst",
+     "name": "盟约·辅助干员证章"
+    }
+   ],
+   "defaultSkill": "skchr_pithst_1",
+   "defaultModule": "uniequip_002_pithst",
+   "skins": [
+    {
+     "id": "char_616_pithst#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_616_pithst#2",
+     "name": "精英化二"
+    }
+   ]
+  },
+  {
+   "name": "截云",
+   "tier": 2,
+   "obtain": null,
+   "diy": false,
+   "core": [
+    "yan"
+   ],
+   "extra": [
+    "preci"
+   ],
+   "normal": [
+    {
+     "type": "单次叠加",
+     "text": "<获得时>获得等同于当前调度中心等级的【炎】层数"
+    }
+   ],
+   "elite": [
+    {
+     "type": "单次叠加",
+     "text": "<获得时>获得等同于当前调度中心等级两倍的【炎】层数"
+    }
+   ],
+   "equipSlots": {
+    "normal": 2,
+    "elite": 2
+   },
+   "charId": "char_4078_bdhkgt",
+   "skills": [
+    {
+     "id": "skchr_bdhkgt_1",
+     "name": "探前路"
+    },
+    {
+     "id": "skchr_bdhkgt_2",
+     "name": "掷旧尘"
+    }
+   ],
+   "modules": [
+    {
+     "id": "uniequip_002_bdhkgt",
+     "name": "小石头"
+    }
+   ],
+   "defaultSkill": "skchr_bdhkgt_1",
+   "defaultModule": "uniequip_002_bdhkgt",
+   "skins": [
+    {
+     "id": "char_4078_bdhkgt#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4078_bdhkgt#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_4078_bdhkgt@yun#2",
+     "name": "伴青莲"
+    }
+   ]
+  },
+  {
+   "name": "诗怀雅",
+   "tier": 3,
+   "obtain": null,
+   "diy": false,
+   "core": [
+    "yan"
+   ],
+   "extra": [],
+   "normal": [
+    {
+     "type": "整备能力",
+     "text": "<获得时>获得一枚“盟约之币”"
+    }
+   ],
+   "elite": [
+    {
+     "type": "整备能力",
+     "text": "<获得时>获得两枚“盟约之币”"
+    }
+   ],
+   "equipSlots": {
+    "normal": 2,
+    "elite": 2
+   },
+   "charId": "char_308_swire",
+   "givesEquipment": [
+    "盟约之币"
+   ],
+   "skills": [
+    {
+     "id": "skchr_swire_1",
+     "name": "指挥调度"
+    },
+    {
+     "id": "skchr_swire_2",
+     "name": "协同作战"
+    }
+   ],
+   "modules": [
+    {
+     "id": "uniequip_002_swire",
+     "name": "防身口红"
+    }
+   ],
+   "defaultSkill": "skchr_swire_1",
+   "defaultModule": "uniequip_002_swire",
+   "skins": [
+    {
+     "id": "char_308_swire#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_308_swire#2",
+     "name": "精英化二"
+    },
+    {
+     "id": "char_308_swire@nian#2",
+     "name": "富贵荣华"
+    }
+   ]
+  },
+  {
+   "name": "镜匠",
+   "tier": 1,
+   "obtain": null,
+   "diy": false,
+   "core": [],
+   "extra": [
+    "empty"
+   ],
+   "normal": [
+    {
+     "type": "持续叠加",
+     "text": "<休整期结束时>使已激活的附加盟约层数+1"
+    }
+   ],
+   "elite": [
+    {
+     "type": "持续叠加",
+     "text": "<休整期结束时>使已激活的附加盟约层数+1（此干员在整备区也生效）"
+    }
+   ],
+   "equipSlots": {
+    "normal": 2,
+    "elite": 2
+   },
+   "charId": "char_4169_caledo",
+   "skills": [
+    {
+     "id": "skchr_caledo_1",
+     "name": "无公差切割"
+    },
+    {
+     "id": "skchr_caledo_2",
+     "name": "“多面镜”"
+    }
+   ],
+   "modules": [
+    {
+     "id": "uniequip_002_caledo",
+     "name": "“啊哈！”"
+    }
+   ],
+   "defaultSkill": "skchr_caledo_2",
+   "defaultModule": "uniequip_002_caledo",
+   "skins": [
+    {
+     "id": "char_4169_caledo#1",
+     "name": "默认服装"
+    },
+    {
+     "id": "char_4169_caledo#2",
+     "name": "精英化二"
+    }
+   ]
   }
  ],
  "equipment": [
@@ -10757,8 +14285,12 @@
    "normal": "攻击力+15%",
    "elite": "攻击力+25%",
    "itemId": "chess_item_1_01_e_a",
+   "transformBond": "victoria",
    "itemAliases": [
     "chess_item_1_01_e_b"
+   ],
+   "sources": [
+    "凯瑟琳"
    ]
   },
   {
@@ -10770,6 +14302,7 @@
    "normal": "防御力+20%",
    "elite": "防御力+35%",
    "itemId": "chess_item_1_02_e_a",
+   "transformBond": "stead",
    "itemAliases": [
     "chess_item_1_02_e_b"
    ]
@@ -10785,6 +14318,10 @@
    "itemId": "chess_item_1_03_e_a",
    "itemAliases": [
     "chess_item_1_03_e_b"
+   ],
+   "sources": [
+    "诗怀雅",
+    "异客"
    ]
   },
   {
@@ -10798,6 +14335,9 @@
    "itemId": "chess_item_1_04_e_a",
    "itemAliases": [
     "chess_item_1_04_e_b"
+   ],
+   "sources": [
+    "承曦格雷伊"
    ]
   },
   {
@@ -10849,6 +14389,7 @@
    "normal": "再部署时间-30%，生命上限-30%",
    "elite": "再部署时间-50%，生命上限-30%",
    "itemId": "chess_item_2_01_e_a",
+   "transformBond": "indom",
    "itemAliases": [
     "chess_item_2_01_e_b"
    ]
@@ -10875,8 +14416,12 @@
    "normal": "攻击力+20%；若携带者是地面干员则攻击时有10%概率使目标战栗2秒",
    "elite": "攻击力+35%；若携带者是地面干员则攻击时有10%概率使目标战栗2秒",
    "itemId": "chess_item_2_03_e_a",
+   "transformBond": "victoria",
    "itemAliases": [
     "chess_item_2_03_e_b"
+   ],
+   "sources": [
+    "凯瑟琳"
    ]
   },
   {
@@ -10888,8 +14433,12 @@
    "normal": "技力自然回复速度+0.15/秒",
    "elite": "技力自然回复速度+0.25/秒",
    "itemId": "chess_item_2_04_e_a",
+   "transformBond": "sargon",
    "itemAliases": [
     "chess_item_2_04_e_b"
+   ],
+   "sources": [
+    "异客"
    ]
   },
   {
@@ -10953,6 +14502,7 @@
    "normal": "攻击范围内每个友方干员首次生命值低于50%时，立刻治疗其35%最大生命值",
    "elite": "攻击范围内每个友方干员首次生命值低于50%时，立刻治疗其50%最大生命值",
    "itemId": "chess_item_2_09_e_a",
+   "transformBond": "doc",
    "itemAliases": [
     "chess_item_2_09_e_b"
    ]
@@ -10966,8 +14516,12 @@
    "normal": "部署后每秒攻击速度+2（最多叠加20次），受到伤害时失去该效果",
    "elite": "部署后每秒攻击速度+3（最多叠加20次），受到伤害时失去该效果",
    "itemId": "chess_item_2_10_e_a",
+   "transformBond": "skillful",
    "itemAliases": [
     "chess_item_2_10_e_b"
+   ],
+   "sources": [
+    "承曦格雷伊"
    ]
   },
   {
@@ -10979,6 +14533,7 @@
    "normal": "攻击速度+15，携带者部署方向左右两侧的我方干员攻击速度+10",
    "elite": "攻击速度+25，携带者部署方向左右两侧的我方干员攻击速度+15",
    "itemId": "chess_item_3_01_e_a",
+   "transformBond": "siracusa",
    "itemAliases": [
     "chess_item_3_01_e_b"
    ]
@@ -10992,8 +14547,12 @@
    "normal": "攻击距离自身3格及以上的目标时，伤害提高30%",
    "elite": "攻击距离自身3格及以上的目标时，伤害提高50%",
    "itemId": "chess_item_3_02_e_a",
+   "transformBond": "preci",
    "itemAliases": [
     "chess_item_3_02_e_b"
+   ],
+   "sources": [
+    "承曦格雷伊"
    ]
   },
   {
@@ -11005,6 +14564,7 @@
    "normal": "每开启一次技能，获得5%的攻击力加成（最多叠加10次）",
    "elite": "每开启一次技能，获得8%的攻击力加成（最多叠加10次）",
    "itemId": "chess_item_3_03_e_a",
+   "transformBond": "yan",
    "itemAliases": [
     "chess_item_3_03_e_b"
    ]
@@ -11019,8 +14579,12 @@
    "normal": "部署时，获得3点技力；每有一个同盟约的其他干员，额外获得3点技力",
    "elite": "部署时，获得6点技力；每有一个同盟约的其他干员，额外获得6点技力",
    "itemId": "chess_item_3_04_e_a",
+   "transformBond": "swift",
    "itemAliases": [
     "chess_item_3_04_e_b"
+   ],
+   "sources": [
+    "卡涅利安"
    ]
   },
   {
@@ -11045,6 +14609,7 @@
    "normal": "攻击力+40%，攻击速度-10",
    "elite": "攻击力+60%，攻击速度-10",
    "itemId": "chess_item_3_06_e_a",
+   "transformBond": "egir",
    "itemAliases": [
     "chess_item_3_06_e_b"
    ]
@@ -11059,6 +14624,7 @@
    "normal": "法术抗性+20，攻击使目标失去特殊能力5秒",
    "elite": "法术抗性+30，攻击使目标失去特殊能力5秒",
    "itemId": "chess_item_3_07_e_a",
+   "transformBond": "arcane",
    "itemAliases": [
     "chess_item_3_07_e_b"
    ]
@@ -11073,8 +14639,12 @@
    "normal": "攻击力+25%；首次受到致命伤害时生命值不低于1，持续8秒",
    "elite": "攻击力+45%；首次受到致命伤害时生命值不低于1，持续8秒",
    "itemId": "chess_item_3_08_e_a",
+   "transformBond": "victoria",
    "itemAliases": [
     "chess_item_3_08_e_b"
+   ],
+   "sources": [
+    "凯瑟琳"
    ]
   },
   {
@@ -11086,8 +14656,12 @@
    "normal": "攻击力+25%；攻击速度+30",
    "elite": "攻击力+45%；攻击速度+30",
    "itemId": "chess_item_3_09_e_a",
+   "transformBond": "victoria",
    "itemAliases": [
     "chess_item_3_09_e_b"
+   ],
+   "sources": [
+    "凯瑟琳"
    ]
   },
   {
@@ -11099,6 +14673,7 @@
    "normal": "每次部署后的10秒内，攻击时使目标晕眩2秒",
    "elite": "每次部署后的15秒内，攻击时使目标晕眩2秒",
    "itemId": "chess_item_3_10_e_a",
+   "transformBond": "raid",
    "itemAliases": [
     "chess_item_3_10_e_b"
    ]
@@ -11126,8 +14701,12 @@
    "normal": "阻挡数+1，攻击力+20%，每次再部署时上述加成效果叠加（最多叠加2次）",
    "elite": "阻挡数+1，攻击力+30%，每次再部署时上述加成效果叠加（最多叠加3次）",
    "itemId": "chess_item_3_12_e_a",
+   "transformBond": "ursus",
    "itemAliases": [
     "chess_item_3_12_e_b"
+   ],
+   "sources": [
+    "奥尔佳"
    ]
   },
   {
@@ -11152,6 +14731,7 @@
    "normal": "携带者每次造成伤害时，额外造成1次相当于自身攻击力25%的法术伤害",
    "elite": "携带者每次造成伤害时，额外造成2次相当于自身攻击力25%的法术伤害",
    "itemId": "chess_item_3_14_e_a",
+   "transformBond": "iberia",
    "itemAliases": [
     "chess_item_3_14_e_b"
    ]
@@ -11174,7 +14754,11 @@
    ],
    "normal": "免疫晕眩、冻结等特殊状态，若与“不退者力场”同时持有则组合为“不退者卫护系统”",
    "elite": "",
-   "itemId": "chess_item_3_16_e_a"
+   "itemId": "chess_item_3_16_e_a",
+   "fuse": {
+    "with": "不退者力场",
+    "result": "不退者卫护系统"
+   }
   },
   {
    "name": "寻呼模块",
@@ -11221,6 +14805,7 @@
    "normal": "部署后15秒内造成的伤害提升至135%，随后逐渐衰减",
    "elite": "部署后15秒内造成的伤害提升至160%，随后逐渐衰减",
    "itemId": "chess_item_4_04_e_a",
+   "transformBond": "kazimierz",
    "itemAliases": [
     "chess_item_4_04_e_b"
    ]
@@ -11234,8 +14819,12 @@
    "normal": "攻击力+30%；造成法术伤害时附带相当于10%伤害的灼燃损伤",
    "elite": "攻击力+50%；造成法术伤害时附带相当于10%伤害的灼燃损伤",
    "itemId": "chess_item_4_05_e_a",
+   "transformBond": "victoria",
    "itemAliases": [
     "chess_item_4_05_e_b"
+   ],
+   "sources": [
+    "凯瑟琳"
    ]
   },
   {
@@ -11273,8 +14862,12 @@
    "normal": "携带者攻击范围内每次有单位被击倒时回复2技力",
    "elite": "携带者攻击范围内每次有单位被击倒时回复4技力",
    "itemId": "chess_item_4_09_e_a",
+   "transformBond": "lethania",
    "itemAliases": [
     "chess_item_4_09_e_b"
+   ],
+   "sources": [
+    "车尔尼"
    ]
   },
   {
@@ -11286,8 +14879,12 @@
    "normal": "造成伤害时有12%概率对目标施加1.5秒的寒冷",
    "elite": "造成伤害时有20%概率对目标施加1.5秒的寒冷",
    "itemId": "chess_item_4_10_e_a",
+   "transformBond": "kjerag",
    "itemAliases": [
     "chess_item_4_10_e_b"
+   ],
+   "sources": [
+    "耶拉"
    ]
   },
   {
@@ -11324,7 +14921,11 @@
    ],
    "normal": "携带者对受到晕眩、冻结、恐惧等异常效果影响的敌人造成的伤害提升30%，若与“驱逐者瓦斯”同时持有则组合为“驱逐者防暴装备”",
    "elite": "",
-   "itemId": "chess_item_4_12_e_a"
+   "itemId": "chess_item_4_12_e_a",
+   "fuse": {
+    "with": "驱逐者瓦斯",
+    "result": "驱逐者防暴装备"
+   }
   },
   {
    "name": "动能单手弩",
@@ -11334,7 +14935,11 @@
    ],
    "normal": "造成伤害时有30%概率使该次攻击力提升至130%；若与“动能加速器”同时持有则组合为“动能轰击弩”",
    "elite": "",
-   "itemId": "chess_item_4_13_e_a"
+   "itemId": "chess_item_4_13_e_a",
+   "fuse": {
+    "with": "动能加速器",
+    "result": "动能轰击弩"
+   }
   },
   {
    "name": "汲取者之喙",
@@ -11345,7 +14950,11 @@
    ],
    "normal": "每次造成伤害时回复相当于造成伤害5%的生命值；若与“汲取者之心”同时持有则组合为“汲取者之镰”",
    "elite": "",
-   "itemId": "chess_item_4_14_e_a"
+   "itemId": "chess_item_4_14_e_a",
+   "fuse": {
+    "with": "汲取者之心",
+    "result": "汲取者之镰"
+   }
   },
   {
    "name": "双模机械臂",
@@ -11378,7 +14987,10 @@
    ],
    "normal": "装备时销毁，若已拥有至少2名该初始干员，则再获得1名该初始干员；否则随机获得1名同阶干员",
    "elite": "",
-   "itemId": "chess_item_5_03_e_a"
+   "itemId": "chess_item_5_03_e_a",
+   "sources": [
+    "异客"
+   ]
   },
   {
    "name": "博士投影",
@@ -11401,7 +15013,11 @@
    ],
    "normal": "生命上限+60%，若与“天马之枪”同时持有则组合为“天马之耀”",
    "elite": "",
-   "itemId": "chess_item_5_05_e_a"
+   "itemId": "chess_item_5_05_e_a",
+   "fuse": {
+    "with": "天马之枪",
+    "result": "天马之耀"
+   }
   },
   {
    "name": "电流维式重锤",
@@ -11412,8 +15028,12 @@
    "normal": "攻击力+30%；造成伤害时有5%概率使目标获得1层麻痹，且对麻痹的敌人造成伤害时无视其30%防御和法术抗性",
    "elite": "攻击力+50%；造成伤害时有5%概率使目标获得1层麻痹，且对麻痹的敌人造成伤害时无视其30%防御和法术抗性",
    "itemId": "chess_item_5_07_e_a",
+   "transformBond": "victoria",
    "itemAliases": [
     "chess_item_5_07_e_b"
+   ],
+   "sources": [
+    "凯瑟琳"
    ]
   },
   {
@@ -11463,7 +15083,11 @@
    ],
    "normal": "阻挡数+2，每阻挡一个单位自身生命上限和防御力提升20%，若与“不退者之盾”同时持有则组合为“不退者卫护系统”",
    "elite": "",
-   "itemId": "chess_item_5_11_e_a"
+   "itemId": "chess_item_5_11_e_a",
+   "fuse": {
+    "with": "不退者之盾",
+    "result": "不退者卫护系统"
+   }
   },
   {
    "name": "驱逐者瓦斯",
@@ -11473,7 +15097,11 @@
    ],
    "normal": "携带者攻击范围内的敌人受到的晕眩、冻结、恐惧等异常状态影响时间提高100%，若与“驱逐者警棍”同时持有则组合为“驱逐者防暴装备”",
    "elite": "",
-   "itemId": "chess_item_5_12_e_a"
+   "itemId": "chess_item_5_12_e_a",
+   "fuse": {
+    "with": "驱逐者警棍",
+    "result": "驱逐者防暴装备"
+   }
   },
   {
    "name": "投机骰子",
@@ -11493,7 +15121,11 @@
    ],
    "normal": "攻击力+50%，若与“天马之盔”同时持有则组合为“天马之耀”",
    "elite": "",
-   "itemId": "chess_item_6_01_e_a"
+   "itemId": "chess_item_6_01_e_a",
+   "fuse": {
+    "with": "天马之盔",
+    "result": "天马之耀"
+   }
   },
   {
    "name": "人事部文档",
@@ -11513,7 +15145,10 @@
    ],
    "normal": "携带者获得额外盟约（由另一件携带装备而定）\n具体对应关系可在模拟中查看本装备天赋栏",
    "elite": "",
-   "itemId": "chess_item_6_03_e_a"
+   "itemId": "chess_item_6_03_e_a",
+   "sources": [
+    "缪尔赛思"
+   ]
   },
   {
    "name": "动能加速器",
@@ -11523,7 +15158,11 @@
    ],
    "normal": "每次攻击或治疗时攻击速度+2（最高60层）；若与“动能单手弩”同时持有则组合为“动能轰击弩”",
    "elite": "",
-   "itemId": "chess_item_6_07_e_a"
+   "itemId": "chess_item_6_07_e_a",
+   "fuse": {
+    "with": "动能单手弩",
+    "result": "动能轰击弩"
+   }
   },
   {
    "name": "汲取者之心",
@@ -11533,7 +15172,11 @@
    ],
    "normal": "攻击力+30%，攻击速度+30，每秒流失1%最大生命值（不会降至0）；若与“汲取者之喙”同时持有则组合为“汲取者之镰”",
    "elite": "",
-   "itemId": "chess_item_6_09_e_a"
+   "itemId": "chess_item_6_09_e_a",
+   "fuse": {
+    "with": "汲取者之喙",
+    "result": "汲取者之镰"
+   }
   },
   {
    "name": "终极维式重锤",
@@ -11543,7 +15186,11 @@
    ],
    "normal": "携带者获得当前场上所有维式重锤特殊效果，且每有一种带有特殊效果的维式重锤自身攻击力额外+20%",
    "elite": "",
-   "itemId": "chess_item_6_11_e_a"
+   "itemId": "chess_item_6_11_e_a",
+   "transformBond": "victoria",
+   "sources": [
+    "凯瑟琳"
+   ]
   },
   {
    "name": "不退者卫护系统",
@@ -11554,7 +15201,7 @@
     "攻击"
    ],
    "normal": "免疫晕眩、冻结等特殊状态，阻挡数+2，每阻挡一个单位自身生命上限和防御力提升20%；携带者开启技能时对自身周围范围内敌人产生一次诱导，持续3秒",
-   "elite": "",
+   "elite": "免疫晕眩、冻结等特殊状态，阻挡数+2，每阻挡一个单位自身生命上限和防御力提升20%；携带者开启技能时对自身周围范围内敌人产生一次诱导，持续3秒",
    "itemId": "chess_item_6_06_e_a"
   },
   {
@@ -11564,7 +15211,7 @@
     "攻击"
    ],
    "normal": "造成伤害时有30%概率使攻击力提升至130%；每次攻击后攻击速度+2（最高60层），攻击速度叠加达到上限后每次攻击时有30%概率对攻击范围内随机敌人造成自身攻击力100%的范围物理伤害",
-   "elite": "",
+   "elite": "造成伤害时有30%概率使攻击力提升至130%；每次攻击后攻击速度+2（最高60层），攻击速度叠加达到上限后每次攻击时有30%概率对攻击范围内随机敌人造成自身攻击力100%的范围物理伤害",
    "itemId": "chess_item_6_08_e_a"
   },
   {
@@ -11575,7 +15222,7 @@
     "生存"
    ],
    "normal": "攻击力+30%，攻击速度+30，每秒流失1%最大生命值（不会降至0），每次造成伤害时回复相当于造成伤害5%的生命值；携带者处于技能期间时上述效果翻倍且自身无法被治疗",
-   "elite": "",
+   "elite": "攻击力+30%，攻击速度+30，每秒流失1%最大生命值（不会降至0），每次造成伤害时回复相当于造成伤害5%的生命值；携带者处于技能期间时上述效果翻倍且自身无法被治疗",
    "itemId": "chess_item_6_10_e_a"
   },
   {
@@ -11585,7 +15232,7 @@
     "攻击"
    ],
    "normal": "携带者攻击范围内的敌人受到的晕眩、冻结、恐惧等异常状态影响时间提高100%，且对受这类异常状态影响的敌人造成伤害提升30%；携带者处于技能期间时，每次施加这类异常状态时有50%概率将其传递给附近另一名敌人",
-   "elite": "",
+   "elite": "携带者攻击范围内的敌人受到的晕眩、冻结、恐惧等异常状态影响时间提高100%，且对受这类异常状态影响的敌人造成伤害提升30%；携带者处于技能期间时，每次施加这类异常状态时有50%概率将其传递给附近另一名敌人",
    "itemId": "chess_item_6_05_e_a"
   },
   {
@@ -11596,7 +15243,7 @@
     "攻击"
    ],
    "normal": "生命上限+60%，每秒恢复8%最大生命值；攻击力+50%，造成伤害时额外造成攻击力30%真实伤害",
-   "elite": "",
+   "elite": "生命上限+60%，每秒恢复8%最大生命值；攻击力+50%，造成伤害时额外造成攻击力30%真实伤害",
    "itemId": "chess_item_6_12_e_a"
   }
  ],
@@ -11604,6 +15251,10 @@
   {
    "id": "enemy_9013_acstmk",
    "name": "假想敌：胄",
+   "routeRounds": [
+    14,
+    15
+   ],
    "abilities": [
     "随机选择目标发射射线造成法术伤害",
     "【灭顶之灾】选择攻击力最高的干员对其发射一枚<刺胄之弹>，<刺胄之弹>到达目标位置时爆炸使目标及周围8格单位晕眩较长时间且每秒受到物理伤害；<刺胄之弹>飞行时对其造成数次攻击可将其击破",
@@ -11613,11 +15264,193 @@
     "【旧日的剑与锤】在模拟中达成特定条件并进入隐秘核心回合时，<假想敌：胄>将获得<“斩胄之剑”>和<“破胄之锤”>以完全形态登场",
     "<“斩胄之剑”>和<“破胄之锤”>初始无敌；被击落时受到伤害以一定比例传递给<假想敌：胄>",
     "<“斩胄之剑”>和<“破胄之锤”>周期性飞向场上攻击力最低的一名干员并自爆，使目标及其周围8格的干员晕眩，每秒受到物理伤害，随后返回<假想敌：胄>身边；飞行途中失去无敌且受到一定次数伤害后会被击落；被击落后，视为地面单位且受到的伤害增加"
+   ],
+   "hidingCore": true,
+   "hp": [
+    {
+     "mode": "mode_single_funny",
+     "name": "极速模拟",
+     "group": "single",
+     "hp": 249638,
+     "coreHp": 413683
+    },
+    {
+     "mode": "mode_single_1",
+     "name": "规程等级1",
+     "group": "single",
+     "hp": 312048,
+     "coreHp": 517104
+    },
+    {
+     "mode": "mode_single_2",
+     "name": "规程等级2",
+     "group": "single",
+     "hp": 416064,
+     "coreHp": 689472
+    },
+    {
+     "mode": "mode_single_3",
+     "name": "规程等级3",
+     "group": "single",
+     "hp": 520080,
+     "coreHp": 861840
+    },
+    {
+     "mode": "mode_single_4",
+     "name": "规程等级4",
+     "group": "single",
+     "hp": 624096,
+     "coreHp": 1034208
+    },
+    {
+     "mode": "mode_single_5",
+     "name": "规程等级5",
+     "group": "single",
+     "hp": 728112,
+     "coreHp": 1206576
+    },
+    {
+     "mode": "mode_single_6",
+     "name": "规程等级6",
+     "group": "single",
+     "hp": 832128,
+     "coreHp": 1378944
+    },
+    {
+     "mode": "mode_single_7",
+     "name": "规程等级7",
+     "group": "single",
+     "hp": 936144,
+     "coreHp": 1551312
+    },
+    {
+     "mode": "mode_single_8",
+     "name": "规程等级8",
+     "group": "single",
+     "hp": 1040160,
+     "coreHp": 1723680
+    },
+    {
+     "mode": "mode_single_9",
+     "name": "规程等级9",
+     "group": "single",
+     "hp": 1300200,
+     "coreHp": 2154600
+    },
+    {
+     "mode": "mode_single_10",
+     "name": "规程等级10",
+     "group": "single",
+     "hp": 1560240,
+     "coreHp": 2585520
+    },
+    {
+     "mode": "mode_single_11",
+     "name": "规程等级11",
+     "group": "single",
+     "hp": 1820280,
+     "coreHp": 3016440
+    },
+    {
+     "mode": "mode_single_12",
+     "name": "规程等级12",
+     "group": "single",
+     "hp": 2080320,
+     "coreHp": 3447360
+    },
+    {
+     "mode": "mode_single_13",
+     "name": "规程等级13",
+     "group": "single",
+     "hp": 2340360,
+     "coreHp": 3878280
+    },
+    {
+     "mode": "mode_single_14",
+     "name": "规程等级14",
+     "group": "single",
+     "hp": 2600400,
+     "coreHp": 4309200
+    },
+    {
+     "mode": "mode_single_15",
+     "name": "规程等级15",
+     "group": "single",
+     "hp": 2889333,
+     "coreHp": 4788000
+    },
+    {
+     "mode": "mode_single_16",
+     "name": "规程等级16",
+     "group": "single",
+     "hp": 3178267,
+     "coreHp": 5266800
+    },
+    {
+     "mode": "mode_single_17",
+     "name": "规程等级17",
+     "group": "single",
+     "hp": 3467200,
+     "coreHp": 5745600
+    },
+    {
+     "mode": "mode_single_18",
+     "name": "规程等级18",
+     "group": "single",
+     "hp": 3756133,
+     "coreHp": 6224400
+    },
+    {
+     "mode": "mode_single_19",
+     "name": "规程等级19",
+     "group": "single",
+     "hp": 4045067,
+     "coreHp": 6703200
+    },
+    {
+     "mode": "mode_single_20",
+     "name": "规程等级20",
+     "group": "single",
+     "hp": 4334000,
+     "coreHp": 7182000
+    },
+    {
+     "mode": "mode_multi_funny",
+     "name": "标准模拟",
+     "group": "multi",
+     "hp": 312048,
+     "coreHp": 517104
+    },
+    {
+     "mode": "mode_multi_normal",
+     "name": "险境模拟",
+     "group": "multi",
+     "hp": 1040160,
+     "coreHp": 1723680
+    },
+    {
+     "mode": "mode_multi_hard",
+     "name": "绝境模拟",
+     "group": "multi",
+     "hp": 2600400,
+     "coreHp": 4309200
+    },
+    {
+     "mode": "mode_multi_abyss",
+     "name": "终极模拟",
+     "group": "multi",
+     "hp": 6501000,
+     "coreHp": 10773000
+    }
    ]
   },
   {
    "id": "enemy_9017_achunt",
    "name": "假想敌：铳",
+   "routeRounds": [
+    14,
+    15
+   ],
    "abilities": [
     "优先攻击防御力最高的单位",
     "攻击时附带侵蚀损伤",
@@ -11627,53 +15460,885 @@
     "【未尽的告解】在模拟中达成特定条件并进入隐秘核心回合时，场上出现<“碎铳之簧”>，同时<假想敌：铳>受到的物理与法术伤害大幅降低",
     "【盲信之誓】与场上所有<“碎铳之簧”>连结，<“碎铳之簧”>受到伤害时以一定比例传递给<假想敌：铳>，处于【盲信之誓】连结上的我方单位每秒受到物理伤害",
     "【末日布道】持续召唤场上所有<“碎铳之簧”>向自身移动，<“碎铳之簧”>移动速度大幅提升并免疫伤害，对经过的我方单位造成物理伤害"
+   ],
+   "hidingCore": true,
+   "hp": [
+    {
+     "mode": "mode_single_funny",
+     "name": "极速模拟",
+     "group": "single",
+     "hp": 116640,
+     "coreHp": 310003
+    },
+    {
+     "mode": "mode_single_1",
+     "name": "规程等级1",
+     "group": "single",
+     "hp": 145800,
+     "coreHp": 387504
+    },
+    {
+     "mode": "mode_single_2",
+     "name": "规程等级2",
+     "group": "single",
+     "hp": 194400,
+     "coreHp": 516672
+    },
+    {
+     "mode": "mode_single_3",
+     "name": "规程等级3",
+     "group": "single",
+     "hp": 243000,
+     "coreHp": 645840
+    },
+    {
+     "mode": "mode_single_4",
+     "name": "规程等级4",
+     "group": "single",
+     "hp": 291600,
+     "coreHp": 775008
+    },
+    {
+     "mode": "mode_single_5",
+     "name": "规程等级5",
+     "group": "single",
+     "hp": 340200,
+     "coreHp": 904176
+    },
+    {
+     "mode": "mode_single_6",
+     "name": "规程等级6",
+     "group": "single",
+     "hp": 388800,
+     "coreHp": 1033344
+    },
+    {
+     "mode": "mode_single_7",
+     "name": "规程等级7",
+     "group": "single",
+     "hp": 437400,
+     "coreHp": 1162512
+    },
+    {
+     "mode": "mode_single_8",
+     "name": "规程等级8",
+     "group": "single",
+     "hp": 486000,
+     "coreHp": 1291680
+    },
+    {
+     "mode": "mode_single_9",
+     "name": "规程等级9",
+     "group": "single",
+     "hp": 607500,
+     "coreHp": 1614600
+    },
+    {
+     "mode": "mode_single_10",
+     "name": "规程等级10",
+     "group": "single",
+     "hp": 729000,
+     "coreHp": 1937520
+    },
+    {
+     "mode": "mode_single_11",
+     "name": "规程等级11",
+     "group": "single",
+     "hp": 850500,
+     "coreHp": 2260440
+    },
+    {
+     "mode": "mode_single_12",
+     "name": "规程等级12",
+     "group": "single",
+     "hp": 972000,
+     "coreHp": 2583360
+    },
+    {
+     "mode": "mode_single_13",
+     "name": "规程等级13",
+     "group": "single",
+     "hp": 1093500,
+     "coreHp": 2906280
+    },
+    {
+     "mode": "mode_single_14",
+     "name": "规程等级14",
+     "group": "single",
+     "hp": 1215000,
+     "coreHp": 3229200
+    },
+    {
+     "mode": "mode_single_15",
+     "name": "规程等级15",
+     "group": "single",
+     "hp": 1350000,
+     "coreHp": 3588000
+    },
+    {
+     "mode": "mode_single_16",
+     "name": "规程等级16",
+     "group": "single",
+     "hp": 1485000,
+     "coreHp": 3946800
+    },
+    {
+     "mode": "mode_single_17",
+     "name": "规程等级17",
+     "group": "single",
+     "hp": 1620000,
+     "coreHp": 4305600
+    },
+    {
+     "mode": "mode_single_18",
+     "name": "规程等级18",
+     "group": "single",
+     "hp": 1755000,
+     "coreHp": 4664400
+    },
+    {
+     "mode": "mode_single_19",
+     "name": "规程等级19",
+     "group": "single",
+     "hp": 1890000,
+     "coreHp": 5023200
+    },
+    {
+     "mode": "mode_single_20",
+     "name": "规程等级20",
+     "group": "single",
+     "hp": 2025000,
+     "coreHp": 5382000
+    },
+    {
+     "mode": "mode_multi_funny",
+     "name": "标准模拟",
+     "group": "multi",
+     "hp": 145800,
+     "coreHp": 387504
+    },
+    {
+     "mode": "mode_multi_normal",
+     "name": "险境模拟",
+     "group": "multi",
+     "hp": 486000,
+     "coreHp": 1291680
+    },
+    {
+     "mode": "mode_multi_hard",
+     "name": "绝境模拟",
+     "group": "multi",
+     "hp": 1215000,
+     "coreHp": 3229200
+    },
+    {
+     "mode": "mode_multi_abyss",
+     "name": "终极模拟",
+     "group": "multi",
+     "hp": 3037500,
+     "coreHp": 8073000
+    }
    ]
   },
   {
    "id": "enemy_9021_acduml",
    "name": "假想敌：管",
+   "routeRounds": [
+    14,
+    15
+   ],
    "abilities": [
     "在场时持续召唤【暗色的喟叹】形态<“余音”>；生命值低于一定比例时，召唤间隔缩短",
     "优先攻击【暗色的喟叹】形态<“余音”>",
     "【裂管之奏】选择场上所有【暗色的喟叹】形态<“余音”>进行一次三连击，造成范围法术伤害和凋亡损伤",
     "隐秘核心",
     "在模拟中达成特定条件并进入隐秘核心回合时，<假想敌：弦>将与<假想敌：管>同时登场"
+   ],
+   "hidingCore": true,
+   "hp": [
+    {
+     "mode": "mode_single_funny",
+     "name": "极速模拟",
+     "group": "single",
+     "hp": 254016,
+     "coreHp": 540634
+    },
+    {
+     "mode": "mode_single_1",
+     "name": "规程等级1",
+     "group": "single",
+     "hp": 317520,
+     "coreHp": 675792
+    },
+    {
+     "mode": "mode_single_2",
+     "name": "规程等级2",
+     "group": "single",
+     "hp": 423360,
+     "coreHp": 901056
+    },
+    {
+     "mode": "mode_single_3",
+     "name": "规程等级3",
+     "group": "single",
+     "hp": 529200,
+     "coreHp": 1126320
+    },
+    {
+     "mode": "mode_single_4",
+     "name": "规程等级4",
+     "group": "single",
+     "hp": 635040,
+     "coreHp": 1351584
+    },
+    {
+     "mode": "mode_single_5",
+     "name": "规程等级5",
+     "group": "single",
+     "hp": 740880,
+     "coreHp": 1576848
+    },
+    {
+     "mode": "mode_single_6",
+     "name": "规程等级6",
+     "group": "single",
+     "hp": 846720,
+     "coreHp": 1802112
+    },
+    {
+     "mode": "mode_single_7",
+     "name": "规程等级7",
+     "group": "single",
+     "hp": 952560,
+     "coreHp": 2027376
+    },
+    {
+     "mode": "mode_single_8",
+     "name": "规程等级8",
+     "group": "single",
+     "hp": 1058400,
+     "coreHp": 2252640
+    },
+    {
+     "mode": "mode_single_9",
+     "name": "规程等级9",
+     "group": "single",
+     "hp": 1323000,
+     "coreHp": 2815800
+    },
+    {
+     "mode": "mode_single_10",
+     "name": "规程等级10",
+     "group": "single",
+     "hp": 1587600,
+     "coreHp": 3378960
+    },
+    {
+     "mode": "mode_single_11",
+     "name": "规程等级11",
+     "group": "single",
+     "hp": 1852200,
+     "coreHp": 3942120
+    },
+    {
+     "mode": "mode_single_12",
+     "name": "规程等级12",
+     "group": "single",
+     "hp": 2116800,
+     "coreHp": 4505280
+    },
+    {
+     "mode": "mode_single_13",
+     "name": "规程等级13",
+     "group": "single",
+     "hp": 2381400,
+     "coreHp": 5068440
+    },
+    {
+     "mode": "mode_single_14",
+     "name": "规程等级14",
+     "group": "single",
+     "hp": 2646000,
+     "coreHp": 5631600
+    },
+    {
+     "mode": "mode_single_15",
+     "name": "规程等级15",
+     "group": "single",
+     "hp": 2940000,
+     "coreHp": 6257333
+    },
+    {
+     "mode": "mode_single_16",
+     "name": "规程等级16",
+     "group": "single",
+     "hp": 3234000,
+     "coreHp": 6883067
+    },
+    {
+     "mode": "mode_single_17",
+     "name": "规程等级17",
+     "group": "single",
+     "hp": 3528000,
+     "coreHp": 7508800
+    },
+    {
+     "mode": "mode_single_18",
+     "name": "规程等级18",
+     "group": "single",
+     "hp": 3822000,
+     "coreHp": 8134533
+    },
+    {
+     "mode": "mode_single_19",
+     "name": "规程等级19",
+     "group": "single",
+     "hp": 4116000,
+     "coreHp": 8760267
+    },
+    {
+     "mode": "mode_single_20",
+     "name": "规程等级20",
+     "group": "single",
+     "hp": 4410000,
+     "coreHp": 9386000
+    },
+    {
+     "mode": "mode_multi_funny",
+     "name": "标准模拟",
+     "group": "multi",
+     "hp": 317520,
+     "coreHp": 675792
+    },
+    {
+     "mode": "mode_multi_normal",
+     "name": "险境模拟",
+     "group": "multi",
+     "hp": 1058400,
+     "coreHp": 2252640
+    },
+    {
+     "mode": "mode_multi_hard",
+     "name": "绝境模拟",
+     "group": "multi",
+     "hp": 2646000,
+     "coreHp": 5631600
+    },
+    {
+     "mode": "mode_multi_abyss",
+     "name": "终极模拟",
+     "group": "multi",
+     "hp": 6615000,
+     "coreHp": 14079000
+    }
    ]
   },
   {
    "id": "enemy_1521_dslily",
    "name": "盐风主教昆图斯",
+   "routeRounds": [
+    14
+   ],
    "abilities": [
     "同时攻击防御最高的两个单位",
     "【大潮】对所有我方单位造成法术和神经损伤",
     "【崩坍】对若干我方单位造成物理伤害",
     "【断裂生殖】召唤子代缠绕我方单位使其晕眩",
     "【物种爆发】战斗经过较长时间后扣除所有目标生命"
+   ],
+   "hidingCore": false,
+   "hp": [
+    {
+     "mode": "mode_single_funny",
+     "name": "极速模拟",
+     "group": "single",
+     "hp": 251712
+    },
+    {
+     "mode": "mode_single_1",
+     "name": "规程等级1",
+     "group": "single",
+     "hp": 314640
+    },
+    {
+     "mode": "mode_single_2",
+     "name": "规程等级2",
+     "group": "single",
+     "hp": 419520
+    },
+    {
+     "mode": "mode_single_3",
+     "name": "规程等级3",
+     "group": "single",
+     "hp": 524400
+    },
+    {
+     "mode": "mode_single_4",
+     "name": "规程等级4",
+     "group": "single",
+     "hp": 629280
+    },
+    {
+     "mode": "mode_single_5",
+     "name": "规程等级5",
+     "group": "single",
+     "hp": 734160
+    },
+    {
+     "mode": "mode_single_6",
+     "name": "规程等级6",
+     "group": "single",
+     "hp": 839040
+    },
+    {
+     "mode": "mode_single_7",
+     "name": "规程等级7",
+     "group": "single",
+     "hp": 943920
+    },
+    {
+     "mode": "mode_single_8",
+     "name": "规程等级8",
+     "group": "single",
+     "hp": 1048800
+    },
+    {
+     "mode": "mode_single_9",
+     "name": "规程等级9",
+     "group": "single",
+     "hp": 1311000
+    },
+    {
+     "mode": "mode_single_10",
+     "name": "规程等级10",
+     "group": "single",
+     "hp": 1573200
+    },
+    {
+     "mode": "mode_single_11",
+     "name": "规程等级11",
+     "group": "single",
+     "hp": 1835400
+    },
+    {
+     "mode": "mode_single_12",
+     "name": "规程等级12",
+     "group": "single",
+     "hp": 2097600
+    },
+    {
+     "mode": "mode_single_13",
+     "name": "规程等级13",
+     "group": "single",
+     "hp": 2359800
+    },
+    {
+     "mode": "mode_single_14",
+     "name": "规程等级14",
+     "group": "single",
+     "hp": 2622000
+    },
+    {
+     "mode": "mode_single_15",
+     "name": "规程等级15",
+     "group": "single",
+     "hp": 2913333
+    },
+    {
+     "mode": "mode_single_16",
+     "name": "规程等级16",
+     "group": "single",
+     "hp": 3204667
+    },
+    {
+     "mode": "mode_single_17",
+     "name": "规程等级17",
+     "group": "single",
+     "hp": 3496000
+    },
+    {
+     "mode": "mode_single_18",
+     "name": "规程等级18",
+     "group": "single",
+     "hp": 3787333
+    },
+    {
+     "mode": "mode_single_19",
+     "name": "规程等级19",
+     "group": "single",
+     "hp": 4078667
+    },
+    {
+     "mode": "mode_single_20",
+     "name": "规程等级20",
+     "group": "single",
+     "hp": 4370000
+    },
+    {
+     "mode": "mode_multi_funny",
+     "name": "标准模拟",
+     "group": "multi",
+     "hp": 314640
+    },
+    {
+     "mode": "mode_multi_normal",
+     "name": "险境模拟",
+     "group": "multi",
+     "hp": 1048800
+    },
+    {
+     "mode": "mode_multi_hard",
+     "name": "绝境模拟",
+     "group": "multi",
+     "hp": 2622000
+    },
+    {
+     "mode": "mode_multi_abyss",
+     "name": "终极模拟",
+     "group": "multi",
+     "hp": 6555000
+    }
    ]
   },
   {
    "id": "enemy_9032_aclionk",
    "name": "阿利斯泰尔，帝国余晖",
+   "routeRounds": [
+    14
+   ],
    "abilities": [
     "生命值降至一半及以下时，防御力及法术抗性提升，【莫非王土】每次活化两件装备",
     "【斥退】战斗经过较长时间后，对全场我方单位造成法术溅射伤害, 并扣除所有目标生命",
     "【王权号令】锁定一个我方单位及其周围四格，对范围内目标造成一次高额物理伤害并在此范围内的地块上生成随机装备",
     "【莫非王土】场上存在装备时，使一件装备活化，不同的装备将产生不同效果。"
+   ],
+   "hidingCore": false,
+   "hp": [
+    {
+     "mode": "mode_single_funny",
+     "name": "极速模拟",
+     "group": "single",
+     "hp": 223776
+    },
+    {
+     "mode": "mode_single_1",
+     "name": "规程等级1",
+     "group": "single",
+     "hp": 279720
+    },
+    {
+     "mode": "mode_single_2",
+     "name": "规程等级2",
+     "group": "single",
+     "hp": 372960
+    },
+    {
+     "mode": "mode_single_3",
+     "name": "规程等级3",
+     "group": "single",
+     "hp": 466200
+    },
+    {
+     "mode": "mode_single_4",
+     "name": "规程等级4",
+     "group": "single",
+     "hp": 559440
+    },
+    {
+     "mode": "mode_single_5",
+     "name": "规程等级5",
+     "group": "single",
+     "hp": 652680
+    },
+    {
+     "mode": "mode_single_6",
+     "name": "规程等级6",
+     "group": "single",
+     "hp": 745920
+    },
+    {
+     "mode": "mode_single_7",
+     "name": "规程等级7",
+     "group": "single",
+     "hp": 839160
+    },
+    {
+     "mode": "mode_single_8",
+     "name": "规程等级8",
+     "group": "single",
+     "hp": 932400
+    },
+    {
+     "mode": "mode_single_9",
+     "name": "规程等级9",
+     "group": "single",
+     "hp": 1165500
+    },
+    {
+     "mode": "mode_single_10",
+     "name": "规程等级10",
+     "group": "single",
+     "hp": 1398600
+    },
+    {
+     "mode": "mode_single_11",
+     "name": "规程等级11",
+     "group": "single",
+     "hp": 1631700
+    },
+    {
+     "mode": "mode_single_12",
+     "name": "规程等级12",
+     "group": "single",
+     "hp": 1864800
+    },
+    {
+     "mode": "mode_single_13",
+     "name": "规程等级13",
+     "group": "single",
+     "hp": 2097900
+    },
+    {
+     "mode": "mode_single_14",
+     "name": "规程等级14",
+     "group": "single",
+     "hp": 2331000
+    },
+    {
+     "mode": "mode_single_15",
+     "name": "规程等级15",
+     "group": "single",
+     "hp": 2590000
+    },
+    {
+     "mode": "mode_single_16",
+     "name": "规程等级16",
+     "group": "single",
+     "hp": 2849000
+    },
+    {
+     "mode": "mode_single_17",
+     "name": "规程等级17",
+     "group": "single",
+     "hp": 3108000
+    },
+    {
+     "mode": "mode_single_18",
+     "name": "规程等级18",
+     "group": "single",
+     "hp": 3367000
+    },
+    {
+     "mode": "mode_single_19",
+     "name": "规程等级19",
+     "group": "single",
+     "hp": 3626000
+    },
+    {
+     "mode": "mode_single_20",
+     "name": "规程等级20",
+     "group": "single",
+     "hp": 3885000
+    },
+    {
+     "mode": "mode_multi_funny",
+     "name": "标准模拟",
+     "group": "multi",
+     "hp": 279720
+    },
+    {
+     "mode": "mode_multi_normal",
+     "name": "险境模拟",
+     "group": "multi",
+     "hp": 932400
+    },
+    {
+     "mode": "mode_multi_hard",
+     "name": "绝境模拟",
+     "group": "multi",
+     "hp": 2331000
+    },
+    {
+     "mode": "mode_multi_abyss",
+     "name": "终极模拟",
+     "group": "multi",
+     "hp": 5827500
+    }
    ]
   },
   {
    "id": "enemy_9033_acdeer",
    "name": "“萨米的意志”",
+   "routeRounds": [
+    14
+   ],
    "abilities": [
     "【冰凌】攻击时对整列的我方单位造成物理伤害",
     "【自然涌动】使一名我方单位晕眩并持续受到法术伤害",
     "生命值低于一半时，受到的物理和法术伤害降低，【冰凌】和【自然涌动】额外选择一个目标",
     "战斗经过较长时间后，对全场我方单位造成法术伤害，并扣除30目标生命"
+   ],
+   "hidingCore": false,
+   "hp": [
+    {
+     "mode": "mode_single_funny",
+     "name": "极速模拟",
+     "group": "single",
+     "hp": 255974
+    },
+    {
+     "mode": "mode_single_1",
+     "name": "规程等级1",
+     "group": "single",
+     "hp": 319968
+    },
+    {
+     "mode": "mode_single_2",
+     "name": "规程等级2",
+     "group": "single",
+     "hp": 426624
+    },
+    {
+     "mode": "mode_single_3",
+     "name": "规程等级3",
+     "group": "single",
+     "hp": 533280
+    },
+    {
+     "mode": "mode_single_4",
+     "name": "规程等级4",
+     "group": "single",
+     "hp": 639936
+    },
+    {
+     "mode": "mode_single_5",
+     "name": "规程等级5",
+     "group": "single",
+     "hp": 746592
+    },
+    {
+     "mode": "mode_single_6",
+     "name": "规程等级6",
+     "group": "single",
+     "hp": 853248
+    },
+    {
+     "mode": "mode_single_7",
+     "name": "规程等级7",
+     "group": "single",
+     "hp": 959904
+    },
+    {
+     "mode": "mode_single_8",
+     "name": "规程等级8",
+     "group": "single",
+     "hp": 1066560
+    },
+    {
+     "mode": "mode_single_9",
+     "name": "规程等级9",
+     "group": "single",
+     "hp": 1333200
+    },
+    {
+     "mode": "mode_single_10",
+     "name": "规程等级10",
+     "group": "single",
+     "hp": 1599840
+    },
+    {
+     "mode": "mode_single_11",
+     "name": "规程等级11",
+     "group": "single",
+     "hp": 1866480
+    },
+    {
+     "mode": "mode_single_12",
+     "name": "规程等级12",
+     "group": "single",
+     "hp": 2133120
+    },
+    {
+     "mode": "mode_single_13",
+     "name": "规程等级13",
+     "group": "single",
+     "hp": 2399760
+    },
+    {
+     "mode": "mode_single_14",
+     "name": "规程等级14",
+     "group": "single",
+     "hp": 2666400
+    },
+    {
+     "mode": "mode_single_15",
+     "name": "规程等级15",
+     "group": "single",
+     "hp": 2962667
+    },
+    {
+     "mode": "mode_single_16",
+     "name": "规程等级16",
+     "group": "single",
+     "hp": 3258933
+    },
+    {
+     "mode": "mode_single_17",
+     "name": "规程等级17",
+     "group": "single",
+     "hp": 3555200
+    },
+    {
+     "mode": "mode_single_18",
+     "name": "规程等级18",
+     "group": "single",
+     "hp": 3851467
+    },
+    {
+     "mode": "mode_single_19",
+     "name": "规程等级19",
+     "group": "single",
+     "hp": 4147733
+    },
+    {
+     "mode": "mode_single_20",
+     "name": "规程等级20",
+     "group": "single",
+     "hp": 4444000
+    },
+    {
+     "mode": "mode_multi_funny",
+     "name": "标准模拟",
+     "group": "multi",
+     "hp": 319968
+    },
+    {
+     "mode": "mode_multi_normal",
+     "name": "险境模拟",
+     "group": "multi",
+     "hp": 1066560
+    },
+    {
+     "mode": "mode_multi_hard",
+     "name": "绝境模拟",
+     "group": "multi",
+     "hp": 2666400
+    },
+    {
+     "mode": "mode_multi_abyss",
+     "name": "终极模拟",
+     "group": "multi",
+     "hp": 6666000
+    }
    ]
   },
   {
    "id": "enemy_9029_acfnc",
    "name": "假想敌：械",
+   "routeRounds": [
+    14,
+    15
+   ],
    "abilities": [
     "攻击命中时，在目标位置或周围可通行地块召唤<量变之械>",
     "生命值低于50%时，召唤<冲击之械>；受到来自<冲击之械>方向的伤害降低",
@@ -11682,11 +16347,193 @@
     "在模拟中达成特定条件并进入隐秘核心回合时，<假想敌：械>将获得强化，攻击会在多个目标间跳跃，每次跳跃伤害降低；登场时召唤<冲击之械>",
     "【威光冲击】使<冲击之械>向两侧飞出并在经过数个我方单位或到达最远处时砸下，造成大量物理伤害；两个<冲击之械>之间的我方单位攻击速度大幅降低；<冲击之械>受到伤害时缓慢反向移动，若撞击<假想敌：械>，则销毁场上所有<冲击之械>",
     "【衰颓与复兴】销毁并重新召唤<冲击之械>"
+   ],
+   "hidingCore": true,
+   "hp": [
+    {
+     "mode": "mode_single_funny",
+     "name": "极速模拟",
+     "group": "single",
+     "hp": 153216,
+     "coreHp": 316008
+    },
+    {
+     "mode": "mode_single_1",
+     "name": "规程等级1",
+     "group": "single",
+     "hp": 191520,
+     "coreHp": 395010
+    },
+    {
+     "mode": "mode_single_2",
+     "name": "规程等级2",
+     "group": "single",
+     "hp": 255360,
+     "coreHp": 526680
+    },
+    {
+     "mode": "mode_single_3",
+     "name": "规程等级3",
+     "group": "single",
+     "hp": 319200,
+     "coreHp": 658350
+    },
+    {
+     "mode": "mode_single_4",
+     "name": "规程等级4",
+     "group": "single",
+     "hp": 383040,
+     "coreHp": 790020
+    },
+    {
+     "mode": "mode_single_5",
+     "name": "规程等级5",
+     "group": "single",
+     "hp": 446880,
+     "coreHp": 921690
+    },
+    {
+     "mode": "mode_single_6",
+     "name": "规程等级6",
+     "group": "single",
+     "hp": 510720,
+     "coreHp": 1053360
+    },
+    {
+     "mode": "mode_single_7",
+     "name": "规程等级7",
+     "group": "single",
+     "hp": 574560,
+     "coreHp": 1185030
+    },
+    {
+     "mode": "mode_single_8",
+     "name": "规程等级8",
+     "group": "single",
+     "hp": 638400,
+     "coreHp": 1316700
+    },
+    {
+     "mode": "mode_single_9",
+     "name": "规程等级9",
+     "group": "single",
+     "hp": 798000,
+     "coreHp": 1645875
+    },
+    {
+     "mode": "mode_single_10",
+     "name": "规程等级10",
+     "group": "single",
+     "hp": 957600,
+     "coreHp": 1975050
+    },
+    {
+     "mode": "mode_single_11",
+     "name": "规程等级11",
+     "group": "single",
+     "hp": 1117200,
+     "coreHp": 2304225
+    },
+    {
+     "mode": "mode_single_12",
+     "name": "规程等级12",
+     "group": "single",
+     "hp": 1276800,
+     "coreHp": 2633400
+    },
+    {
+     "mode": "mode_single_13",
+     "name": "规程等级13",
+     "group": "single",
+     "hp": 1436400,
+     "coreHp": 2962575
+    },
+    {
+     "mode": "mode_single_14",
+     "name": "规程等级14",
+     "group": "single",
+     "hp": 1596000,
+     "coreHp": 3291750
+    },
+    {
+     "mode": "mode_single_15",
+     "name": "规程等级15",
+     "group": "single",
+     "hp": 1773333,
+     "coreHp": 3657500
+    },
+    {
+     "mode": "mode_single_16",
+     "name": "规程等级16",
+     "group": "single",
+     "hp": 1950667,
+     "coreHp": 4023250
+    },
+    {
+     "mode": "mode_single_17",
+     "name": "规程等级17",
+     "group": "single",
+     "hp": 2128000,
+     "coreHp": 4389000
+    },
+    {
+     "mode": "mode_single_18",
+     "name": "规程等级18",
+     "group": "single",
+     "hp": 2305333,
+     "coreHp": 4754750
+    },
+    {
+     "mode": "mode_single_19",
+     "name": "规程等级19",
+     "group": "single",
+     "hp": 2482667,
+     "coreHp": 5120500
+    },
+    {
+     "mode": "mode_single_20",
+     "name": "规程等级20",
+     "group": "single",
+     "hp": 2660000,
+     "coreHp": 5486250
+    },
+    {
+     "mode": "mode_multi_funny",
+     "name": "标准模拟",
+     "group": "multi",
+     "hp": 191520,
+     "coreHp": 395010
+    },
+    {
+     "mode": "mode_multi_normal",
+     "name": "险境模拟",
+     "group": "multi",
+     "hp": 638400,
+     "coreHp": 1316700
+    },
+    {
+     "mode": "mode_multi_hard",
+     "name": "绝境模拟",
+     "group": "multi",
+     "hp": 1596000,
+     "coreHp": 3291750
+    },
+    {
+     "mode": "mode_multi_abyss",
+     "name": "终极模拟",
+     "group": "multi",
+     "hp": 3990000,
+     "coreHp": 8229375
+    }
    ]
   },
   {
    "id": "enemy_9035_acspider",
    "name": "假想敌：茧",
+   "routeRounds": [
+    14,
+    15
+   ],
    "abilities": [
     "对每个场地上当前生命值最高的3个我方单位造成远程物理伤害",
     "每损失一定生命值时，进入伪装状态并获得物理和法术闪避",
@@ -11694,11 +16541,193 @@
     "隐秘核心",
     "在模拟中达成特定条件并进入隐秘核心回合时，<假想敌：茧>将获得强化，普通攻击附加中毒并额外选择每个场地一名我方单位，【淤困捕食】目标数增加",
     "【悲惨之雨】释放酸雨覆盖一片场地，使场地上所有我方单位攻击速度下降并持续受到真实伤害"
+   ],
+   "hidingCore": true,
+   "hp": [
+    {
+     "mode": "mode_single_funny",
+     "name": "极速模拟",
+     "group": "single",
+     "hp": 239040,
+     "coreHp": 408758
+    },
+    {
+     "mode": "mode_single_1",
+     "name": "规程等级1",
+     "group": "single",
+     "hp": 298800,
+     "coreHp": 510948
+    },
+    {
+     "mode": "mode_single_2",
+     "name": "规程等级2",
+     "group": "single",
+     "hp": 398400,
+     "coreHp": 681264
+    },
+    {
+     "mode": "mode_single_3",
+     "name": "规程等级3",
+     "group": "single",
+     "hp": 498000,
+     "coreHp": 851580
+    },
+    {
+     "mode": "mode_single_4",
+     "name": "规程等级4",
+     "group": "single",
+     "hp": 597600,
+     "coreHp": 1021896
+    },
+    {
+     "mode": "mode_single_5",
+     "name": "规程等级5",
+     "group": "single",
+     "hp": 697200,
+     "coreHp": 1192212
+    },
+    {
+     "mode": "mode_single_6",
+     "name": "规程等级6",
+     "group": "single",
+     "hp": 796800,
+     "coreHp": 1362528
+    },
+    {
+     "mode": "mode_single_7",
+     "name": "规程等级7",
+     "group": "single",
+     "hp": 896400,
+     "coreHp": 1532844
+    },
+    {
+     "mode": "mode_single_8",
+     "name": "规程等级8",
+     "group": "single",
+     "hp": 996000,
+     "coreHp": 1703160
+    },
+    {
+     "mode": "mode_single_9",
+     "name": "规程等级9",
+     "group": "single",
+     "hp": 1245000,
+     "coreHp": 2128950
+    },
+    {
+     "mode": "mode_single_10",
+     "name": "规程等级10",
+     "group": "single",
+     "hp": 1494000,
+     "coreHp": 2554740
+    },
+    {
+     "mode": "mode_single_11",
+     "name": "规程等级11",
+     "group": "single",
+     "hp": 1743000,
+     "coreHp": 2980530
+    },
+    {
+     "mode": "mode_single_12",
+     "name": "规程等级12",
+     "group": "single",
+     "hp": 1992000,
+     "coreHp": 3406320
+    },
+    {
+     "mode": "mode_single_13",
+     "name": "规程等级13",
+     "group": "single",
+     "hp": 2241000,
+     "coreHp": 3832110
+    },
+    {
+     "mode": "mode_single_14",
+     "name": "规程等级14",
+     "group": "single",
+     "hp": 2490000,
+     "coreHp": 4257900
+    },
+    {
+     "mode": "mode_single_15",
+     "name": "规程等级15",
+     "group": "single",
+     "hp": 2766667,
+     "coreHp": 4731000
+    },
+    {
+     "mode": "mode_single_16",
+     "name": "规程等级16",
+     "group": "single",
+     "hp": 3043333,
+     "coreHp": 5204100
+    },
+    {
+     "mode": "mode_single_17",
+     "name": "规程等级17",
+     "group": "single",
+     "hp": 3320000,
+     "coreHp": 5677200
+    },
+    {
+     "mode": "mode_single_18",
+     "name": "规程等级18",
+     "group": "single",
+     "hp": 3596667,
+     "coreHp": 6150300
+    },
+    {
+     "mode": "mode_single_19",
+     "name": "规程等级19",
+     "group": "single",
+     "hp": 3873333,
+     "coreHp": 6623400
+    },
+    {
+     "mode": "mode_single_20",
+     "name": "规程等级20",
+     "group": "single",
+     "hp": 4150000,
+     "coreHp": 7096500
+    },
+    {
+     "mode": "mode_multi_funny",
+     "name": "标准模拟",
+     "group": "multi",
+     "hp": 298800,
+     "coreHp": 510948
+    },
+    {
+     "mode": "mode_multi_normal",
+     "name": "险境模拟",
+     "group": "multi",
+     "hp": 996000,
+     "coreHp": 1703160
+    },
+    {
+     "mode": "mode_multi_hard",
+     "name": "绝境模拟",
+     "group": "multi",
+     "hp": 2490000,
+     "coreHp": 4257900
+    },
+    {
+     "mode": "mode_multi_abyss",
+     "name": "终极模拟",
+     "group": "multi",
+     "hp": 6225000,
+     "coreHp": 10644750
+    }
    ]
   },
   {
    "id": "enemy_9037_aceel",
    "name": "假想敌：鳍",
+   "routeRounds": [
+    14,
+    15
+   ],
    "abilities": [
     "攻击附带神经损伤",
     "未被阻挡时获得特殊护盾，使自身受到的物理与法术伤害降低；被阻挡时消耗特殊护盾，并使下次攻击造成的伤害提升",
@@ -11707,16 +16736,350 @@
     "在模拟中达成特定条件并进入隐秘核心回合时，<假想敌：鳍>将获得强化，攻击会在多个我方单位间跳跃，每次跳跃伤害降低",
     "连续攻击同一目标时提升该次攻击造成的伤害，并增加跳跃次数",
     "在场时变为雷暴天气，周期性雷击站位密集的我方单位"
+   ],
+   "hidingCore": true,
+   "hp": [
+    {
+     "mode": "mode_single_funny",
+     "name": "极速模拟",
+     "group": "single",
+     "hp": 133056,
+     "coreHp": 314760
+    },
+    {
+     "mode": "mode_single_1",
+     "name": "规程等级1",
+     "group": "single",
+     "hp": 166320,
+     "coreHp": 393450
+    },
+    {
+     "mode": "mode_single_2",
+     "name": "规程等级2",
+     "group": "single",
+     "hp": 221760,
+     "coreHp": 524600
+    },
+    {
+     "mode": "mode_single_3",
+     "name": "规程等级3",
+     "group": "single",
+     "hp": 277200,
+     "coreHp": 655750
+    },
+    {
+     "mode": "mode_single_4",
+     "name": "规程等级4",
+     "group": "single",
+     "hp": 332640,
+     "coreHp": 786900
+    },
+    {
+     "mode": "mode_single_5",
+     "name": "规程等级5",
+     "group": "single",
+     "hp": 388080,
+     "coreHp": 918050
+    },
+    {
+     "mode": "mode_single_6",
+     "name": "规程等级6",
+     "group": "single",
+     "hp": 443520,
+     "coreHp": 1049200
+    },
+    {
+     "mode": "mode_single_7",
+     "name": "规程等级7",
+     "group": "single",
+     "hp": 498960,
+     "coreHp": 1180350
+    },
+    {
+     "mode": "mode_single_8",
+     "name": "规程等级8",
+     "group": "single",
+     "hp": 554400,
+     "coreHp": 1311500
+    },
+    {
+     "mode": "mode_single_9",
+     "name": "规程等级9",
+     "group": "single",
+     "hp": 693000,
+     "coreHp": 1639375
+    },
+    {
+     "mode": "mode_single_10",
+     "name": "规程等级10",
+     "group": "single",
+     "hp": 831600,
+     "coreHp": 1967250
+    },
+    {
+     "mode": "mode_single_11",
+     "name": "规程等级11",
+     "group": "single",
+     "hp": 970200,
+     "coreHp": 2295125
+    },
+    {
+     "mode": "mode_single_12",
+     "name": "规程等级12",
+     "group": "single",
+     "hp": 1108800,
+     "coreHp": 2623000
+    },
+    {
+     "mode": "mode_single_13",
+     "name": "规程等级13",
+     "group": "single",
+     "hp": 1247400,
+     "coreHp": 2950875
+    },
+    {
+     "mode": "mode_single_14",
+     "name": "规程等级14",
+     "group": "single",
+     "hp": 1386000,
+     "coreHp": 3278750
+    },
+    {
+     "mode": "mode_single_15",
+     "name": "规程等级15",
+     "group": "single",
+     "hp": 1540000,
+     "coreHp": 3643056
+    },
+    {
+     "mode": "mode_single_16",
+     "name": "规程等级16",
+     "group": "single",
+     "hp": 1694000,
+     "coreHp": 4007361
+    },
+    {
+     "mode": "mode_single_17",
+     "name": "规程等级17",
+     "group": "single",
+     "hp": 1848000,
+     "coreHp": 4371667
+    },
+    {
+     "mode": "mode_single_18",
+     "name": "规程等级18",
+     "group": "single",
+     "hp": 2002000,
+     "coreHp": 4735972
+    },
+    {
+     "mode": "mode_single_19",
+     "name": "规程等级19",
+     "group": "single",
+     "hp": 2156000,
+     "coreHp": 5100278
+    },
+    {
+     "mode": "mode_single_20",
+     "name": "规程等级20",
+     "group": "single",
+     "hp": 2310000,
+     "coreHp": 5464583
+    },
+    {
+     "mode": "mode_multi_funny",
+     "name": "标准模拟",
+     "group": "multi",
+     "hp": 166320,
+     "coreHp": 393450
+    },
+    {
+     "mode": "mode_multi_normal",
+     "name": "险境模拟",
+     "group": "multi",
+     "hp": 554400,
+     "coreHp": 1311500
+    },
+    {
+     "mode": "mode_multi_hard",
+     "name": "绝境模拟",
+     "group": "multi",
+     "hp": 1386000,
+     "coreHp": 3278750
+    },
+    {
+     "mode": "mode_multi_abyss",
+     "name": "终极模拟",
+     "group": "multi",
+     "hp": 3465000,
+     "coreHp": 8196875
+    }
    ]
   },
   {
    "id": "enemy_2124_dyjsfg",
    "name": "矩兽",
+   "routeRounds": [
+    14
+   ],
    "abilities": [
     "【明力】晕眩、寒冷、冻结等异常状态的持续时间大幅降低，受到的物理与法术伤害大幅降低，被阻挡或停止移动时伤害降低效果减少",
     "【尚同】持续对周围造成物理伤害，每次被阻挡时对周围额外造成一次高额物理伤害",
     "【非命】生命值首次低于50%时，自身占用阻挡数、攻击力与移动速度提升",
     "【兼爱】自身被击倒或退场时，使场上除<后兽>以外的所有敌人退场，对场上所有友方单位造成一次无视隐匿的高额物理伤害"
+   ],
+   "hidingCore": false,
+   "hp": [
+    {
+     "mode": "mode_single_funny",
+     "name": "极速模拟",
+     "group": "single",
+     "hp": 95472
+    },
+    {
+     "mode": "mode_single_1",
+     "name": "规程等级1",
+     "group": "single",
+     "hp": 119340
+    },
+    {
+     "mode": "mode_single_2",
+     "name": "规程等级2",
+     "group": "single",
+     "hp": 159120
+    },
+    {
+     "mode": "mode_single_3",
+     "name": "规程等级3",
+     "group": "single",
+     "hp": 198900
+    },
+    {
+     "mode": "mode_single_4",
+     "name": "规程等级4",
+     "group": "single",
+     "hp": 238680
+    },
+    {
+     "mode": "mode_single_5",
+     "name": "规程等级5",
+     "group": "single",
+     "hp": 278460
+    },
+    {
+     "mode": "mode_single_6",
+     "name": "规程等级6",
+     "group": "single",
+     "hp": 318240
+    },
+    {
+     "mode": "mode_single_7",
+     "name": "规程等级7",
+     "group": "single",
+     "hp": 358020
+    },
+    {
+     "mode": "mode_single_8",
+     "name": "规程等级8",
+     "group": "single",
+     "hp": 397800
+    },
+    {
+     "mode": "mode_single_9",
+     "name": "规程等级9",
+     "group": "single",
+     "hp": 497250
+    },
+    {
+     "mode": "mode_single_10",
+     "name": "规程等级10",
+     "group": "single",
+     "hp": 596700
+    },
+    {
+     "mode": "mode_single_11",
+     "name": "规程等级11",
+     "group": "single",
+     "hp": 696150
+    },
+    {
+     "mode": "mode_single_12",
+     "name": "规程等级12",
+     "group": "single",
+     "hp": 795600
+    },
+    {
+     "mode": "mode_single_13",
+     "name": "规程等级13",
+     "group": "single",
+     "hp": 895050
+    },
+    {
+     "mode": "mode_single_14",
+     "name": "规程等级14",
+     "group": "single",
+     "hp": 994500
+    },
+    {
+     "mode": "mode_single_15",
+     "name": "规程等级15",
+     "group": "single",
+     "hp": 1105000
+    },
+    {
+     "mode": "mode_single_16",
+     "name": "规程等级16",
+     "group": "single",
+     "hp": 1215500
+    },
+    {
+     "mode": "mode_single_17",
+     "name": "规程等级17",
+     "group": "single",
+     "hp": 1326000
+    },
+    {
+     "mode": "mode_single_18",
+     "name": "规程等级18",
+     "group": "single",
+     "hp": 1436500
+    },
+    {
+     "mode": "mode_single_19",
+     "name": "规程等级19",
+     "group": "single",
+     "hp": 1547000
+    },
+    {
+     "mode": "mode_single_20",
+     "name": "规程等级20",
+     "group": "single",
+     "hp": 1657500
+    },
+    {
+     "mode": "mode_multi_funny",
+     "name": "标准模拟",
+     "group": "multi",
+     "hp": 119340
+    },
+    {
+     "mode": "mode_multi_normal",
+     "name": "险境模拟",
+     "group": "multi",
+     "hp": 397800
+    },
+    {
+     "mode": "mode_multi_hard",
+     "name": "绝境模拟",
+     "group": "multi",
+     "hp": 994500
+    },
+    {
+     "mode": "mode_multi_abyss",
+     "name": "终极模拟",
+     "group": "multi",
+     "hp": 2486250
+    }
    ]
   }
  ],
@@ -12140,11 +17503,6 @@
      "id": "enemy_1191_krgrg",
      "name": "冰原卫法者",
      "weight": 10
-    },
-    {
-     "id": "enemy_1431_lrmzrd",
-     "name": "注能魂灵法骸",
-     "weight": 10
     }
    ],
    "secondHalf": [
@@ -12179,14 +17537,19 @@
      "weight": 10
     },
     {
-     "id": "enemy_1431_lrmzrd_2",
-     "name": "粹影魂灵法骸",
+     "id": "enemy_1431_lrmzrd",
+     "name": "注能魂灵法骸",
      "weight": 10
     },
     {
      "id": "enemy_9040_accrit",
      "name": "假想敌：丛生",
      "weight": 10
+    },
+    {
+     "id": "enemy_1431_lrmzrd_2",
+     "name": "粹影魂灵法骸",
+     "weight": 0
     }
    ]
   },
@@ -12242,11 +17605,6 @@
      "weight": 10
     },
     {
-     "id": "enemy_1104_lfkght_3",
-     "name": "“左手”泰特斯·白杨",
-     "weight": 10
-    },
-    {
      "id": "enemy_1133_harchn_2",
      "name": "变异巨岩蛛α",
      "weight": 10
@@ -12255,6 +17613,11 @@
      "id": "enemy_9030_acpara",
      "name": "萨卡兹子裔寄生者",
      "weight": 10
+    },
+    {
+     "id": "enemy_1104_lfkght_3",
+     "name": "“左手”泰特斯·白杨",
+     "weight": 0
     }
    ]
   }
@@ -12588,7 +17951,7 @@
    "id": "band_kjerag2",
    "name": "不融信念",
    "initiator": "耶拉",
-   "description": "被动效果：在第4、7、10、13回合进入休整期时获得1个<谢拉格不融冰>\n<谢拉格不融冰>：造成伤害时有12%概率对目标施加1.5秒的寒冷\n<在场6名不同【谢拉格】干员> 效果替换为战场上每25秒吹过一阵寒风使敌人受到寒冷效果"
+   "description": "被动效果：在第4、7、10、13回合进入休整期时获得1名【谢拉格】干员<耶拉>\n<在场6名不同【谢拉格】干员> 效果替换为战斗开始时召唤可自主行动的“不眠雪山”，其攻击力和生命值随谢拉格层数提升而提升"
   },
   {
    "id": "band_kjerag",
@@ -12600,7 +17963,7 @@
    "id": "band_siracusa",
    "name": "量体裁衣",
    "initiator": "裁度",
-   "description": "被动效果：每回合首次主动刷新后获得1资金\n<在场6名不同【叙拉古】干员> 效果替换为【叙拉古】干员部署后进入隐匿状态，在隐匿状态和脱离隐匿10秒内对敌人攻击时有概率造成真实伤害并恐惧目标"
+   "description": "被动效果：每回合首次主动刷新后获得1资金\n<在场6名不同【叙拉古】干员> 效果替换为【叙拉古】干员每次攻击时有一定概率为敌人随机附加一个异常状态，持续一定时间（受层数影响）；敌人存在2种或以上异常状态时，每秒对自身及周围的敌人造成真实伤害"
   },
   {
    "id": "band_bond",
@@ -12624,7 +17987,7 @@
    "id": "band_iberia",
    "name": "出航时刻",
    "initiator": "引星棘刺",
-   "description": "【伊比利亚】盟约激活人数达到4时解锁\n拖拽使用（消耗1）：选择一名调度中心内的干员，使其替换为不高于该干员等阶的【伊比利亚】干员（每回合限2次）"
+   "description": "拖拽使用（消耗1）：选择一名调度中心内的干员，使其替换为不高于该干员等阶的【伊比利亚】干员（每回合限2次）"
   }
  ],
  "enemies": [
@@ -13730,7 +19093,7 @@
     "飞行单位",
     "移动时逐渐加速，但会持续损失生命"
    ],
-   "description": "按照说明书用力摇晃三百秒再撬开瓶盖，它就会以气贯长虹之势飞向天空。别担心，瓶身由高韧度亚克力制成，绝不会摔碎。\n至于里面的汽水……真有人买它是为了喝汽水吗？"
+   "description": "按照说明书用力摇晃三百秒再撬开瓶盖，它就会以气贯长虹之势飞向天空。别担心，瓶身由高韧度亚克力制成，绝不会摔碎。\r\n至于里面的汽水……真有人买它是为了喝汽水吗？"
   },
   {
    "id": "enemy_10147_nsbomb",
@@ -13752,7 +19115,7 @@
     "飞行单位",
     "未被阻挡时持续对周围我方单位造成溅射伤害"
    ],
-   "description": "伴随着清脆的提示音，新鲜烤好的吐司会直接落入你的盘中。\n有它在的餐厅，一般会要求顾客脱帽。不是出于什么礼节，而是因为它总是把帽子识别成盘子。"
+   "description": "伴随着清脆的提示音，新鲜烤好的吐司会直接落入你的盘中。\r\n有它在的餐厅，一般会要求顾客脱帽。不是出于什么礼节，而是因为它总是把帽子识别成盘子。"
   },
   {
    "id": "enemy_10156_mncrer",
@@ -13884,7 +19247,7 @@
     "警戒触发后，增加移动速度并在较大范围内寻找触发警戒的单位",
     "周围敌人受到的物理和法术伤害降低"
    ],
-   "description": "隶属于“二十二号仓库”安保公司的雇员。他每一次挥动拳头，心里都在默念自己重病孩子的名字。\n“你犯了错，士兵。你在集团军里混不下去了，但我们可以给你提供另一个机会……”"
+   "description": "隶属于“二十二号仓库”安保公司的雇员。他每一次挥动拳头，心里都在默念自己重病孩子的名字。\r\n“你犯了错，士兵。你在集团军里混不下去了，但我们可以给你提供另一个机会……”"
   },
   {
    "id": "enemy_10196_ubba_2",
@@ -13906,7 +19269,7 @@
     "警戒触发后，增加移动速度并在较大范围内寻找触发警戒的单位",
     "周围敌人受到的物理和法术伤害降低"
    ],
-   "description": "隶属于“二十二号仓库”安保公司的雇员。他每一次挥动拳头，都在想象下一刻血液飞溅到嘴中的味道。\n“你犯了错，士兵。你在集团军里……等等，你说你是故意的？什么叫退伍补助金没用，换成蛋白粉给你？”"
+   "description": "隶属于“二十二号仓库”安保公司的雇员。他每一次挥动拳头，都在想象下一刻血液飞溅到嘴中的味道。\r\n“你犯了错，士兵。你在集团军里……等等，你说你是故意的？什么叫退伍补助金没用，换成蛋白粉给你？”"
   },
   {
    "id": "enemy_1019_jshoot",
@@ -13973,7 +19336,7 @@
   },
   {
    "id": "enemy_10229_agactr_2",
-   "name": "炫目刀技厨师\n",
+   "name": "炫目刀技厨师",
    "level": "ELITE",
    "attackType": "",
    "damage": [
@@ -13990,7 +19353,7 @@
    "abilities": [
     "使自身周围一定范围内地面敌人的攻击速度和法术抗性提升"
    ],
-   "description": "和蔼可亲的女士，带着妈妈的妈妈传给她的装备而来，想为这次的庆典再增添一些温情。\n曾经的切胡萝卜大赛全国冠军。看着她炫目的刀法，大家不敢不多分一个冰淇淋给她。"
+   "description": "和蔼可亲的女士，带着妈妈的妈妈传给她的装备而来，想为这次的庆典再增添一些温情。\r\n曾经的切胡萝卜大赛全国冠军。看着她炫目的刀法，大家不敢不多分一个冰淇淋给她。"
   },
   {
    "id": "enemy_1023_jmage",
@@ -14519,6 +19882,28 @@
    "description": "他的傲慢如日中天，正如他恐怖的实力与冷酷的战法，以及排队到了隔壁赛区的粉丝人数！“左手”泰特斯·白杨！削弱斗志，击垮精神，睥睨跪倒投降的敌人，这是他唯一认可的胜利！"
   },
   {
+   "id": "enemy_1111_ucommd_2",
+   "name": "乌萨斯突击者队长",
+   "level": "ELITE",
+   "attackType": "",
+   "damage": [
+    "物理"
+   ],
+   "motion": "WALK",
+   "hp": 10000,
+   "atk": 700,
+   "def": 500,
+   "res": 50,
+   "attackTime": 2.2,
+   "speed": 1.5,
+   "weight": 2,
+   "abilities": [
+    "只能被阻挡数大于等于2的单位阻挡",
+    "可使用远程武器攻击<乌萨斯平民>与<斗士塔露拉>"
+   ],
+   "description": "乌萨斯军中兼顾机动性与突破能力的兵种，他们的队长配备了质量更高的护甲。擅长对抗缺乏武装的敌对力量。"
+  },
+  {
    "id": "enemy_1112_emppnt",
    "name": "帝国炮火先兆者",
    "level": "ELITE",
@@ -14821,6 +20206,49 @@
     "死亡时分裂四个<畸变恶性瘤>"
    ],
    "description": "一只畸变感染的、变异严重的巨岩蛛。巨岩蛛是岩蛛在萨尔贡地区独有的亚种，拥有巨大的球腹用于储存能量。"
+  },
+  {
+   "id": "enemy_1137_plasm",
+   "name": "畸变赘生物",
+   "level": "NORMAL",
+   "attackType": "",
+   "damage": [
+    "物理"
+   ],
+   "motion": "WALK",
+   "hp": 1000,
+   "atk": 150,
+   "def": 0,
+   "res": 0,
+   "attackTime": 2,
+   "speed": 1.9,
+   "weight": 0,
+   "abilities": [
+    "进入目标点损失1目标生命"
+   ],
+   "description": "在辐射变异与源石感染双重作用下诞生的扭曲生物。"
+  },
+  {
+   "id": "enemy_1138_tumor",
+   "name": "畸变恶性瘤",
+   "level": "NORMAL",
+   "attackType": "",
+   "damage": [
+    "物理"
+   ],
+   "motion": "WALK",
+   "hp": 1500,
+   "atk": 200,
+   "def": 0,
+   "res": 0,
+   "attackTime": 2,
+   "speed": 1.9,
+   "weight": 0,
+   "abilities": [
+    "进入目标点损失1目标生命",
+    "被阻挡时使阻挡单位攻击速度极大幅降低"
+   ],
+   "description": "在辐射变异与源石感染双重作用下诞生的变异生物，这种生物身上的恶性肿瘤还残留着大量有害物质。"
   },
   {
    "id": "enemy_1148_dssbr",
@@ -15428,6 +20856,50 @@
    "description": "受岁相感染而生的器伥。千刀磨砻，方得一印，此类器伥性情怯懦，但又急于证明自己，常有出格举动。"
   },
   {
+   "id": "enemy_1196_msfyin",
+   "name": "木制瑞印",
+   "level": "NORMAL",
+   "attackType": "",
+   "damage": [
+    "无"
+   ],
+   "motion": "WALK",
+   "hp": 2,
+   "atk": 0,
+   "def": 0,
+   "res": 0,
+   "attackTime": 1,
+   "speed": 0.8,
+   "weight": 0,
+   "abilities": [
+    "无法被阻挡",
+    "需要2次伤害击倒"
+   ],
+   "description": "“磨砻”的本体，材质普通。"
+  },
+  {
+   "id": "enemy_1196_msfyin_2",
+   "name": "红木瑞印",
+   "level": "NORMAL",
+   "attackType": "",
+   "damage": [
+    "无"
+   ],
+   "motion": "WALK",
+   "hp": 3,
+   "atk": 0,
+   "def": 0,
+   "res": 0,
+   "attackTime": 1,
+   "speed": 0.8,
+   "weight": 0,
+   "abilities": [
+    "无法被阻挡",
+    "需要3次伤害击倒"
+   ],
+   "description": "“明鉴”的本体，花纹美观，材质坚硬。"
+  },
+  {
    "id": "enemy_1197_sfshu",
    "name": "俗心",
    "level": "NORMAL",
@@ -15470,6 +20942,50 @@
    "description": "受岁相感染而生的器伥。山川风物，浩然自在，此类器伥性情雅淡，为其他器伥所喜。"
   },
   {
+   "id": "enemy_1198_msfshu",
+   "name": "小说卷轴",
+   "level": "NORMAL",
+   "attackType": "",
+   "damage": [
+    "无"
+   ],
+   "motion": "WALK",
+   "hp": 3,
+   "atk": 0,
+   "def": 0,
+   "res": 0,
+   "attackTime": 1,
+   "speed": 0.9,
+   "weight": 0,
+   "abilities": [
+    "无法被阻挡",
+    "需要3次伤害击倒"
+   ],
+   "description": "“俗心”的本体，写世态书奇情。"
+  },
+  {
+   "id": "enemy_1198_msfshu_2",
+   "name": "诗画卷轴",
+   "level": "NORMAL",
+   "attackType": "",
+   "damage": [
+    "无"
+   ],
+   "motion": "WALK",
+   "hp": 4,
+   "atk": 0,
+   "def": 0,
+   "res": 0,
+   "attackTime": 1,
+   "speed": 0.9,
+   "weight": 0,
+   "abilities": [
+    "无法被阻挡",
+    "需要4次伤害击倒"
+   ],
+   "description": "“雅气”的本体，描山川绘春雪。"
+  },
+  {
    "id": "enemy_1199_sfjin",
    "name": "身观",
    "level": "ELITE",
@@ -15490,6 +21006,28 @@
     "被击倒后生成1个<青铜镜>"
    ],
    "description": "受岁相感染而生的器伥。妍媸善恶，自入自眼，此类器伥能够映照对方心中的隐秘，相比其他器伥，更易激起敌人怒火。"
+  },
+  {
+   "id": "enemy_1200_msfjin",
+   "name": "青铜镜",
+   "level": "NORMAL",
+   "attackType": "",
+   "damage": [
+    "无"
+   ],
+   "motion": "WALK",
+   "hp": 30,
+   "atk": 0,
+   "def": 0,
+   "res": 0,
+   "attackTime": 1,
+   "speed": 0.5,
+   "weight": 0,
+   "abilities": [
+    "无法被阻挡",
+    "需要30次伤害击倒"
+   ],
+   "description": "“身观”的本体，造型古拙。"
   },
   {
    "id": "enemy_1203_sfhu",
@@ -15578,6 +21116,28 @@
     "被击倒时未消耗的断刃会生成<铁矛头>（至少1个）。"
    ],
    "description": "受岁相感染而生的器伥。兵戈旧梦今又来，此类器伥记忆复苏，仿佛重回战场，彼此间一呼百应，战力倍增。"
+  },
+  {
+   "id": "enemy_1208_msfji",
+   "name": "铜矛头",
+   "level": "NORMAL",
+   "attackType": "",
+   "damage": [
+    "无"
+   ],
+   "motion": "WALK",
+   "hp": 25,
+   "atk": 0,
+   "def": 0,
+   "res": 0,
+   "attackTime": 1,
+   "speed": 0.7,
+   "weight": 0,
+   "abilities": [
+    "无法被阻挡",
+    "需要25次伤害击倒"
+   ],
+   "description": "“沉沙”的本体，表面锈蚀严重。"
   },
   {
    "id": "enemy_1209_sfden",
@@ -15709,6 +21269,94 @@
     "对“冰淇淋机”造成额外法术伤害"
    ],
    "description": "在寻路者队伍中主动肩负起信使职责的战士。身手矫健，行动敏捷，基于工作中累积的经验，擅长通过封锁敌人行动的方式进行作战。"
+  },
+  {
+   "id": "enemy_1220_dzoms",
+   "name": "大君之触",
+   "level": "NORMAL",
+   "attackType": "",
+   "damage": [
+    "物理"
+   ],
+   "motion": "WALK",
+   "hp": 1500,
+   "atk": 280,
+   "def": 100,
+   "res": 10,
+   "attackTime": 2.5,
+   "speed": 1,
+   "weight": 0,
+   "abilities": [
+    "重生造物（受到的物理和法术伤害大幅降低）",
+    "阻挡该敌人的单位阻挡数上限+1（最多+6）"
+   ],
+   "description": "血魔大君的源石技艺造物，灵活，且难以击倒。在传言中，大君能够夺取来自其他生物的血液，并赋予血液新的生命，使其为自己所操控。"
+  },
+  {
+   "id": "enemy_1220_dzoms_2",
+   "name": "仁慈之触",
+   "level": "NORMAL",
+   "attackType": "",
+   "damage": [
+    "物理"
+   ],
+   "motion": "WALK",
+   "hp": 1500,
+   "atk": 380,
+   "def": 100,
+   "res": 10,
+   "attackTime": 2.5,
+   "speed": 1,
+   "weight": 0,
+   "abilities": [
+    "重生造物（受到的物理和法术伤害大幅降低）",
+    "阻挡该敌人的单位阻挡数上限+1（最多+6）"
+   ],
+   "description": "血魔大君更精心的造物，灵活，且难以击倒。在传言中，大君能够夺取来自其他生物的血液，并赋予血液新的生命，使其为自己所操控。获得新生者，当感谢大君的仁慈。"
+  },
+  {
+   "id": "enemy_1221_dzomg",
+   "name": "大君之赐",
+   "level": "NORMAL",
+   "attackType": "",
+   "damage": [
+    "物理"
+   ],
+   "motion": "WALK",
+   "hp": 3000,
+   "atk": 680,
+   "def": 200,
+   "res": 20,
+   "attackTime": 4,
+   "speed": 0.7,
+   "weight": 3,
+   "abilities": [
+    "重生造物（受到的物理和法术伤害大幅降低）",
+    "阻挡该敌人的单位阻挡数上限+1（最多+6）"
+   ],
+   "description": "血魔大君的源石技艺造物，有着更强的生命力。生前强大的个体，经过大君赐福之力重塑之后，也将继续向敌人展现自己的强大。"
+  },
+  {
+   "id": "enemy_1221_dzomg_2",
+   "name": "慷慨之赐",
+   "level": "NORMAL",
+   "attackType": "",
+   "damage": [
+    "物理"
+   ],
+   "motion": "WALK",
+   "hp": 3000,
+   "atk": 800,
+   "def": 200,
+   "res": 20,
+   "attackTime": 4,
+   "speed": 0.7,
+   "weight": 3,
+   "abilities": [
+    "重生造物（受到的物理和法术伤害大幅降低）",
+    "阻挡该敌人的单位阻挡数上限+1（最多+6）"
+   ],
+   "description": "血魔大君的源石技艺造物，有着极强的生命力。生前强大的个体，经过大君赐福之力重塑之后，也将继续向敌人展现自己的强大。因此延续者，当感谢大君的慷慨。"
   },
   {
    "id": "enemy_1222_dpvt",
@@ -17154,6 +22802,25 @@
     "优先攻击“紧急供暖器”右侧的目标"
    ],
    "description": "“击倒守卫供暖器的人”成了访问团来到这里后最常训练的科目，那么出现冠军似乎也并不奇怪。"
+  },
+  {
+   "id": "enemy_1401_pogpro_2",
+   "name": "联合政府军犬pro",
+   "level": "NORMAL",
+   "attackType": "",
+   "damage": [
+    "物理"
+   ],
+   "motion": "WALK",
+   "hp": 3500,
+   "atk": 380,
+   "def": 100,
+   "res": 20,
+   "attackTime": 1.4,
+   "speed": 1.9,
+   "weight": 0,
+   "abilities": [],
+   "description": "经哥伦比亚训练后，由玻利瓦尔联合政府采购的特种猎犬。在军队内部推广时遭遇了一定的阻力。"
   },
   {
    "id": "enemy_1402_tgshd_2",
@@ -18767,7 +24434,7 @@
     "隐秘核心",
     "【旧日的剑与锤】在模拟中达成特定条件并进入隐秘核心回合时，<假想敌：胄>将展现它的完全形态"
    ],
-   "description": "被源石完全侵蚀的蒸汽甲胄，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，曾经的勇气、信念与荣耀皆归于晶尘，只留被晶簇撕裂的甲胄仍向那余晖落幕之地前行。\n将出现于隐秘核心回合并展开最终攻势。"
+   "description": "被源石完全侵蚀的蒸汽甲胄，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，曾经的勇气、信念与荣耀皆归于晶尘，只留被晶簇撕裂的甲胄仍向那余晖落幕之地前行。\r\n将出现于隐秘核心回合并展开最终攻势。"
   },
   {
    "id": "enemy_9014_acstma",
@@ -18867,7 +24534,7 @@
     "【盲信之誓】与场上所有<“碎铳之簧”>连结，<“碎铳之簧”>受到伤害时以一定比例传递给<假想敌：铳>，处于【盲信之誓】连结上的我方单位每秒受到物理伤害",
     "【末日布道】持续召唤场上所有<“碎铳之簧”>向自身移动，<“碎铳之簧”>移动速度大幅提升并免疫伤害，对经过的我方单位造成物理伤害"
    ],
-   "description": "被源石占据重塑的圣卫铳骑，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，夺去一切我们尊崇的事物并取而代之，当所有的秩序被粉碎，它即是秩序。\n"
+   "description": "被源石占据重塑的圣卫铳骑，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，夺去一切我们尊崇的事物并取而代之，当所有的秩序被粉碎，它即是秩序。\r\n"
   },
   {
    "id": "enemy_9017_achunt_2",
@@ -18895,7 +24562,7 @@
     "【盲信之誓】与场上所有<“碎铳之簧”>连结，<“碎铳之簧”>受到伤害时以一定比例传递给<假想敌：铳>和场上其他<“碎铳之簧”>，处于【盲信之誓】连结上的我方单位每秒受到物理伤害",
     "【末日布道】持续召唤场上所有<“碎铳之簧”>向自身移动，<“碎铳之簧”>移动速度大幅提升并免疫伤害，对经过的我方单位造成物理伤害"
    ],
-   "description": "被源石占据重塑的圣卫铳骑，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，夺去一切我们尊崇的事物并取而代之，当所有的秩序被粉碎，它即是秩序。\n将出现于隐秘核心回合并展开最终攻势。"
+   "description": "被源石占据重塑的圣卫铳骑，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，夺去一切我们尊崇的事物并取而代之，当所有的秩序被粉碎，它即是秩序。\r\n将出现于隐秘核心回合并展开最终攻势。"
   },
   {
    "id": "enemy_9018_actrpa",
@@ -19007,7 +24674,7 @@
     "隐秘核心",
     "在模拟中达成特定条件并进入隐秘核心回合时，<假想敌：弦>将与<假想敌：管>同时登场"
    ],
-   "description": "由源石创造再现的“女皇之声”，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，淹没一切赞美与斥责。晶体棱面泛起的余音，不过是源石的另一个名字。\n将出现于隐秘核心回合并展开最终攻势。"
+   "description": "由源石创造再现的“女皇之声”，是根据源石灾难在全泰拉爆发的想象而设计的假想敌之一。源石在大地上蔓延，淹没一切赞美与斥责。晶体棱面泛起的余音，不过是源石的另一个名字。\r\n将出现于隐秘核心回合并展开最终攻势。"
   },
   {
    "id": "enemy_9022_acdumm",
@@ -19069,8 +24736,8 @@
     "法术"
    ],
    "motion": "WALK",
-   "hp": 21000,
-   "atk": 920,
+   "hp": 33000,
+   "atk": 1500,
    "def": 600,
    "res": 30,
    "attackTime": 3,
@@ -20872,7 +26539,7 @@
    "name": "悬赏·特异III",
    "kind": "kill",
    "enemyId": "enemy_10229_agactr_2",
-   "enemyName": "炫目刀技厨师\n",
+   "enemyName": "炫目刀技厨师",
    "count": 1,
    "coin": 3,
    "rounds": 2,
@@ -21633,6 +27300,78 @@
    "tag": null,
    "grade": null,
    "text": "为自身下场作战添加1个杰斯顿·威廉姆斯，将其击倒者获得4资金"
+  }
+ ],
+ "maps": [
+  {
+   "id": "m01",
+   "name": "沙漠（中央木箱）"
+  },
+  {
+   "id": "m02",
+   "name": "沙漠（双仙人掌）"
+  },
+  {
+   "id": "m03",
+   "name": "沙漠（铁板箱）"
+  },
+  {
+   "id": "m04",
+   "name": "沙漠（红地板）"
+  },
+  {
+   "id": "m05",
+   "name": "城区"
+  },
+  {
+   "id": "m06",
+   "name": "沙漠（沼泽）"
+  },
+  {
+   "id": "m09",
+   "name": "雪原（隐匿格）"
+  },
+  {
+   "id": "m10",
+   "name": "宫殿"
+  },
+  {
+   "id": "m11",
+   "name": "雪原（冰面）"
+  },
+  {
+   "id": "m12",
+   "name": "宫殿（蓝箭头）"
+  }
+ ],
+ "incomeSources": [
+  {
+   "name": "精打细算玩偶",
+   "trigger": "equipment",
+   "kind": "each",
+   "amount": 1,
+   "eliteAmount": 2
+  },
+  {
+   "name": "见钱眼开玩偶",
+   "trigger": "equipment",
+   "kind": "once",
+   "amount": 2,
+   "eliteAmount": 4
+  },
+  {
+   "name": "波登可",
+   "trigger": "sell",
+   "kind": "once",
+   "amount": 1,
+   "eliteAmount": 2
+  },
+  {
+   "name": "褐果",
+   "trigger": "sell",
+   "kind": "once",
+   "amount": 1,
+   "eliteAmount": 2
   }
  ]
 }

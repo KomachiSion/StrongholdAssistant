@@ -144,7 +144,7 @@ public sealed partial class HostApi
         api._gameDataVersion = store.StrategySeason?.Replace('/', '@');
         api._openingStrategies = strategies;
         api._adaptModel = new(() => LoadAdaptModel(dataDirectory));
-        api._shopPolicy = new(() => new ShopPolicy(Path.Combine(dataDirectory, "models", "garrison-sp3")));
+        api._shopPolicy = new(() => new ShopPolicy(Path.Combine(dataDirectory, "models", "garrison-sp3"), api.Catalog, strategies));
         api._strategyModel = new(() => LoadStrategyModel(Path.Combine(dataDirectory, "decision", "strategy.json")));
         api._multiStrategyModel = new(() => LoadStrategyModel(Path.Combine(dataDirectory, "decision", "strategy-multi.json")));
         using var roundIncome = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(dataDirectory, "round_income.json")));

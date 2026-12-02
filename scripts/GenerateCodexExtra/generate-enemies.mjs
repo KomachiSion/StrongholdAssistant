@@ -1,3 +1,4 @@
+import selectSeason from '../gamedata/season.cjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -9,6 +10,7 @@ const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const handbook = read(path.join(source, 'excel/enemy_handbook_table.json')).enemyData;
 const database = new Map(read(path.join(source, 'levels/enemydata/enemy_database.json')).enemies
   .map(e => [e.Key, e.Value.find(v => v.level === 0)?.enemyData]));
+const { act, data: activity } = selectSeason(read(activityFile));
 const targets = new Map();
 for (const type of Object.values(read('data/enemy_types.json').types))
   for (const enemy of [...type.firstHalfVariants, ...type.secondHalfVariants])
@@ -21,7 +23,7 @@ const levels = new Set(Object.values(read('data/garrison_routes.json').battles)
   .flatMap(rounds => Object.values(rounds).flat()).map(entry => entry.level));
 const missingLevels = [];
 for (const level of levels) {
-  const file = path.join(levelDirectory, `${level.startsWith('level_') ? level : `level_act3autochess_${level}`}.json`);
+  const file = path.join(levelDirectory, `${level.startsWith('level_') ? level : `level_${act}_${level}`}.json`);
   if (!fs.existsSync(file)) { missingLevels.push(level); continue; }
   for (const enemy of read(file).enemyDbRefs) {
     if (targets.has(enemy.id)) continue;
@@ -29,8 +31,6 @@ for (const level of levels) {
   }
 }
 if (missingLevels.length) console.warn(`缺关卡：${missingLevels.join('、')}`);
-// 特训敌人会携带普通敌人（例如宿主士兵），这些运行时追加项不在关卡 enemyDbRefs 内。
-const activity = read(activityFile).activity.AUTOCHESS.act3autochess.V3_1;
 const clean = text => text.replace(/<[@$][^>]*>|<\/>/g, '').replace(/\\n/g, '\n');
 const bountyKinds = { add_enemy_kill_gain_coin: 'kill', add_enemy_selfbattle_win_gain_coin: 'perfect' };
 const bounties = Object.keys(activity.effectInfoDataDict).sort()

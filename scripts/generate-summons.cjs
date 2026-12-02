@@ -1,11 +1,12 @@
 ﻿// 当季棋子关联的召唤物；保留数据来源与动态阻挡说明，不把角色稀有度当作棋子阶数。
+const selectSeason = require('./gamedata/season.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const input = process.argv[2];
 const read = n => JSON.parse(fs.readFileSync(path.join(input, n + '.json'), 'utf8'));
 const chars = read('character_table');
-const season = read('activity_table').activity.AUTOCHESS.act3autochess.V3_1;
+const { act, version, data: season } = selectSeason(read('activity_table'));
 const badges = { token_10003_cgbird_bird: 4, token_10018_robrta_mach: 3,
   token_10041_cathy_catsld: 3, token_10032_jesca2_jckshd: 4, token_10027_ironmn_pile3: 4 };
 const summons = new Map(), unresolved = [];
@@ -40,7 +41,7 @@ for (const chess of Object.values(season.charShopChessDatas)) {
     }
   }
 }
-const result = { season: 'act3autochess/V3_1',
+const result = { season: [act, version].join('/'),
   source: 'https://github.com/Kengxxiao/ArknightsGameData/tree/master/zh_CN/gamedata/excel',
   hashes: Object.fromEntries(['activity_table', 'character_table'].map(n => [n,
     crypto.createHash('sha256').update(fs.readFileSync(path.join(input, n + '.json'))).digest('hex')])),

@@ -5,7 +5,7 @@
 生成 data/operator_profiles.json：卫戍协议干员的职业 / 分支 / 阻挡 / 技能，以及规划用的角色标签。
 
 数据来源：Kengxxiao/ArknightsGameData（activity_table / character_table / skill_table / uniequip_table /
-battle_equip_table），赛季 act3autochess。默认技能取 chess_skill_overrides.json，没有列出时
+battle_equip_table 和形态表），赛季取 strategies.json。默认技能取 chess_skill_overrides.json，没有列出时
 用 charShopChessDatas.defaultSkillIndex；同时导出全部技能和模组供运行时选择。等级取棋子自身的
 status.skillLevel（普通 / 精锐各一份）。自选干员按 operators.json 的 tier 绑定赛季 DIY 模板，
 默认技能沿用模板 defaultSkillIndex（S1，允许 overrides 覆盖），默认模组沿用模板的空配置。
@@ -18,7 +18,7 @@ status.skillLevel（普通 / 精锐各一份）。自选干员按 operators.json
   consumes —— 作战能力随【盟约】层数成长的干员（吃层核心）
 
 用法：python build_operator_profiles.py [--gamedata DIR] [--extra-gamedata DIR ...]
-  按顺序从目录中读取 TABLES 中的八张表；不给目录则从 GitHub 下载。
+  按顺序从目录中读取 TABLES 所列的表；不给目录则从 GitHub 下载。
   同时按原表同步两名 Pith 的目录、技能、模组和皮肤选项；产品名以显式 charId 区分。
 """
 from __future__ import annotations
@@ -31,13 +31,14 @@ import sys
 import urllib.request
 from pathlib import Path
 
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from gamedata_season import season_key
 from talent_effects import Groups, apply_override, merge, parse_talent  # noqa: E402
 
 GAMEDATA_URL = "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/master/zh_CN/gamedata/excel/{}.json"
-SEASON = ("act3autochess", "V3_1")
 TABLES = ["activity_table", "character_table", "skill_table", "uniequip_table", "range_table", "battle_equip_table",
-          "handbook_team_table", "skin_table"]
+          "handbook_team_table", "skin_table", "char_patch_table"]
 
 PROFESSION = {"PIONEER": "先锋", "WARRIOR": "近卫", "SNIPER": "狙击", "SUPPORT": "辅助",
               "CASTER": "术师", "SPECIAL": "特种", "MEDIC": "医疗", "TANK": "重装"}
@@ -145,6 +146,8 @@ def parse_stack(text: str, kind: str, own: list[str], covenant_names: set[str]) 
         stack_kind = "adjacent"
     elif "自身已激活的盟约" in text or "整备区每名干员已激活的盟约" in text:
         stack_kind = "self"
+    elif "已激活的附加盟约" in text:
+        stack_kind = "additional"
     elif named:
         stack_kind = "covenant"
     else:
@@ -174,7 +177,9 @@ def build_groups(chars: dict, teams: dict, season: dict, data_dir: Path) -> Grou
     power = {k: v["powerName"] for k, v in teams.items()}
     identities = json.loads((data_dir / "codex_extra.json").read_text(encoding="utf-8-sig"))["operators"]
     for name in names:
-        c = chars[identities[name]["charId"]]
+        c = chars.get(identities[name]["charId"])
+        if c is None:
+            continue
         for key in ("nationId", "groupId", "teamId"):
             if pid := c.get(key):
                 full = power.get(pid, "")
@@ -554,9 +559,11 @@ def stack_info(traits: list[dict], own: list[str], covenant_names: set[str]) -> 
             consumes = sorted(set(consumes) | set(named))
         if kind == "作战能力" or kind not in STACK_TRAIT_TYPES:
             continue
-        parsed = parse_stack(text.split("\n")[0], kind, own, covenant_names)
-        if parsed is not None and (stack is None or stack["kind"] == "once"):
-            stack = parsed
+        for clause in re.split(r"[；\n](?=<)", text):
+            event = "持续叠加" if clause.startswith("<战斗中>") else kind
+            parsed = parse_stack(clause, event, own, covenant_names)
+            if parsed is not None and (stack is None or stack["kind"] == "once"):
+                stack = parsed
     return stack, consumes
 
 
@@ -580,9 +587,13 @@ def sync_pith_catalog(tables: dict, season: dict) -> None:
                 op[kind] = {"traits": [{"traitType": season["garrisonDataDict"][g]["eventTypeDesc"],
                     "traitDescription": re.sub(r"<[@$][^>]*>|</>", "", season["garrisonDataDict"][g]["description"])}
                     for g in state["garrisonIds"]]}
-            op["obtain"] = "策略「优等生」第 1 回合赠送"
-            catalog["operators"] = [o for o in catalog["operators"] if o["name"] != name]
-            catalog["operators"].append(op)
+            if shop["isHidden"]:
+                op["obtain"] = "策略「优等生」第 1 回合赠送"
+            index = next((i for i, row in enumerate(catalog["operators"]) if row["name"] == name), None)
+            if index is None:
+                catalog["operators"].append(op)
+            else:
+                catalog["operators"][index] = op
         skills = [{"id": s["skillId"], "name": tables["skill_table"][s["skillId"]]["levels"][0]["name"]}
                   for s in char["skills"]]
         modules = [{"id": key, "name": m["uniEquipName"]} for key, m in tables["uniequip_table"]["equipDict"].items()
@@ -606,7 +617,8 @@ def main() -> None:
     tables = {name: load_table(name, next((p for p in [args.gamedata, *args.extra_gamedata]
               if p and (p / f"{name}.json").exists()), args.gamedata)) for name in TABLES}
 
-    season = tables["activity_table"]["activity"]["AUTOCHESS"][SEASON[0]][SEASON[1]]
+    act, version = season_key()
+    season = tables["activity_table"]["activity"]["AUTOCHESS"][act][version]
     sync_pith_catalog(tables, season)
     chars, skills = tables["character_table"], tables["skill_table"]
     subprof = {k: v["subProfessionName"] for k, v in tables["uniequip_table"]["subProfDict"].items()}
@@ -636,7 +648,8 @@ def main() -> None:
         chess = chess_dict.get(chess_id)
         if not chess or not chess.get("upgradeChessId"):
             continue
-        char = chars.get(entry["charId"])
+        # 商店可以为同一角色指定独立形态，其技能、天赋、职业和攻击范围都随形态改变。
+        char = tables["char_patch_table"]["patchChars"][entry["tmplId"]] if entry.get("tmplId") else chars.get(entry["charId"])
         if not char or entry["charId"] not in names_by_id:
             continue
         name = names_by_id[entry["charId"]]
@@ -657,6 +670,7 @@ def main() -> None:
         own = by_name[name]["coreCovenants"] + by_name[name]["additionalCovenants"]
         # 规划按普通版本计算（精锐需要三连，道中不能指望）
         stack, consumes = stack_info(by_name[name]["normal"]["traits"], own, covenant_names)
+        elite_stack, _ = stack_info(by_name[name]["elite"]["traits"], own, covenant_names)
 
         profile = {
             "profession": profession,
@@ -673,6 +687,7 @@ def main() -> None:
             "potential": potential_bonus(char),
             "roles": roles,
             "stack": stack,
+            **({"eliteStack": elite_stack} if elite_stack != stack else {}),
             "consumes": consumes,
         }
         for key, st in (("normalStats", chess["status"]), ("eliteStats", elite["status"])):
@@ -710,17 +725,23 @@ def main() -> None:
             profile["modules"][mid] = choices
         profiles[name] = profile
 
+    # 出池保留最后一份资料，旧阵容仍可读取技能与攻击范围。
+    previous = json.loads((DATA_DIR / "operator_profiles.json").read_bytes()) if any(
+        o.get("inShopPool") is False for o in operators) else {}
+    for op in operators:
+        if op.get("inShopPool") is False:
+            profiles[op["name"]] = previous["operators"][op["name"]]
     missing = sorted(set(by_name) - set(profiles))
     if missing:
         print(f"警告：{len(missing)} 名干员没有匹配到游戏数据：{missing}", file=sys.stderr)
     out = {
         "_modificationNotice": "Generated for ASP Assistant Arknights; see NOTICE.",
         "_notice": "由 build_operator_profiles.py 从 ArknightsGameData 生成；角色标签供规划器使用，可在脚本 OVERRIDES 中手工修正；攻击范围见 ranges（不含天赋和模组带来的范围变化）。",
-        "season": "/".join(SEASON),
+        "season": f"{act}/{version}",
         "operators": dict(sorted(profiles.items())),
         # 攻击范围格子：[前方格数, 横向格数]，按朝右摆放；朝其他方向时整体旋转
-        "ranges": {rid: sorted([g["col"], g["row"]] for g in tables["range_table"][rid]["grids"])
-                   for rid in sorted(used_ranges) if rid in tables["range_table"]},
+        "ranges": {**previous.get("ranges", {}), **{rid: sorted([g["col"], g["row"]] for g in tables["range_table"][rid]["grids"])
+                   for rid in sorted(used_ranges) if rid in tables["range_table"]}},
     }
     (DATA_DIR / "operator_profiles.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"已写入 {len(profiles)} 名干员", file=sys.stderr)

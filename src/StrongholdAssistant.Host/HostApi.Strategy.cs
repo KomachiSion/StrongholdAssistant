@@ -8,6 +8,9 @@ public sealed record StrategyRecommendation(StrategyEstimate[] Candidates, strin
 public sealed partial class HostApi
 {
     private string? _gameDataVersion;
+    // 本次小更新沿用旧模型的固定特征序号；其他版本仍须单独核对。
+    internal static bool SupportsModelVersion(string? game, string model) =>
+        game == model || game == "act3autochess@V3_1_1" && model == "act3autochess@V3_1";
     private Lazy<StrategyModel?> _strategyModel = null!;
     private Lazy<StrategyModel?> _multiStrategyModel = null!;
     private sealed record StrategyNode(string? Key, double Threshold, int Left, int Right, double Value);
@@ -56,7 +59,7 @@ public sealed partial class HostApi
         bool multi = mode.StartsWith("mode_multi_", StringComparison.Ordinal);
         var model = (multi ? _multiStrategyModel : _strategyModel).Value;
         if (model is null) return new([], ["未能加载推荐模型，请检查助手的数据文件"]);
-        if (_gameDataVersion is null || state.GameDataVersion.Value != _gameDataVersion || model.Version != _gameDataVersion)
+        if (_gameDataVersion is null || state.GameDataVersion.Value != _gameDataVersion || !SupportsModelVersion(_gameDataVersion, model.Version))
             return new([], ["游戏数据版本和推荐模型对不上，等助手更新"]);
 
         var assumptions = new List<string> {
@@ -64,7 +67,8 @@ public sealed partial class HostApi
             "第三方复刻里部分效果和游戏有差异，估计可能有偏差。"
         };
         if (multi) assumptions.Add("队友按复刻里的电脑玩家估计，真人队友的打法可能不同。目前多人推荐的把握不大。");
-        if (candidateIds.Any(id => !model.InitialHp.ContainsKey(id))) return new([], ["游戏里的策略和推荐模型对不上，等助手更新"]);
+        var initialHp = _openingStrategies.ToDictionary(s => s.Id, s => s.InitialHp);
+        if (candidateIds.Any(id => !model.InitialHp.ContainsKey(id) || !initialHp.ContainsKey(id))) return new([], ["游戏里的策略和推荐模型对不上，等助手更新"]);
         int n = multi || mode == "mode_single_funny" ? 0 : int.Parse(mode.AsSpan(12));
         var difficulty = Difficulty(mode)!;
         int cap = multi ? (difficulty == "FUNNY" ? 14 : 15) : n == 0 ? 9 : n <= 4 ? 14 : 15;
@@ -72,7 +76,7 @@ public sealed partial class HostApi
         foreach (var id in candidateIds.Distinct())
         {
             var features = new Dictionary<string, double> { ["level"] = n / 20.0,
-                ["hp"] = (model.InitialHp[id] - 25) / 10.0, [mode] = 1, [difficulty] = 1,
+                ["hp"] = (initialHp[id] - 25) / 10.0, [mode] = 1, [difficulty] = 1,
                 [id] = 1, [difficulty + "/" + id] = 1 };
             if (state.MapId.Value is { } map) features[map] = 1;
             if (state.BossId.Value is { } boss) { features[boss] = 1; features[boss + "/" + id] = 1; }

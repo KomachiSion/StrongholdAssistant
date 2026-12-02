@@ -333,6 +333,10 @@ public sealed record SimUnit(
     public double UrsusBlockDamage { get; init; }
     public double SiracusaAspd { get; init; }
     public double SiracusaWindow { get; init; }
+    public double SiracusaFearDamage { get; init; }
+    public double KjeragStormSeconds { get; init; }
+    public double KjeragColdScale { get; init; } = 1;
+    public double FirstHitCold { get; init; }
     public double SiracusaPulse { get; init; }
     public double SiracusaStatusSeconds { get; init; }
     public double DocHeal { get; init; }
@@ -366,6 +370,7 @@ public sealed record SimUnit(
     public double Dodge { get; init; }
     /// <summary>HP it regains per second; SP it gains per second on top of its skill's charging.</summary>
     public double Regen { get; init; }
+    public double ElementBurstRegen { get; init; }
     public double SpPerSecond { get; init; }
     /// <summary>Its normal attacks push (or drag) their target.</summary>
     public PushData? Push { get; init; }
@@ -393,6 +398,7 @@ public sealed record SimResult(
     /// <summary>Enemies that got through, by name (what the line could not handle).</summary>
     public IReadOnlyDictionary<string, int> LeakedByName { get; init; } = new Dictionary<string, int>();
     /// <summary>Skills cast per operator (only for operators given a <see cref="SimUnit.Skill"/>).</summary>
+    public IReadOnlyDictionary<string, int> Deployments { get; init; } = new Dictionary<string, int>();
     public IReadOnlyDictionary<string, int> Casts { get; init; } = new Dictionary<string, int>();
     /// <summary>Per operator: stuns (enemies or operators) in the eight cells around it.</summary>
     public IReadOnlyDictionary<string, int> StunsAround { get; init; } = new Dictionary<string, int>();
@@ -543,6 +549,8 @@ public static class ClearSimulator
         public double IberiaTick, IberiaEnds = -1, IberiaDps;
         public Dictionary<int, double>? IberiaLastHit;
         public double[]? SiracusaStatus;
+        public HashSet<int>? ColdAttackers;
+        public double FearUntil;
         public double LureUntil, LurePosition, TrailUntil;
         public double AttackSlowUntil = -1;
         public double BurnGauge, BurnEnds = -1, HealCutUntil = -1;
@@ -576,7 +584,7 @@ public static class ClearSimulator
         public int Blocking;
         public bool Down;
         public int Kills;
-        public int Casts, StunsSeen, KillsSeen;
+        public int Deployments, Casts, StunsSeen, KillsSeen;
         public double MaxHp;
         public int BlockCap;
         public bool BuffOn;          // the skill's self buffs applied
@@ -719,6 +727,7 @@ public static class ClearSimulator
         {
             if (u.Spec.ReservePiece is not null) u.Down = true;
             if (u.Spec.Summon is { } sm) { u.Down = true; u.NextUp = sm.Appear; }
+            u.Deployments = u.Down ? 0 : 1;
             u.ConstructHp = u.Spec.Skill?.ReconstructHp ?? 0;
             u.MaxHp = u.Spec.Hp;
             u.Ramp = u.Spec.Skill?.InitialRamp ?? 0;
@@ -746,11 +755,13 @@ public static class ClearSimulator
         var liberators = units.Select((u, i) => (u, i)).Where(v => v.u.Spec.Skill is { Liberator: true }).ToArray();
         bool anyBondPulse = siracusa >= 0 || units.Any(u => u.Spec.UrsusBlockDamage > 0);
         double bondTick = 1;
+        double stormDuration = units.Select(u => u.Spec.KjeragStormSeconds).DefaultIfEmpty().Max();
+        double nextStorm = 25;
         bool anyDoc = units.Any(u => u.Spec.DocHeal > 0);
         double docTick = 1;
         bool anyHot = units.Any(u => u.Spec.Skill is { HealPerSecond: > 0 } || u.Spec.Pattern.HealAura > 0);
         bool anyField = snowCasters.Length > 0 || units.Any(u => u.Spec.Fragile > 0 || u.Spec.EnemySlow > 0 || u.Spec.Skill is { Zone: > 0 } or { Slow: > 0 } or { GroundField.HeavySlow: > 0 });
-        bool anyRegen = units.Any(u => u.Spec.Regen > 0);
+        bool anyRegen = units.Any(u => u.Spec.Regen > 0 || u.Spec.ElementBurstRegen > 0);
         bool anyLoss = units.Any(u => u.Spec.LossPerSecond > 0 || u.Spec.NonlethalLossPerSecond > 0);
         bool anySummon = units.Any(u => u.Spec.Summon is not null);
         var rng = new Random(20261114);   // control chances: fixed, so a fight plays the same every time
@@ -822,6 +833,7 @@ public static class ClearSimulator
                 usedReserves.Add(reserve.Spec.ReservePiece!);
                 reserve.Down = false;
                 reserve.DeployedAt = t;
+                reserve.Deployments++;
             }
             else if (w.TimeLimit.HasValue && u.Spec.RedeploySeconds > 0)
             {
@@ -1126,9 +1138,10 @@ public static class ClearSimulator
             dmg += artsRider;
             arts += artsRider;
             dmg += u.Spec.ExtraTrue * panelAtk;
-            if (u.Spec.KazimierzUpper && (t <= u.DeployedAt + 30 || SkillOn(u))) dmg += .65 * panelAtk;
+            if (u.Spec.KazimierzUpper && (t <= u.DeployedAt + 30 || SkillOn(u))) dmg += .55 * panelAtk;
             if (u.Spec.DistantDamage > 0 && Dist(u.X, u.Y, target.X, target.Y) >= 3) dmg *= 1 + u.Spec.DistantDamage;
             double artsShare = dmg > 0 ? arts / dmg : 0;
+            if (target.ColdUntil > t || target.FrozenUntil > t) dmg *= u.Spec.KjeragColdScale;
             dmg *= u.Spec.OutputScale * u.Spec.DamageScale * (1 + target.Fragile);
             if (target.BlockedBy < 0) dmg *= target.T.UnblockedTaken;
             if (u.Spec.Pattern.HealFromDamage > 0)
@@ -1149,7 +1162,16 @@ public static class ClearSimulator
             u.Damage += dmg;
             if (u.Spec.Lifesteal > 0 && !u.Spec.NoHeal) Heal(u, u, dmg * u.Spec.Lifesteal);
             if (target.Hp <= 0) { Die(target, i); return; }
+            if (u.Spec.FirstHitCold > 0 && (target.ColdAttackers ??= []).Add(i)) ApplyCold(target, u.Spec.FirstHitCold);
             ApplySiracusa(target, u);
+            if (u.Spec.SiracusaFearDamage > 0 && t < u.DeployedAt + u.Spec.SiracusaWindow + 10 && rng.NextDouble() < .03)
+            {
+                Wear(target, i, u.Spec.SiracusaFearDamage);
+                if (target.Done) return;
+                Release(target);
+                target.Aim = -1;
+                target.FearUntil = t + 3;
+            }
             if (u.Spec.KazimierzAlly)
                 foreach (var (source, owner) in liberators)
                     if (!source.Down && SkillOn(source) && InRange(source, target))
@@ -1278,16 +1300,27 @@ public static class ClearSimulator
             }
         }
 
+        void ApplyCold(Enemy target, double seconds)
+        {
+            if (target.ColdUntil > t || target.FrozenUntil > t)
+            {
+                target.FrozenUntil = Math.Max(target.FrozenUntil, t + seconds);
+                target.StunUntil = Math.Max(target.StunUntil, target.FrozenUntil);
+                target.ColdUntil = -1;
+            }
+            else target.ColdUntil = t + seconds;
+        }
+
         void ApplySiracusa(Enemy target, Unit u)
         {
-            if (u.Spec.SiracusaPulse > 0 && rng.NextDouble() < .3)
+            if (u.Spec.SiracusaPulse > 0 && rng.NextDouble() < .65)
             {
                 // 六种异常分别记时；停顿不在叙拉古的触发集合内。
                 var states = target.SiracusaStatus ??= new double[6];
                 int status = rng.Next(states.Length);
                 states[status] = t + u.Spec.SiracusaStatusSeconds;
                 if (status == 0) target.StunUntil = Math.Max(target.StunUntil, states[status]);
-                if (status == 3) target.ColdUntil = Math.Max(target.ColdUntil, states[status]);
+                if (status == 3) ApplyCold(target, u.Spec.SiracusaStatusSeconds);
                 if (status == 5) target.StopUntil = Math.Max(target.StopUntil, states[status]);
             }
         }
@@ -1438,6 +1471,7 @@ public static class ClearSimulator
                     downOperators--;
                     u.Down = false;
                     u.DeployedAt = t;
+                    u.Deployments++;
                     u.Hp = u.MaxHp = u.Spec.Hp;
                     u.BlockCap = u.Spec.Skill is { Liberator: true } ? 0 : u.Spec.Block;
                     u.Cooldown = 0;
@@ -1569,7 +1603,7 @@ public static class ClearSimulator
                     e.Hp -= InfectionDps * w.Step;
                     if (e.Hp <= 0) { Die(e, -1); continue; }
                 }
-                double haste = (e.Infected ? InfectionSpeed : 1) * e.Mire * (e.AttackSlowUntil > t ? .75 : 1);
+                double haste = (e.Infected ? InfectionSpeed : 1) * e.Mire * (e.AttackSlowUntil > t ? .75 : 1) * (e.ColdUntil > t ? .7 : 1);
                 bool stunned = e.StunUntil > t;
                 if (e.BlockedBy >= 0)
                 {
@@ -1590,7 +1624,7 @@ public static class ClearSimulator
                 var path = paths[e.Lane];
                 if (stunned) continue;
                 // Ranged enemies shoot the nearest operator in reach while they walk (the back line too).
-                if (prof.Range > 0 && prof.Atk > 0 && !prof.NoAttack)
+                if (prof.Range > 0 && prof.Atk > 0 && !prof.NoAttack && e.FearUntil <= t)
                 {
                     var clip = prof.AttackClip;
                     double length = Math.Min(prof.Interval / haste, clip?.Seconds ?? 0);
@@ -1602,7 +1636,8 @@ public static class ClearSimulator
                         for (int i = 0; i < units.Count; i++)
                         {
                             var ally = units[i];
-                            if (ally.Down || ally.Tile == TerrainKind.Hide || Dist(ally.X, ally.Y, e.X, e.Y) > prof.Range + .25) continue;
+                            if (ally.Down || ally.Tile == TerrainKind.Hide ||
+                                ally.Spec.SiracusaFearDamage > 0 && ally.Blocking == 0 && t < ally.DeployedAt + ally.Spec.SiracusaWindow || Dist(ally.X, ally.Y, e.X, e.Y) > prof.Range + .25) continue;
                             int taunt = ally.Spec.Skill is { Liberator: true } || ally.BuffOn && ally.Spec.Skill is { AtkPerHit: > 0 } ? 1 : 0;
                             if (taunt >= bestTaunt) { bestTaunt = taunt; e.Aim = i; }
                         }
@@ -1619,7 +1654,8 @@ public static class ClearSimulator
                 if (e.StopUntil > t || e.Aim >= 0 || e.StandUntil > t) continue;
                 double move = e.Mire * (e.Tile == TerrainKind.Speedup ? SpeedupMove : 1) * (1 - Math.Min(0.8, e.SlowBy)) * (e.IberiaEnds >= t ? 1 - .04 * e.IberiaSlow : 1);
                 double travel = prof.Speed * move * w.Step;
-                e.S += e.LureUntil > t ? Math.Clamp(e.LurePosition - e.S, -travel, travel) : travel;
+                if (e.FearUntil > t) e.S = Math.Max(0, e.S - travel);
+                else e.S += e.LureUntil > t ? Math.Clamp(e.LurePosition - e.S, -travel, travel) : travel;
                 if (e.S >= path.Length)
                 {
                     e.Done = true;
@@ -1632,7 +1668,7 @@ public static class ClearSimulator
                 }
                 (e.X, e.Y) = path.At(e.S);
                 Locate(e);
-                if (!e.Flying && e.LureUntil <= t)
+                if (!e.Flying && e.LureUntil <= t && e.FearUntil <= t)
                 {
                     var cell = e.Cell;
                     e.Tile = TileAt(cell);   // the tile it now stands on (hidden there before anyone aims)
@@ -1804,7 +1840,19 @@ public static class ClearSimulator
                 }
             if (anyRegen)
                 foreach (var u in units)
-                    if (!u.Down && u.Spec.Regen > 0) u.Hp = Math.Min(u.MaxHp, u.Hp + u.Spec.Regen * w.Step);
+                {
+                    if (u.Down) continue;
+                    double regen = u.Spec.Regen;
+                    if (u.Spec.ElementBurstRegen > 0 && Array.Exists(u.GaugeReady, endTime => endTime > t))
+                        regen += u.Spec.ElementBurstRegen * u.MaxHp;
+                    if (regen > 0) u.Hp = Math.Min(u.MaxHp, u.Hp + regen * w.Step);
+                }
+            if (stormDuration > 0 && t + 1e-6 >= nextStorm)
+            {
+                nextStorm += 25;
+                foreach (var e in enemies)
+                    if (!e.Done && !e.Still) ApplyCold(e, stormDuration);
+            }
             if (anyBondPulse && t + 1e-6 >= bondTick)
             {
                 bondTick += 1;
@@ -2412,6 +2460,7 @@ public static class ClearSimulator
             EnemyDetails = observed?.Select(e => new SimEnemyDetail(e.Profile.Name, e.MaxHp, e.Taken, e.Seconds, e.Killed)).ToList(),
             ChargedChildLeaks = chargedChildLeaks,
             LeakedByName = leakedByName,
+            Deployments = units.Where(u => u.Spec.Summon is null).ToDictionary(u => u.Spec.Key, u => u.Deployments),
             Casts = units.Where(u => u.Spec.Skill is not null).ToDictionary(u => u.Spec.Key, u => u.Casts),
             StunsAround = units.ToDictionary(u => u.Spec.Key, u => u.StunsSeen),
             KillsInRange = units.ToDictionary(u => u.Spec.Key, u => u.KillsSeen),

@@ -61,7 +61,7 @@ public sealed partial class HostApi
         if (multi) assumptions.Add("多人按同档单人估计，队友的选择与共享资源会影响结果。");
         var cards = page.Cards.Select((c,i) => new AdaptCard(i,c?.Id,c?.Name,c?.Desc,null,null,null)).ToArray();
         var model = _adaptModel.Value;
-        string? reason = model is null || s.GameDataVersion.Value != model.Version ? "游戏数据版本和推荐模型对不上" :
+        string? reason = model is null || !SupportsModelVersion(s.GameDataVersion.Value, model.Version) ? "游戏数据版本和推荐模型对不上" :
             !model.Accepted ? "推荐还在调" : levels.Length == 0 ? "还没认出本局模式" :
             levels[0] == 0 ? "极速模拟没有机变" : cards.All(c => c.Id == null) ? "这类机变还认不出" : null;
         if (reason != null) return new("unavailable",reason,round,page.Family,basis,cards,assumptions.ToArray());

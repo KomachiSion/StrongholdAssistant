@@ -499,12 +499,6 @@
           "enemyName": "冰原卫法者",
           "iconPath": "icons/enemies/enemy_1191_krgrg.png",
           "weight": 10
-        },
-        {
-          "specialEnemyId": "enemy_1431_lrmzrd",
-          "enemyName": "注能魂灵法骸",
-          "iconPath": "icons/enemies/enemy_1431_lrmzrd.png",
-          "weight": 10
         }
       ],
       "secondHalfVariants": [
@@ -545,9 +539,9 @@
           "weight": 10
         },
         {
-          "specialEnemyId": "enemy_1431_lrmzrd_2",
-          "enemyName": "粹影魂灵法骸",
-          "iconPath": "icons/enemies/enemy_1431_lrmzrd_2.png",
+          "specialEnemyId": "enemy_1431_lrmzrd",
+          "enemyName": "注能魂灵法骸",
+          "iconPath": "icons/enemies/enemy_1431_lrmzrd.png",
           "weight": 10
         },
         {
@@ -555,6 +549,12 @@
           "enemyName": "假想敌：丛生",
           "iconPath": "icons/enemies/enemy_9040_accrit.png",
           "weight": 10
+        },
+        {
+          "specialEnemyId": "enemy_1431_lrmzrd_2",
+          "enemyName": "粹影魂灵法骸",
+          "iconPath": "icons/enemies/enemy_1431_lrmzrd_2.png",
+          "weight": 0
         }
       ]
     },
@@ -620,12 +620,6 @@
           "weight": 10
         },
         {
-          "specialEnemyId": "enemy_1104_lfkght_3",
-          "enemyName": "“左手”泰特斯·白杨",
-          "iconPath": "icons/enemies/enemy_1104_lfkght_3.png",
-          "weight": 10
-        },
-        {
           "specialEnemyId": "enemy_1133_harchn_2",
           "enemyName": "变异巨岩蛛α",
           "iconPath": "icons/enemies/enemy_1133_harchn_2.png",
@@ -636,6 +630,12 @@
           "enemyName": "萨卡兹子裔寄生者",
           "iconPath": "icons/enemies/enemy_9030_acpara.png",
           "weight": 10
+        },
+        {
+          "specialEnemyId": "enemy_1104_lfkght_3",
+          "enemyName": "“左手”泰特斯·白杨",
+          "iconPath": "icons/enemies/enemy_1104_lfkght_3.png",
+          "weight": 0
         }
       ]
     }

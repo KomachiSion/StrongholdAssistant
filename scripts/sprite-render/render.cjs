@@ -12,17 +12,18 @@ const root = path.resolve(__dirname, '../..');
 const args = process.argv.slice(2);
 const option = (key, fallback) => args.includes(key) ? args[args.indexOf(key) + 1] : fallback;
 const output = path.resolve(option('--out', path.join(root, 'out/214/rendered')));
-const assets = path.join(root, 'docs/research/refs/spine');
+const assets = path.resolve(option('--assets-cache', path.join(root, 'docs/research/refs/spine')));
+const dataDir = path.resolve(option('--data', path.join(root, 'data')));
 // 所有干员、皮肤和帧共用骨骼单位比例，禁止按各自外框归一。
 const pixelsPerUnit = 0.5;
 const read = p => JSON.parse(fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, ''));
 const summonOnly = args.includes('--summons');
 const prototypeOnly = args.includes('--prototypes') || summonOnly;
-const prototypes = summonOnly ? read(path.join(root, 'data/summons.json')).summons.map(s => ({ ...s, name: s.charId }))
-  : prototypeOnly ? read(path.join(root, 'data/prototypes.json')).prototypes : [];
-const operators = prototypeOnly ? prototypes : read(path.join(root, 'data/operators.json')).operators;
+const prototypes = summonOnly ? read(path.join(dataDir, 'summons.json')).summons.map(s => ({ ...s, name: s.charId }))
+  : prototypeOnly ? read(path.join(dataDir, 'prototypes.json')).prototypes : [];
+const operators = prototypeOnly ? prototypes : read(path.join(dataDir, 'operators.json')).operators;
 const extra = prototypeOnly ? Object.fromEntries(prototypes.map(p => [p.name, { ...p, skins: [] }]))
-  : read(path.join(root, 'data/codex_extra.json')).operators;
+  : read(path.join(dataDir, 'codex_extra.json')).operators;
 fs.mkdirSync(output, { recursive: true });
 fs.mkdirSync(assets, { recursive: true });
 

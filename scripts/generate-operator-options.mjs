@@ -1,5 +1,6 @@
 // 从仓库根目录运行：node scripts/generate-operator-options.mjs <森空岛 resource.json> <activity_table.json> <素材缓存目录>
 // resource 来源：https://zonai.skland.com/web/v1/game/garrison/guide/resource
+import selectSeason from './gamedata/season.cjs';
 import fs from 'node:fs'
 import path from 'node:path'
 
@@ -7,7 +8,7 @@ const read = p => JSON.parse(fs.readFileSync(p, 'utf8'))
 const [resourcePath, activityPath, cache] = process.argv.slice(2)
 const resource = read(resourcePath)
 if (resource.code !== 0) throw new Error('森空岛资源响应失败')
-const season = read(activityPath).activity.AUTOCHESS.act3autochess.V3_1
+const season = selectSeason(read(activityPath)).data
 const extra = read('data/codex_extra.json')
 const mock = read('src/ui/src/lib/mock/catalog.json')
 // 分享码按宿主的数据顺序编码，预览目录的盟约也使用同一顺序。

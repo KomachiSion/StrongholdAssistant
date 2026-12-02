@@ -66,14 +66,16 @@ public sealed class SpriteModelMatcher : IDisposable
         return Fuse(Predict(crop), templates);
     }
 
+    internal bool HasClass(string name) => _indices.ContainsKey(name);
+
     public string[] Shortlist(float[] logits, IEnumerable<string> names, int count)
-        => names.Distinct().OrderByDescending(n => logits[_indices[n]]).Take(count).ToArray();
+        => names.Where(HasClass).Distinct().OrderByDescending(n => logits[_indices[n]]).Take(count).ToArray();
 
     internal string[] TemplateCandidates(float[] logits, string[] eligible, int count = 4)
     {
         var first = Shortlist(logits, eligible, count);
         // 被浮签、箭头盖住时，模型会把这些同阶外观排出前四；补比模板仍受本局候选池限制。
-        return first.Concat(eligible.Where(name => name switch
+        return first.Concat(eligible.Where(name => !HasClass(name))).Concat(eligible.Where(name => name switch
         {
             "凯瑟琳" or "罗比菈塔" => first.Contains("风絮"),
             "慕斯" => first.Contains("陨星"),
@@ -84,11 +86,12 @@ public sealed class SpriteModelMatcher : IDisposable
     }
 
     internal bool Confident(float[] logits, string[] eligible, string winner)
-        => eligible.Length > 1 && eligible.Sum(n => Math.Exp((double)logits[_indices[n]] - logits[_indices[winner]])) <= 1 / .99;
+        => eligible.Length > 1 && eligible.All(HasClass) && eligible.Sum(n => Math.Exp((double)logits[_indices[n]] - logits[_indices[winner]])) <= 1 / .99;
 
     internal bool StronglySupports(float[] logits, SpriteCandidate[] templates, string name)
     {
         // 以本次实际参与融合的名字为分母，与 Fuse 的概率口径一致。
+        if (!HasClass(name) || templates.Any(c => !HasClass(c.Name))) return false;
         double winner = logits[_indices[name]];
         return templates.Sum(c => Math.Exp(logits[_indices[c.Name]] - winner)) <= 1 / .9;
     }
@@ -96,11 +99,10 @@ public sealed class SpriteModelMatcher : IDisposable
     public SpriteCandidate[] Fuse(float[] logits, IReadOnlyList<SpriteCandidate> templates)
     {
         if (templates.Count == 0) return [];
-        double max = templates.Max(c => (double)logits[_indices[c.Name]]);
-        var weights = templates.Select(c => Math.Exp(logits[_indices[c.Name]] - max)).ToArray();
-        double sum = weights.Sum();
-        return templates.Select((c, i) => new SpriteCandidate(c.Name,
-            (1 - _modelWeight) * c.Score + _modelWeight * weights[i] / sum))
+        var probabilities = Probabilities(logits, templates);
+        // 模型没有新干员的类别；保留其独立模板分，避免挤掉新模板或借用其他干员的概率。
+        return templates.Select((c, i) => HasClass(c.Name) ? new SpriteCandidate(c.Name,
+            (1 - _modelWeight) * c.Score + _modelWeight * probabilities[i]) : c)
             .OrderByDescending(c => c.Score).ToArray();
     }
 
@@ -108,8 +110,10 @@ public sealed class SpriteModelMatcher : IDisposable
     public double[] Probabilities(float[] logits, IReadOnlyList<SpriteCandidate> templates)
     {
         if (templates.Count == 0) return [];
-        double max = templates.Max(c => (double)logits[_indices[c.Name]]);
-        var weights = templates.Select(c => Math.Exp(logits[_indices[c.Name]] - max)).ToArray();
+        var known = templates.Where(c => HasClass(c.Name)).ToArray();
+        if (known.Length == 0) return new double[templates.Count];
+        double max = known.Max(c => (double)logits[_indices[c.Name]]);
+        var weights = templates.Select(c => HasClass(c.Name) ? Math.Exp(logits[_indices[c.Name]] - max) : 0).ToArray();
         double sum = weights.Sum();
         return weights.Select(w => w / sum).ToArray();
     }

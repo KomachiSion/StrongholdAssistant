@@ -95,9 +95,9 @@ public sealed class BoardRoutesTests
                     Assert.DoesNotContain(new RoutePoint(-.5, 3.5), points);
                     if (route.Boss)
                     {
-                        // 模板的首个巡逻点：左侧 (7,4)，右侧铳/鳍 (9,2)、矩兽 (9,4)。
-                        var first = new RoutePoint(6.5, route.Side == "right" && level.Name != "h07_11" ? 2.5 : .5);
-                        Assert.Equal(first, points[^1]);
+                        // 2.8.01 的首领在两个巡逻点间折返。右侧已镜像，单人与多人使用同一组相对坐标。
+                        Assert.Equal(new RoutePoint(6.5, 3.5), points[^1]);
+                        Assert.Contains(new RoutePoint(.5, 3.5), points);
                     }
                 }
                 // 铳的三个随从也有巡逻路线，按模板出生动作顺序核对首个巡逻点。
@@ -115,74 +115,39 @@ public sealed class BoardRoutesTests
     }
 
 
-    // 从 docs/research/141-video-paths.json 的 114 个 observed 小段提取折点。
-    // 内嵌观测值使公开导出的测试不依赖调研文件；38 个未展示的出生段不作观测。
-    // 当前例外为空：补算障碍后的 RULD 吻合全部可读小段。
-    public static IEnumerable<object[]> VideoPatrolCases()
-    {
-        (string Clip, string Map, string Level, string Side, string Paths)[] observations =
-        [
-            ("01", "m02", "h07_02", "left", "7,1 1,1 1,4;1,4 4,4 4,2 7,2 7,3;7,3 7,1"),
-            ("01", "m02", "h07_02", "right", "9,3 9,2 12,2 12,4 15,4;15,4 15,1 9,1;9,1 9,3"),
-            ("02", "m03", "h08_02", "left", "7,1 4,1 4,3 3,3 3,4 1,4;1,4 7,4 7,3;7,3 7,1"),
-            ("02", "m03", "h08_02", "right", "9,3 9,4 15,4;15,4 13,4 13,3 12,3 12,1 9,1;9,1 9,3"),
-            ("03", "m04", "h07_02", "left", "7,1 7,2 2,2 2,4 1,4;1,4 2,4 2,3 7,3;7,3 7,1"),
-            ("03", "m04", "h07_02", "right", "9,3 14,3 14,4 15,4;15,4 14,4 14,2 9,2 9,1;9,1 9,3"),
-            ("04", "m05", "h08_02", "left", "7,1 7,4 5,4 5,1 3,1 3,4 1,4;1,4 3,4 3,1 5,1 5,4 7,4 7,3;7,3 7,1"),
-            ("04", "m05", "h08_02", "right", "9,3 9,4 11,4 11,1 13,1 13,4 15,4;15,4 13,4 13,1 11,1 11,4 9,4 9,1;9,1 9,3"),
-            ("05", "m06", "h07_02", "left", "7,1 5,1 5,4 1,4;1,4 7,4 7,3;7,3 7,1"),
-            ("05", "m06", "h07_02", "right", "9,3 9,4 15,4;15,4 11,4 11,1 9,1;9,1 9,3"),
-            ("06", "m09", "h08_02", "left", "7,1 1,1 1,4;1,4 3,4 3,2 5,2 5,1 7,1 7,3;7,3 7,1"),
-            ("06", "m09", "h08_02", "right", "9,3 9,1 15,1 15,4;15,4 15,1 9,1;9,1 9,3"),
-            ("07", "m10", "h07_02", "left", "7,1 2,1 2,4 1,4;1,4 4,4 4,2 7,2 7,3;7,3 7,1"),
-            ("07", "m10", "h07_02", "right", "9,3 10,3 10,2 12,2 12,4 15,4;15,4 14,4 14,1 9,1;9,1 9,3"),
-            ("08", "m11", "h08_02", "left", "7,1 4,1 4,2 1,2 1,4;1,4 4,4 4,3 7,3;7,3 7,1"),
-            ("08", "m11", "h08_02", "right", "9,3 12,3 12,4 15,4;15,4 15,2 12,2 12,1 9,1;9,1 9,3"),
-            ("09", "m12", "h07_02", "left", "7,1 7,2 5,2 5,1 3,1 3,2 1,2 1,4;1,4 1,3 3,3 3,4 7,4 7,3;7,3 7,1"),
-            ("09", "m12", "h07_02", "right", "9,3 9,4 13,4 13,3 15,3 15,4;15,4 15,2 13,2 13,1 11,1 11,2 9,2 9,1;9,1 9,3"),
-            ("10", "m01", "h08_02", "left", "7,1 2,1 2,4 1,4;1,4 2,4 2,1 7,1 7,3;7,3 7,1"),
-            ("10", "m01", "h08_02", "right", "9,3 10,3 10,1 14,1 14,4 15,4;15,4 14,4 14,1 9,1;9,1 9,3"),
-            ("11", "m02", "h07_11", "left", "7,1 1,1 1,4;1,4 4,4 4,2 7,2 7,3;7,3 7,1"),
-            ("11", "m02", "h07_11", "right", "9,1 15,1 15,4;15,4 12,4 12,2 9,2 9,3;9,3 9,1"),
-            ("12", "m03", "h07_11", "left", "7,1 4,1 4,3 3,3 3,4 1,4;1,4 7,4 7,3;7,3 7,1"),
-            ("12", "m03", "h07_11", "right", "9,1 12,1 12,3 13,3 13,4 15,4;15,4 9,4 9,3;9,3 9,1"),
-            ("13", "m05", "h07_11", "left", "7,1 7,4 5,4 5,1 3,1 3,4 1,4;1,4 3,4 3,1 5,1 5,4 7,4 7,3;7,3 7,1"),
-            ("13", "m05", "h07_11", "right", "9,1 9,4 11,4 11,1 13,1 13,4 15,4;15,4 13,4 13,1 11,1 11,4 9,4 9,3;9,3 9,1"),
-            ("14", "m09", "h07_11", "left", "7,1 1,1 1,4;1,4 3,4 3,2 5,2 5,1 7,1 7,3;7,3 7,1"),
-            ("14", "m09", "h07_11", "right", "9,1 15,1 15,4;15,4 15,1 9,1 9,3;9,3 9,1"),
-            ("15", "m06", "h07_11", "left", "7,1 5,1 5,4 1,4;1,4 7,4 7,3;7,3 7,1"),
-            ("15", "m06", "h07_11", "right", "9,1 11,1 11,4 15,4;15,4 9,4 9,3;9,3 9,1"),
-            ("16", "m10", "h07_11", "left", "7,1 2,1 2,4 1,4;1,4 4,4 4,2 7,2 7,3;7,3 7,1"),
-            ("16", "m10", "h07_11", "right", "9,1 14,1 14,4 15,4;15,4 12,4 12,2 9,2 9,3;9,3 9,1"),
-            ("17", "m11", "h07_11", "left", "7,1 4,1 4,2 1,2 1,4;1,4 4,4 4,3 7,3;7,3 7,1"),
-            ("17", "m11", "h07_11", "right", "9,1 12,1 12,2 15,2 15,4;15,4 12,4 12,3 9,3;9,3 9,1"),
-            ("18", "m12", "h07_11", "left", "7,1 7,2 5,2 5,1 3,1 3,2 1,2 1,4;1,4 1,3 3,3 3,4 7,4 7,3;7,3 7,1"),
-            ("18", "m12", "h07_11", "right", "9,1 9,2 11,2 11,1 13,1 13,2 15,2 15,4;15,4 15,3 13,3 13,4 9,4 9,3;9,3 9,1"),
-            ("19", "m01", "h07_11", "left", "7,1 2,1 2,4 1,4;1,4 2,4 2,1 7,1 7,3;7,3 7,1"),
-            ("19", "m01", "h07_11", "right", "9,1 14,1 14,4 15,4;15,4 14,4 14,1 9,1 9,3;9,3 9,1"),
-        ];
-        foreach (var item in observations)
-            foreach (var (points, index) in item.Paths.Split(';').Select((p, i) => (p, i)))
-                yield return [ $"{item.Clip}-{item.Side[0]}{index + 1}{(index + 1) % 3 + 1}", item.Map, item.Level, item.Side, points ];
-    }
-
+    // 新表中首领从 (8,3) 出生，在 (7,4)、(1,4) 间折返；保留各地形两侧的折点以检验等长路取向。
+    // 旧录像的 114 个三点巡逻片段另由 scripts/test-garrison-patrols.mjs 对照同一寻路器。
     [Theory]
-    [MemberData(nameof(VideoPatrolCases))]
-    public void GeneratedPatrolCellsMatchEveryObservedVideoSegment(string id, string mapId, string levelId, string side, string corners)
+    [InlineData("m01", "7,1 2,1 2,4", "6,4 6,1 2,1 2,4", "2,4 2,1 7,1")]
+    [InlineData("m02", "7,2 4,2 4,4", "7,2 4,2 4,4", "4,4 4,2 7,2")]
+    [InlineData("m03", "", "", "")]
+    [InlineData("m04", "7,3 2,3 2,4", "6,4 6,3 2,3 2,4", "2,4 2,3 7,3")]
+    [InlineData("m05", "5,4 5,1 3,1 3,4", "5,4 5,1 3,1 3,4", "3,4 3,1 5,1 5,4")]
+    [InlineData("m06", "", "", "")]
+    [InlineData("m09", "5,4 5,2 3,2 3,4", "5,4 5,2 3,2 3,4", "3,4 3,2 5,2 5,4")]
+    [InlineData("m10", "7,2 4,2 4,4", "7,3 6,3 6,2 4,2 4,4", "4,4 4,2 7,2")]
+    [InlineData("m11", "7,3 4,3 4,4", "7,3 4,3 4,4", "4,4 4,3 7,3")]
+    [InlineData("m12", "3,4 3,3 1,3", "3,4 3,3 1,3", "1,3 3,3 3,4")]
+    public void CurrentBossPatrolsVisitBothCheckpointsOnEachSide(string mapId, string left, string right, string back)
     {
         using var doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(Data, "garrison_routes.json")));
-        var routes = doc.RootElement.GetProperty("maps").GetProperty(mapId).GetProperty("levels")
-            .GetProperty(levelId).GetProperty("routes").Deserialize<EnemyRoute[]>(HostApi.JsonOptions)!;
-        var route = Assert.Single(routes, r => r.Boss && r.Side == side);
-        var actual = ExpandCells(Assert.Single(route.Segments).Select(p =>
-            (side == "right" ? 16 - (int)(p.Col + .5) : (int)(p.Col + .5), (int)(p.Row + .5))));
-        var expected = ExpandCells(corners.Split(' ').Select(p =>
+        var levels = doc.RootElement.GetProperty("maps").GetProperty(mapId).GetProperty("levels");
+        foreach (var level in levels.EnumerateObject())
         {
-            var xy = p.Split(',').Select(int.Parse).ToArray();
-            return (xy[0], xy[1]);
-        }));
-        Assert.True(Enumerable.Range(0, Math.Max(0, actual.Count - expected.Count + 1))
-            .Any(i => actual.Skip(i).Take(expected.Count).SequenceEqual(expected)), id);
+            var routes = level.Value.GetProperty("routes").Deserialize<EnemyRoute[]>(HostApi.JsonOptions)!;
+            foreach (var route in routes.Where(r => r.Boss && r.Patrol))
+            {
+                var outward = route.Side == "right" ? right : left;
+                var corners = $"8,3 7,3 7,4 {outward} 1,4 {back} 7,4";
+                var expected = ExpandCells(corners.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(p =>
+                {
+                    var xy = p.Split(',').Select(int.Parse).ToArray();
+                    return (xy[0], xy[1]);
+                }));
+                var actual = ExpandCells(Assert.Single(route.Segments).Select(p => ((int)(p.Col + .5), (int)(p.Row + .5))));
+                Assert.Equal(expected, actual);
+            }
+        }
     }
 
     [Fact]

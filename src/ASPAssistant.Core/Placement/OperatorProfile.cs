@@ -234,6 +234,7 @@ public sealed class TalentLevel : TalentEffect
     [JsonPropertyName("crit")] public double Crit { get; set; }
     /// <summary>Damage dealt + this.</summary>
     [JsonPropertyName("dmg")] public double Dmg { get; set; }
+    [JsonPropertyName("elementBurstRegen")] public double ElementBurstRegen { get; set; }
     [JsonPropertyName("defIgnore")] public double DefIgnore { get; set; }
     [JsonPropertyName("defIgnoreRatio")] public double DefIgnoreRatio { get; set; }
     [JsonPropertyName("resIgnore")] public double ResIgnore { get; set; }
@@ -353,6 +354,7 @@ public class OperatorProfile
         Potential.Take(Math.Clamp(potential, 0, 5)).Sum(p => p.GetValueOrDefault(stat));
     public ChessStats? StatsFor(bool elite) => elite ? EliteStats ?? NormalStats : NormalStats;
     [JsonPropertyName("roles")] public List<string> Roles { get; set; } = [];
+    [JsonPropertyName("eliteStack")] public OperatorStackInfo? EliteStack { get; set; }
     [JsonPropertyName("stack")] public OperatorStackInfo? Stack { get; set; }
     /// <summary>Covenants whose layers make this operator stronger (吃层核心).</summary>
     [JsonPropertyName("consumes")] public List<string> Consumes { get; set; } = [];

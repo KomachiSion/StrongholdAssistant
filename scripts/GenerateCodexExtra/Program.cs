@@ -5,7 +5,7 @@ using System.Text.RegularExpressions;
 
 // 从仓库根目录运行，第二个参数可指定换季后的版本路径。
 var root = JsonNode.Parse(File.ReadAllText(args[0]))!;
-var season = args.Length > 1 ? args[1] : "act3autochess/V3_1";
+var season = args.Length > 1 ? args[1] : Read("strategies")["season"]!.GetValue<string>();
 var data = root["activity"]!["AUTOCHESS"]!;
 foreach (var part in season.Split('/')) data = data[part]!;
 JsonNode Read(string file) => JsonNode.Parse(File.ReadAllText($"data/{file}.json"))!;
@@ -24,6 +24,8 @@ foreach (var directory in Directory.GetDirectories("data/operator_avatars"))
 // 策略赠送棋子没有头像模板，使用数据表中的角色编号。
 skins["char_618_acrbot.png"] = "暴躁铁皮";
 skins["char_616_pithst.png"] = "Pith（优等生）";
+foreach (var (name, op) in previousOperators.AsObject())
+    if (op?["charId"] is { } id) skins[Text(id) + ".png"] = name;
 var traps = data["trapChessDataDict"]!.AsObject();
 var effects = data["effectInfoDataDict"]!;
 string EquipmentName(string id) => Text(effects[Text(traps[id]!["effectId"])]!["effectName"]);
@@ -74,7 +76,7 @@ foreach (var op in operators)
 {
     var name = Text(op!["name"]);
     // 自选名单来自攻略目录，游戏表只有空格子；保留已录入的角色编号与装备栏。
-    if (op["diy"]?.GetValue<bool>() == true)
+    if (op["diy"]?.GetValue<bool>() == true || op["inShopPool"]?.GetValue<bool>() == false)
     {
         extraOperators[name] = previousOperators[name]!.DeepClone();
         continue;
@@ -157,13 +159,14 @@ foreach (var boss in Read("bosses")["bosses"]!.AsArray())
 }
 var output = new JsonObject { ["equipment"] = extraEquipment, ["operators"] = extraOperators, ["bosses"] = extraBosses,
     ["modes"] = new JsonArray(allModes.Select(m => (JsonNode)new JsonObject { ["id"] = Text(m["modeId"]), ["name"] = Text(m["name"]) }).ToArray()) };
-// 技能与模组由 generate-operator-options.mjs 从攻略资源生成，本脚本保留这些字段。
+// 可选技能、模组和皮肤来自独立的目录生成步骤。
 foreach (var (name, op) in extraOperators)
-    foreach (var field in new[] { "skills", "modules", "defaultSkill", "defaultModule" })
+    foreach (var field in new[] { "skills", "modules", "defaultSkill", "defaultModule", "skins" })
         if (previousOperators[name] is JsonObject previous && previous.ContainsKey(field))
             op![field] = previous[field]?.DeepClone();
 File.WriteAllText("data/codex_extra.json", output.ToJsonString(new JsonSerializerOptions(JsonSerializerOptions.Default) { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping }) + "\n");
 // 预览目录保留既有内容和顺序，只同步本次新增的编号。
+if (args.Contains("--data-only")) return;
 var mockPath = "src/ui/src/lib/mock/catalog.json";
 var mock = JsonNode.Parse(File.ReadAllText(mockPath))!;
 foreach (var (category, field) in new[] { ("operators", "charId"), ("equipment", "itemId") })

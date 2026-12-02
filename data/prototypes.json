@@ -1,9 +1,9 @@
 {
-  "season": "act3autochess/V3_1",
+  "season": "act3autochess/V3_1_1",
   "source": "https://github.com/Kengxxiao/ArknightsGameData/tree/master/zh_CN/gamedata/excel",
   "hashes": {
-    "activity_table": "8a4327bb9651f875c67990e3a2faab2ba8fe81559d322cdbd27bf34bf0f7169d",
-    "character_table": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52"
+    "activity_table": "354058e773ef2b88fea593b521bc3cbc0f03d2d19867a0545c128a015d7cc457",
+    "character_table": "f33a2c26f49ae2267088d32074dc018a9ec93cb2159dc90617a3ae601ba2e8e5"
   },
   "prototypes": [
     {
@@ -199,7 +199,8 @@
       "prototypeId": null,
       "skillIndex": 0,
       "bonds": [
-        "egirShip"
+        "egirShip",
+        "indomShip"
       ]
     },
     {
@@ -279,7 +280,8 @@
       "prototypeId": null,
       "skillIndex": 1,
       "bonds": [
-        "arcaneShip"
+        "arcaneShip",
+        "skillfulShip"
       ]
     },
     {
@@ -345,7 +347,8 @@
       "prototypeId": null,
       "skillIndex": 0,
       "bonds": [
-        "yanShip"
+        "yanShip",
+        "steadShip"
       ]
     },
     {
@@ -384,7 +387,8 @@
       "prototypeId": null,
       "skillIndex": 0,
       "bonds": [
-        "swiftShip"
+        "swiftShip",
+        "skillfulShip"
       ]
     },
     {
@@ -397,7 +401,8 @@
       "prototypeId": null,
       "skillIndex": 1,
       "bonds": [
-        "siracusaShip"
+        "siracusaShip",
+        "soloShip"
       ]
     },
     {
@@ -415,6 +420,19 @@
       ]
     },
     {
+      "name": "镜匠",
+      "tier": 1,
+      "order": 20,
+      "profession": "TANK",
+      "branch": "primprotector",
+      "prototype": null,
+      "prototypeId": null,
+      "skillIndex": 1,
+      "bonds": [
+        "emptyShip"
+      ]
+    },
+    {
       "name": "折光",
       "tier": 2,
       "order": 1,
@@ -424,7 +442,8 @@
       "prototypeId": null,
       "skillIndex": 1,
       "bonds": [
-        "lethaniaShip"
+        "lethaniaShip",
+        "preciShip"
       ]
     },
     {
@@ -647,22 +666,9 @@
       ]
     },
     {
-      "name": "矩",
-      "tier": 2,
-      "order": 18,
-      "profession": "SNIPER",
-      "branch": "siegesniper",
-      "prototype": null,
-      "prototypeId": null,
-      "skillIndex": 1,
-      "bonds": [
-        "yanShip"
-      ]
-    },
-    {
       "name": "星极",
       "tier": 2,
-      "order": 19,
+      "order": 18,
       "profession": "WARRIOR",
       "branch": "artsfghter",
       "prototype": null,
@@ -675,7 +681,7 @@
     {
       "name": "瑰盐",
       "tier": 2,
-      "order": 20,
+      "order": 19,
       "profession": "MEDIC",
       "branch": "ringhealer",
       "prototype": null,
@@ -689,20 +695,21 @@
     {
       "name": "真理",
       "tier": 2,
-      "order": 21,
+      "order": 20,
       "profession": "SUPPORT",
       "branch": "slower",
       "prototype": null,
       "prototypeId": null,
       "skillIndex": 1,
       "bonds": [
-        "ursusShip"
+        "ursusShip",
+        "arcaneShip"
       ]
     },
     {
       "name": "铸铁",
       "tier": 2,
-      "order": 22,
+      "order": 21,
       "profession": "WARRIOR",
       "branch": "artsfghter",
       "prototype": null,
@@ -715,20 +722,21 @@
     {
       "name": "星源",
       "tier": 2,
-      "order": 23,
+      "order": 22,
       "profession": "CASTER",
       "branch": "chain",
       "prototype": null,
       "prototypeId": null,
       "skillIndex": 0,
       "bonds": [
-        "deputShip"
+        "deputShip",
+        "miraShip"
       ]
     },
     {
       "name": "安哲拉",
       "tier": 2,
-      "order": 24,
+      "order": 23,
       "profession": "SNIPER",
       "branch": "longrange",
       "prototype": null,
@@ -737,6 +745,20 @@
       "bonds": [
         "egirShip",
         "deputShip"
+      ]
+    },
+    {
+      "name": "截云",
+      "tier": 2,
+      "order": 24,
+      "profession": "SNIPER",
+      "branch": "aoesniper",
+      "prototype": null,
+      "prototypeId": null,
+      "skillIndex": 0,
+      "bonds": [
+        "yanShip",
+        "preciShip"
       ]
     },
     {
@@ -793,7 +815,7 @@
       "skillIndex": 0,
       "bonds": [
         "iberiaShip",
-        "indomShip"
+        "skillfulShip"
       ]
     },
     {
@@ -862,7 +884,8 @@
       "skillIndex": 1,
       "bonds": [
         "kjeragShip",
-        "emptyShip"
+        "emptyShip",
+        "swiftShip"
       ]
     },
     {
@@ -1006,22 +1029,9 @@
       ]
     },
     {
-      "name": "乌有",
-      "tier": 3,
-      "order": 20,
-      "profession": "SPECIAL",
-      "branch": "merchant",
-      "prototype": null,
-      "prototypeId": null,
-      "skillIndex": 1,
-      "bonds": [
-        "yanShip"
-      ]
-    },
-    {
       "name": "历阵锐枪芬",
       "tier": 3,
-      "order": 21,
+      "order": 20,
       "profession": "PIONEER",
       "branch": "charger",
       "prototype": null,
@@ -1035,7 +1045,7 @@
     {
       "name": "凯瑟琳",
       "tier": 3,
-      "order": 22,
+      "order": 21,
       "profession": "SUPPORT",
       "branch": "craftsman",
       "prototype": null,
@@ -1049,7 +1059,7 @@
     {
       "name": "风丸",
       "tier": 3,
-      "order": 24,
+      "order": 23,
       "profession": "SPECIAL",
       "branch": "dollkeeper",
       "prototype": null,
@@ -1062,7 +1072,7 @@
     {
       "name": "至简",
       "tier": 3,
-      "order": 25,
+      "order": 24,
       "profession": "CASTER",
       "branch": "funnel",
       "prototype": null,
@@ -1075,7 +1085,7 @@
     {
       "name": "奥尔佳",
       "tier": 3,
-      "order": 26,
+      "order": 25,
       "profession": "WARRIOR",
       "branch": "instructor",
       "prototype": null,
@@ -1089,7 +1099,7 @@
     {
       "name": "青枳",
       "tier": 3,
-      "order": 27,
+      "order": 26,
       "profession": "PIONEER",
       "branch": "pioneer",
       "prototype": null,
@@ -1098,6 +1108,19 @@
       "bonds": [
         "steadShip",
         "swiftShip"
+      ]
+    },
+    {
+      "name": "诗怀雅",
+      "tier": 3,
+      "order": 27,
+      "profession": "WARRIOR",
+      "branch": "instructor",
+      "prototype": null,
+      "prototypeId": null,
+      "skillIndex": 0,
+      "bonds": [
+        "yanShip"
       ]
     },
     {
@@ -1110,8 +1133,7 @@
       "prototypeId": "char_612_accast",
       "skillIndex": 2,
       "bonds": [
-        "lethaniaShip",
-        "preciShip"
+        "lethaniaShip"
       ]
     },
     {
@@ -1152,8 +1174,7 @@
       "prototypeId": null,
       "skillIndex": 2,
       "bonds": [
-        "ursusShip",
-        "arcaneShip"
+        "ursusShip"
       ]
     },
     {
@@ -1194,8 +1215,7 @@
       "prototypeId": "char_610_acfend",
       "skillIndex": 2,
       "bonds": [
-        "yanShip",
-        "steadShip"
+        "yanShip"
       ]
     },
     {
@@ -1222,8 +1242,7 @@
       "prototypeId": "char_614_acsupo",
       "skillIndex": 2,
       "bonds": [
-        "kjeragShip",
-        "swiftShip"
+        "kjeragShip"
       ]
     },
     {
@@ -1236,8 +1255,7 @@
       "prototypeId": "char_615_acspec",
       "skillIndex": 2,
       "bonds": [
-        "egirShip",
-        "indomShip"
+        "egirShip"
       ]
     },
     {
@@ -1511,7 +1529,8 @@
       "prototypeId": "char_601_cguard",
       "skillIndex": 2,
       "bonds": [
-        "iberiaShip"
+        "iberiaShip",
+        "soloShip"
       ]
     },
     {
@@ -1636,7 +1655,8 @@
       "prototypeId": "char_614_acsupo",
       "skillIndex": 2,
       "bonds": [
-        "siracusaShip"
+        "siracusaShip",
+        "docShip"
       ]
     },
     {
@@ -1719,7 +1739,8 @@
       "prototypeId": null,
       "skillIndex": 2,
       "bonds": [
-        "arcaneShip"
+        "arcaneShip",
+        "swiftShip"
       ]
     },
     {
@@ -1897,7 +1918,8 @@
       "prototypeId": "char_612_accast",
       "skillIndex": 2,
       "bonds": [
-        "siracusaShip"
+        "siracusaShip",
+        "arcaneShip"
       ]
     },
     {
@@ -2063,7 +2085,8 @@
       "prototypeId": "char_611_acnipe",
       "skillIndex": 2,
       "bonds": [
-        "preciShip"
+        "preciShip",
+        "swiftShip"
       ]
     },
     {

@@ -44,12 +44,25 @@ internal sealed class ShopEncoder
     private sealed record PreviewCatalog(Dictionary<string, string> Aliases, Dictionary<string, int[]> Modes,
         Dictionary<string, int>[] Tables, float[][] Waves);
     private readonly PreviewCatalog _previews;
-    public ShopEncoder(string directory)
+    public ShopEncoder(string directory, JsonElement? catalog = null, IEnumerable<Strategy>? strategies = null)
     {
         _spec = JsonSerializer.Deserialize<Spec>(File.ReadAllText(Path.Combine(directory, "catalog.json")), HostApi.JsonOptions)!;
         _previews = JsonSerializer.Deserialize<PreviewCatalog>(File.ReadAllText(Path.Combine(directory, "preview.json")), HostApi.JsonOptions)!;
         _ops = _spec.Operators.Select((o, i) => (o, i)).Where(x => x.o.CharId != null).ToDictionary(x => x.o.CharId!, x => x.i);
         _items = _spec.Items.Select((o, i) => (o, i)).ToDictionary(x => x.o.GetProperty("id").GetString()!, x => x.i);
+        // 训练时的行号不可移动。按稳定角色编号更新该行的盟约，自选槽沿用模型槽位。
+        if (catalog is { } current)
+        {
+            var bondIndices = _spec.Covenants.Select((b, i) => (b.ProductId, i)).ToDictionary(x => x.ProductId, x => x.i);
+            foreach (var op in current.GetProperty("operators").EnumerateArray())
+            {
+                if (!_ops.TryGetValue(op.GetProperty("charId").GetString()!, out int i)) continue;
+                var bonds = op.GetProperty("core").EnumerateArray().Concat(op.GetProperty("extra").EnumerateArray());
+                _spec.Operators[i] = _spec.Operators[i] with { Covenants = bonds.Select(b => bondIndices[b.GetString()!]).ToArray() };
+            }
+        }
+        if (strategies != null)
+            foreach (var strategy in strategies) _spec.InitialHp[strategy.Id] = strategy.InitialHp;
     }
 
     private int OperatorIndex(MatchState state, string? id, int? tier)
@@ -67,7 +80,7 @@ internal sealed class ShopEncoder
         var o = new ShopObservation();
         void Block(string name) { o.Available = false; o.Missing.Add(name); }
         if (!_spec.Modes.TryGetValue(s.ModeId.Value ?? "", out var mode)) { Block("mode"); return o; }
-        if (s.GameDataVersion.Value != "act3autochess@V3_1") Block("gameDataVersion");
+        if (!HostApi.SupportsModelVersion(s.GameDataVersion.Value, "act3autochess@V3_1")) Block("gameDataVersion");
         var round = s.Round.Value;
         int money = s.Money.Value ?? -1, level = s.Level.Value ?? 0;
         if (round is not > 0 || money < 0 || !mode.Shop.TryGetValue(level, out _)) Block("economy");
@@ -252,9 +265,9 @@ internal sealed class ShopPolicy : IDisposable
     internal const string ModelId = "garrison-sp3-v0.1-06d6bf9";
     internal ShopEncoder Encoder { get; }
     private readonly InferenceSession _session;
-    public ShopPolicy(string directory)
+    public ShopPolicy(string directory, JsonElement? catalog = null, IEnumerable<Strategy>? strategies = null)
     {
-        Encoder = new(directory);
+        Encoder = new(directory, catalog, strategies);
         using var options = new SessionOptions { IntraOpNumThreads = 1, InterOpNumThreads = 1 };
         _session = new(Path.Combine(directory, "sp3.onnx"), options);
     }

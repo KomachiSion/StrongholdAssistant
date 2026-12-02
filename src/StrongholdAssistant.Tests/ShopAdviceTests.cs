@@ -58,6 +58,54 @@ public sealed class ShopAdviceTests(ITestOutputHelper output)
     }
 
     [Fact]
+    public async Task CurrentSeasonUsesTrainedRowForRenumberedOperatorAndRejectsUnknownIdentities()
+    {
+        var directory = Directory.CreateTempSubdirectory();
+        var api = await HostApi.CreateAsync(Data, directory.FullName);
+        try
+        {
+            var policy = ((Lazy<ShopPolicy>)typeof(HostApi).GetField("_shopPolicy",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.GetValue(api)!).Value;
+            var version = api.GetMatchState().GameDataVersion;
+            Assert.Equal("act3autochess@V3_1_1", version.Value);
+            var samples = JsonSerializer.Deserialize<Example[]>(File.ReadAllText(
+                Path.Combine(AppContext.BaseDirectory, "TestData", "shop-policy.json")), HostApi.JsonOptions)!;
+            bool ready = false;
+            foreach (var e in samples)
+            {
+                var cards = e.State.Shop.ToArray();
+                int slot = Array.FindIndex(cards, c => c.Kind.Value == "operator" && c.Bought.Value == false);
+                int token = slot - e.Context.EquipmentSlot!.Value - 1;
+                var known = new MatchEntity { Id = MatchFact<string?>.Of("char_1036_fang2") };
+                cards[slot] = cards[slot] with { Card = MatchFact<MatchEntity?>.Of(known), Tier = MatchFact<int?>.Of(3) };
+                var state = e.State with { GameDataVersion = version, Shop = cards };
+                var encoded = policy.Encoder.Encode(state, e.Context);
+                Assert.True(encoded.Available, string.Join(",", encoded.Missing));
+                // 模型行 63 的训练棋子是 chess_char_3_21_a；本版角色占用 chess_char_3_20_a。
+                Assert.Equal(63L, encoded.Inputs.Single(t => t.Name == "shop").AsTensor<long>()[0, token]);
+                var advice = policy.Predict(1, state, e.Context);
+                ready |= advice.Status == "ready";
+                output.WriteLine($"第 {state.Round.Value} 回合，历阵锐枪芬：{advice.Status} {advice.Action}");
+                foreach (var id in new[] { "char_308_swire", "char_4078_bdhkgt", "char_4169_caledo" })
+                {
+                    var unknown = new MatchEntity { Id = MatchFact<string?>.Of(id) };
+                    cards[slot] = cards[slot] with { Card = MatchFact<MatchEntity?>.Of(unknown) };
+                    var unavailable = policy.Predict(2, state, e.Context);
+                    Assert.Equal("unavailable", unavailable.Status);
+                    Assert.Contains("shopCard", unavailable.MissingInputs);
+                    Assert.Null(unavailable.Action);
+                    cards[slot] = cards[slot] with { Card = MatchFact<MatchEntity?>.Of(known) };
+                    var units = state.Units.Value!.ToArray();
+                    units[0] = units[0] with { Operator = MatchFact<MatchEntity?>.Of(unknown) };
+                    Assert.Contains("unitIdentity", policy.Predict(3, state with { Units = MatchFact<MatchUnit[]?>.Of(units) }, e.Context).MissingInputs);
+                }
+            }
+            Assert.True(ready);
+        }
+        finally { api.CloseShopAdvice(); directory.Delete(true); }
+    }
+
+    [Fact]
     public void IncompleteOpeningAndAmbiguousWaveKeepMissingFlags()
     {
         var examples = JsonSerializer.Deserialize<Example[]>(

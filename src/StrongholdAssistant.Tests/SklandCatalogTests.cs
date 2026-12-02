@@ -13,7 +13,7 @@ public sealed class SklandCatalogTests
         {
             var api = await HostApi.CreateAsync(Path.Combine(AppContext.BaseDirectory, "data"), directory);
             var entries = api.Catalog.GetProperty("operators").EnumerateArray().ToArray();
-            Assert.Equal(218, entries.Length);
+            Assert.Equal(221, entries.Length);
             Assert.All(entries, e =>
             {
                 var skills = e.GetProperty("skills").EnumerateArray().ToArray();

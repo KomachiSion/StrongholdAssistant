@@ -90,6 +90,7 @@ def main():
     battle = {
         "band_amiya": {"kind": "activeCovenants", "thresholds": [3, 4, 5], "bonuses": [.2, .3, .4]},
         "band_ioleta": {"kind": "eliteCount", "perElite": .1},
+        "band_siracusa": {"kind": "siracusaStatus"},
         "band_weakness": {"kind": "weakness", "eliteAtk": .16, "eliteAspd": 16},
     }
     unsupported = {
@@ -107,7 +108,7 @@ def main():
         "band_egir": "缺少被击倒后从整备区按次序替换部署的模型",
         "band_clementia": "缺少策略击倒叠层事件",
         "band_kazimier": "描述未给出真实伤害倍率及晕眩时长",
-        "band_kjerag2": "缺少寒冷叠加冻结模型", "band_siracusa": "缺少隐匿、恐惧及其触发概率",
+        "band_kjerag2": "缺少不眠雪山的召唤与行动模型",
     }
     strategies = {}
     for s in json.loads((DATA / "strategies.json").read_text(encoding="utf-8-sig"))["strategies"]:

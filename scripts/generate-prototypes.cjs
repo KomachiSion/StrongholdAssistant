@@ -1,4 +1,5 @@
 // 从当前赛季的逐棋子备用配置生成替代关系，不按职业概括推测。
+const selectSeason = require('./gamedata/season.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
@@ -6,7 +7,7 @@ const input = process.argv[2];
 if (!input) throw Error('需要游戏数据目录（activity_table.json、character_table.json）');
 const read = name => JSON.parse(fs.readFileSync(path.join(input, name + '.json'), 'utf8'));
 const chars = read('character_table');
-const season = read('activity_table').activity.AUTOCHESS.act3autochess.V3_1;
+const { act, version, data: season } = selectSeason(read('activity_table'));
 const names = new Set(JSON.parse(fs.readFileSync('data/operators.json', 'utf8')).operators.map(o => o.name));
 const slots = Object.values(season.charShopChessDatas).filter(c => !c.isHidden && c.charId && names.has(chars[c.charId]?.name))
   .map(c => ({ name: chars[c.charId].name, tier: c.chessLevel, order: c.shopLevelSortId,
@@ -19,7 +20,7 @@ const prototypes = [...new Set(slots.map(c => c.prototypeId).filter(Boolean))].m
   tiers: [...new Set(slots.filter(c => c.prototypeId === id).map(c => c.tier))].sort(),
   spine: `https://torappu.prts.wiki/assets/char_spine/${id}/meta.json`
 }));
-fs.writeFileSync('data/prototypes.json', JSON.stringify({ season: 'act3autochess/V3_1',
+fs.writeFileSync('data/prototypes.json', JSON.stringify({ season: [act, version].join('/'),
   source: 'https://github.com/Kengxxiao/ArknightsGameData/tree/master/zh_CN/gamedata/excel',
   hashes: Object.fromEntries(['activity_table', 'character_table'].map(n => [n,
     crypto.createHash('sha256').update(fs.readFileSync(path.join(input, n + '.json'))).digest('hex')])),

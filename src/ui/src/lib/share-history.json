@@ -2,8 +2,22 @@
   "981d": {
     "operatorConfigs": {
       "Pith": {
-        "skills": [{ "id": "skchr_accast_1" }, { "id": "skchr_accast_2" }, { "id": "skchr_accast_3" }],
-        "modules": [{ "id": "uniequip_002_accast" }]
+        "skills": [
+          {
+            "id": "skchr_accast_1"
+          },
+          {
+            "id": "skchr_accast_2"
+          },
+          {
+            "id": "skchr_accast_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_accast"
+          }
+        ]
       }
     },
     "covenants": [
@@ -388,5 +402,4416 @@
       "band_ursus",
       "band_iberia"
     ]
+  },
+  "f462": {
+    "covenants": [
+      "ursus",
+      "iberia",
+      "kazimierz",
+      "siracusa",
+      "yan",
+      "victoria",
+      "lethania",
+      "sargon",
+      "kjerag",
+      "egir",
+      "indom",
+      "deput",
+      "empty",
+      "stead",
+      "mira",
+      "arcane",
+      "invest",
+      "skillful",
+      "solo",
+      "raid",
+      "preci",
+      "sunt",
+      "doc",
+      "mani",
+      "swift",
+      "visi"
+    ],
+    "operators": [
+      "折光",
+      "车尔尼",
+      "黑键",
+      "卡涅利安",
+      "艾雅法拉",
+      "纯烬艾雅法拉",
+      "折桠",
+      "乌啾",
+      "赫拉格",
+      "维伊",
+      "怒潮凛冬",
+      "蓝毒",
+      "海沫",
+      "旅骨",
+      "艾丽妮",
+      "温蒂",
+      "流明",
+      "棘刺",
+      "引星棘刺",
+      "风絮",
+      "余",
+      "黍",
+      "烛煌",
+      "艾丝黛尔",
+      "泡泡",
+      "莎草",
+      "森蚺",
+      "佩佩",
+      "极光",
+      "雪猎",
+      "耶拉",
+      "初雪",
+      "灵知",
+      "圣聆初雪",
+      "凛御银灰",
+      "幽灵鲨",
+      "深巡",
+      "斯卡蒂",
+      "歌蕾蒂娅",
+      "归溟幽灵鲨",
+      "乌尔比安",
+      "浊心斯卡蒂",
+      "克莱门莎",
+      "水月",
+      "砾",
+      "野鬃",
+      "瑕光",
+      "远牙",
+      "玛恩纳",
+      "耀骑士临光",
+      "薇薇安娜",
+      "复奏",
+      "奥斯塔",
+      "忍冬",
+      "伺夜",
+      "铃兰",
+      "贝洛内",
+      "荒芜拉普兰德",
+      "慕斯",
+      "水灯心",
+      "Miss.Christine",
+      "涤火杰西卡",
+      "白铁",
+      "酒神",
+      "维娜·维多利亚",
+      "角峰",
+      "哈洛德",
+      "斥罪",
+      "逻各斯",
+      "空弦",
+      "迷迭香",
+      "真言",
+      "灰喉",
+      "吉星",
+      "妮芙",
+      "W",
+      "霍尔海雅",
+      "云迹",
+      "隐德来希",
+      "伊桑",
+      "深靛",
+      "卡达",
+      "蛇屠箱",
+      "罗比菈塔",
+      "摆渡人",
+      "塞雷娅",
+      "遥",
+      "魔王",
+      "波登可",
+      "史尔特尔",
+      "承曦格雷伊",
+      "锡人",
+      "溯光星源",
+      "宴",
+      "山",
+      "锏",
+      "老鲤",
+      "淬羽赫默",
+      "夏栎",
+      "杰克",
+      "赫德雷",
+      "夜莺",
+      "霜叶",
+      "乌有",
+      "历阵锐枪芬",
+      "渡桥",
+      "Mon3tr",
+      "凯瑟琳",
+      "可露希尔",
+      "矩",
+      "拜松",
+      "褐果",
+      "风丸",
+      "鸿雪",
+      "仇白",
+      "星极",
+      "焰尾",
+      "瑰盐",
+      "烈夏",
+      "至简",
+      "陨星",
+      "机械师",
+      "异客",
+      "塔露拉",
+      "真理",
+      "奥尔佳",
+      "安洁莉娜",
+      "夕",
+      "冻河",
+      "青枳",
+      "铸铁",
+      "华法琳",
+      "拉普兰德",
+      "蕾缪安",
+      "星源",
+      "寒檀",
+      "地灵",
+      "缪尔赛思",
+      "阿米娅",
+      "安哲拉",
+      "帕拉斯",
+      "暴躁铁皮",
+      "凯尔希",
+      "陈",
+      "煌",
+      "假日威龙陈",
+      "予愿安洁莉娜",
+      "焰影苇草",
+      "百炼嘉维尔",
+      "缄默德克萨斯",
+      "麒麟R夜刀",
+      "圣约送葬人",
+      "琳琅诗怀雅",
+      "维什戴尔",
+      "能天使",
+      "新约能天使",
+      "司霆惊蛰",
+      "斩业星熊",
+      "焰狐龙梓兰",
+      "赤刃明霄陈",
+      "凯尔希·思衡托",
+      "推进之王",
+      "伊芙利特",
+      "星熊",
+      "闪灵",
+      "弑君者",
+      "银灰",
+      "早露",
+      "提丰",
+      "刻俄柏",
+      "年",
+      "令",
+      "重岳",
+      "望",
+      "莫斯提马",
+      "风笛",
+      "阿",
+      "塑心",
+      "麦哲伦",
+      "傀影",
+      "菲亚梅塔",
+      "泥岩",
+      "黑",
+      "嵯峨",
+      "澄闪",
+      "止颂",
+      "号角",
+      "多萝西",
+      "缇缇",
+      "林",
+      "伊内丝",
+      "莱伊",
+      "左乐",
+      "艾拉",
+      "阿斯卡纶",
+      "娜仁图亚",
+      "玛露西尔",
+      "丰川祥子",
+      "信仰搅拌机",
+      "电弧",
+      "娜斯提",
+      "结城理",
+      "谬因",
+      "珊比",
+      "国度",
+      "死芒",
+      "灰烬",
+      "琴柳",
+      "郁金香",
+      "Sharp",
+      "Mechanist",
+      "Stormeye",
+      "Pith",
+      "Touch",
+      "Raidian",
+      "Misery",
+      "领主·Sharp",
+      "Pith（优等生）"
+    ],
+    "equipment": [
+      "维式重锤",
+      "坚守盾牌",
+      "盟约之币",
+      "随身身份牌",
+      "源石溶剂",
+      "虹彩活血饮料",
+      "雪祀之衣",
+      "不屈弹射器",
+      "紧急调度券",
+      "战栗维式重锤",
+      "萨尔贡浓茶",
+      "精打细算玩偶",
+      "简易通讯机",
+      "见钱眼开玩偶",
+      "卫戍推荐信",
+      "聚合急救箱",
+      "灵巧涡轮手套",
+      "叙拉古正装",
+      "精准狙击镜",
+      "炎国短刀",
+      "迅捷作战粮",
+      "歌利亚头盔",
+      "阿戈尔重刃",
+      "奥术法阵",
+      "坚固维式重锤",
+      "加速维式重锤",
+      "突袭手雷",
+      "驮兽储蓄罐",
+      "乌萨斯呼吸器",
+      "多功能补剂",
+      "伊比利亚骨刺刀",
+      "定期存折",
+      "不退者之盾",
+      "寻呼模块",
+      "蜂鸣器",
+      "伪装服",
+      "卡西米尔竞技旗",
+      "灼燃维式重锤",
+      "护盾无人机",
+      "M3茧甲",
+      "莱塔尼亚小鼓",
+      "谢拉格不融冰",
+      "可靠怀表",
+      "一次性促销券",
+      "驱逐者警棍",
+      "动能单手弩",
+      "汲取者之喙",
+      "双模机械臂",
+      "信标",
+      "拟态物质",
+      "博士投影",
+      "天马之盔",
+      "电流维式重锤",
+      "佣兵名牌",
+      "人事部记录",
+      "瓶装烈性反应",
+      "不退者力场",
+      "驱逐者瓦斯",
+      "投机骰子",
+      "天马之枪",
+      "人事部文档",
+      "变形同构体",
+      "动能加速器",
+      "汲取者之心",
+      "终极维式重锤",
+      "不退者卫护系统",
+      "动能轰击弩",
+      "汲取者之镰",
+      "驱逐者防暴装备",
+      "天马之耀"
+    ],
+    "strategies": [
+      "band_amiya",
+      "band_sarkazb",
+      "band_emperor",
+      "band_qalaisa",
+      "band_ioleta",
+      "band_survive",
+      "band_price",
+      "band_transfer",
+      "band_dance",
+      "band_copy",
+      "band_jenga",
+      "band_evolve",
+      "band_jesica",
+      "band_takecare",
+      "band_shield",
+      "band_smith",
+      "band_weakness",
+      "band_lmlee",
+      "band_fang",
+      "band_amedic",
+      "band_mech",
+      "band_treasure",
+      "band_upgrade",
+      "band_breakaway",
+      "band_damaztic",
+      "band_fund",
+      "band_gain",
+      "band_prepfin",
+      "band_mess",
+      "band_protect",
+      "band_random",
+      "band_cannot",
+      "band_ducklord",
+      "band_rich",
+      "band_substitute",
+      "band_sell",
+      "band_support",
+      "band_high",
+      "band_equipment",
+      "band_pudd",
+      "band_closeout",
+      "band_pith",
+      "band_limit",
+      "band_bonus",
+      "band_yan2",
+      "band_yan",
+      "band_sargon",
+      "band_pepe",
+      "band_victoria",
+      "band_harold",
+      "band_egir",
+      "band_clementia",
+      "band_kazimier",
+      "band_mlynar",
+      "band_kjerag2",
+      "band_kjerag",
+      "band_siracusa",
+      "band_bond",
+      "band_lethania",
+      "band_ursus",
+      "band_iberia"
+    ],
+    "operatorConfigs": {
+      "折光": {
+        "skills": [
+          {
+            "id": "skchr_kaitou_1"
+          },
+          {
+            "id": "skchr_kaitou_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_kaitou"
+          }
+        ]
+      },
+      "车尔尼": {
+        "skills": [
+          {
+            "id": "skchr_pianst_1"
+          },
+          {
+            "id": "skchr_pianst_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_pianst"
+          }
+        ]
+      },
+      "黑键": {
+        "skills": [
+          {
+            "id": "skchr_ebnhlz_1"
+          },
+          {
+            "id": "skchr_ebnhlz_2"
+          },
+          {
+            "id": "skchr_ebnhlz_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_004_ebnhlz"
+          },
+          {
+            "id": "uniequip_002_ebnhlz"
+          },
+          {
+            "id": "uniequip_003_ebnhlz"
+          }
+        ]
+      },
+      "卡涅利安": {
+        "skills": [
+          {
+            "id": "skchr_billro_1"
+          },
+          {
+            "id": "skchr_billro_2"
+          },
+          {
+            "id": "skchr_billro_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_billro"
+          },
+          {
+            "id": "uniequip_003_billro"
+          }
+        ]
+      },
+      "艾雅法拉": {
+        "skills": [
+          {
+            "id": "skchr_amgoat_1"
+          },
+          {
+            "id": "skchr_amgoat_2"
+          },
+          {
+            "id": "skchr_amgoat_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_amgoat"
+          },
+          {
+            "id": "uniequip_003_amgoat"
+          }
+        ]
+      },
+      "纯烬艾雅法拉": {
+        "skills": [
+          {
+            "id": "skchr_agoat2_1"
+          },
+          {
+            "id": "skchr_agoat2_2"
+          },
+          {
+            "id": "skchr_agoat2_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_agoat2"
+          },
+          {
+            "id": "uniequip_003_agoat2"
+          }
+        ]
+      },
+      "折桠": {
+        "skills": [
+          {
+            "id": "skchr_branch_1"
+          },
+          {
+            "id": "skchr_branch_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_branch"
+          }
+        ]
+      },
+      "乌啾": {
+        "skills": [
+          {
+            "id": "skchr_turdus_1"
+          },
+          {
+            "id": "skchr_turdus_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_turdus"
+          }
+        ]
+      },
+      "赫拉格": {
+        "skills": [
+          {
+            "id": "skchr_helage_1"
+          },
+          {
+            "id": "skchr_helage_2"
+          },
+          {
+            "id": "skchr_helage_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_helage"
+          },
+          {
+            "id": "uniequip_003_helage"
+          }
+        ]
+      },
+      "维伊": {
+        "skills": [
+          {
+            "id": "skchr_veen_1"
+          },
+          {
+            "id": "skchr_veen_2"
+          },
+          {
+            "id": "skchr_veen_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_veen"
+          }
+        ]
+      },
+      "怒潮凛冬": {
+        "skills": [
+          {
+            "id": "skchr_headb2_1"
+          },
+          {
+            "id": "skchr_headb2_2"
+          },
+          {
+            "id": "skchr_headb2_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_headb2"
+          }
+        ]
+      },
+      "蓝毒": {
+        "skills": [
+          {
+            "id": "skchr_bluep_1"
+          },
+          {
+            "id": "skchr_bluep_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_bluep"
+          }
+        ]
+      },
+      "海沫": {
+        "skills": [
+          {
+            "id": "skchr_highmo_1"
+          },
+          {
+            "id": "skchr_highmo_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_highmo"
+          }
+        ]
+      },
+      "旅骨": {
+        "skills": [
+          {
+            "id": "skchr_hbound_1"
+          },
+          {
+            "id": "skchr_hbound_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_hbound"
+          }
+        ]
+      },
+      "艾丽妮": {
+        "skills": [
+          {
+            "id": "skchr_irene_1"
+          },
+          {
+            "id": "skchr_irene_2"
+          },
+          {
+            "id": "skchr_irene_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_004_irene"
+          },
+          {
+            "id": "uniequip_003_irene"
+          },
+          {
+            "id": "uniequip_002_irene"
+          }
+        ]
+      },
+      "温蒂": {
+        "skills": [
+          {
+            "id": "skchr_weedy_1"
+          },
+          {
+            "id": "skchr_weedy_2"
+          },
+          {
+            "id": "skchr_weedy_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_weedy"
+          },
+          {
+            "id": "uniequip_003_weedy"
+          }
+        ]
+      },
+      "流明": {
+        "skills": [
+          {
+            "id": "skchr_lumen_1"
+          },
+          {
+            "id": "skchr_lumen_2"
+          },
+          {
+            "id": "skchr_lumen_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_lumen"
+          },
+          {
+            "id": "uniequip_003_lumen"
+          }
+        ]
+      },
+      "棘刺": {
+        "skills": [
+          {
+            "id": "skcom_atk_up[3]"
+          },
+          {
+            "id": "skchr_thorns_2"
+          },
+          {
+            "id": "skchr_thorns_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_003_thorns"
+          },
+          {
+            "id": "uniequip_002_thorns"
+          }
+        ]
+      },
+      "引星棘刺": {
+        "skills": [
+          {
+            "id": "skchr_thorn2_1"
+          },
+          {
+            "id": "skchr_thorn2_2"
+          },
+          {
+            "id": "skchr_thorn2_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_thorn2"
+          }
+        ]
+      },
+      "风絮": {
+        "skills": [
+          {
+            "id": "skchr_taraxa_1"
+          },
+          {
+            "id": "skchr_taraxa_2"
+          }
+        ],
+        "modules": []
+      },
+      "余": {
+        "skills": [
+          {
+            "id": "skchr_yu_1"
+          },
+          {
+            "id": "skchr_yu_2"
+          },
+          {
+            "id": "skchr_yu_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_yu"
+          }
+        ]
+      },
+      "黍": {
+        "skills": [
+          {
+            "id": "skchr_shu_1"
+          },
+          {
+            "id": "skchr_shu_2"
+          },
+          {
+            "id": "skchr_shu_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_shu"
+          },
+          {
+            "id": "uniequip_003_shu"
+          }
+        ]
+      },
+      "烛煌": {
+        "skills": [
+          {
+            "id": "skchr_blaze2_1"
+          },
+          {
+            "id": "skchr_blaze2_2"
+          },
+          {
+            "id": "skchr_blaze2_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_blaze2"
+          },
+          {
+            "id": "uniequip_003_blaze2"
+          }
+        ]
+      },
+      "艾丝黛尔": {
+        "skills": [
+          {
+            "id": "skcom_atk_up[2]"
+          },
+          {
+            "id": "skchr_estell_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_estell"
+          }
+        ]
+      },
+      "泡泡": {
+        "skills": [
+          {
+            "id": "skcom_def_up[2]"
+          },
+          {
+            "id": "skchr_bubble_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_bubble"
+          }
+        ]
+      },
+      "莎草": {
+        "skills": [
+          {
+            "id": "skchr_papyrs_1"
+          },
+          {
+            "id": "skchr_papyrs_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_papyrs"
+          }
+        ]
+      },
+      "森蚺": {
+        "skills": [
+          {
+            "id": "skchr_zumama_1"
+          },
+          {
+            "id": "skchr_zumama_2"
+          },
+          {
+            "id": "skchr_zumama_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_004_zumama"
+          },
+          {
+            "id": "uniequip_002_zumama"
+          },
+          {
+            "id": "uniequip_003_zumama"
+          }
+        ]
+      },
+      "佩佩": {
+        "skills": [
+          {
+            "id": "skchr_pepe_1"
+          },
+          {
+            "id": "skchr_pepe_2"
+          },
+          {
+            "id": "skchr_pepe_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_003_pepe"
+          },
+          {
+            "id": "uniequip_002_pepe"
+          }
+        ]
+      },
+      "极光": {
+        "skills": [
+          {
+            "id": "skchr_aurora_1"
+          },
+          {
+            "id": "skchr_aurora_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_aurora"
+          }
+        ]
+      },
+      "雪猎": {
+        "skills": [
+          {
+            "id": "skchr_snhunt_1"
+          },
+          {
+            "id": "skchr_snhunt_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_snhunt"
+          }
+        ]
+      },
+      "耶拉": {
+        "skills": [
+          {
+            "id": "skcom_atk_up[3]"
+          },
+          {
+            "id": "skchr_kjera_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_kjera"
+          }
+        ]
+      },
+      "初雪": {
+        "skills": [
+          {
+            "id": "skchr_slbell_1"
+          },
+          {
+            "id": "skchr_slbell_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_slbell"
+          }
+        ]
+      },
+      "灵知": {
+        "skills": [
+          {
+            "id": "skchr_gnosis_1"
+          },
+          {
+            "id": "skchr_gnosis_2"
+          },
+          {
+            "id": "skchr_gnosis_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_004_gnosis"
+          },
+          {
+            "id": "uniequip_002_gnosis"
+          },
+          {
+            "id": "uniequip_003_gnosis"
+          }
+        ]
+      },
+      "圣聆初雪": {
+        "skills": [
+          {
+            "id": "skchr_sbell2_1"
+          },
+          {
+            "id": "skchr_sbell2_2"
+          },
+          {
+            "id": "skchr_sbell2_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_sbell2"
+          }
+        ]
+      },
+      "凛御银灰": {
+        "skills": [
+          {
+            "id": "skchr_svash2_1"
+          },
+          {
+            "id": "skchr_svash2_2"
+          },
+          {
+            "id": "skchr_svash2_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_svash2"
+          }
+        ]
+      },
+      "幽灵鲨": {
+        "skills": [
+          {
+            "id": "skcom_atk_up[3]"
+          },
+          {
+            "id": "skchr_ghost_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_ghost"
+          }
+        ]
+      },
+      "深巡": {
+        "skills": [
+          {
+            "id": "skchr_udflow_1"
+          },
+          {
+            "id": "skchr_udflow_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_udflow"
+          }
+        ]
+      },
+      "斯卡蒂": {
+        "skills": [
+          {
+            "id": "skcom_quickattack[3]"
+          },
+          {
+            "id": "skchr_skadi_2"
+          },
+          {
+            "id": "skchr_skadi_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_003_skadi"
+          },
+          {
+            "id": "uniequip_002_skadi"
+          }
+        ]
+      },
+      "歌蕾蒂娅": {
+        "skills": [
+          {
+            "id": "skchr_glady_1"
+          },
+          {
+            "id": "skchr_glady_2"
+          },
+          {
+            "id": "skchr_glady_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_glady"
+          },
+          {
+            "id": "uniequip_003_glady"
+          }
+        ]
+      },
+      "归溟幽灵鲨": {
+        "skills": [
+          {
+            "id": "skchr_ghost2_1"
+          },
+          {
+            "id": "skchr_ghost2_2"
+          },
+          {
+            "id": "skchr_ghost2_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_004_ghost2"
+          },
+          {
+            "id": "uniequip_002_ghost2"
+          },
+          {
+            "id": "uniequip_003_ghost2"
+          }
+        ]
+      },
+      "乌尔比安": {
+        "skills": [
+          {
+            "id": "skchr_ulpia_1"
+          },
+          {
+            "id": "skchr_ulpia_2"
+          },
+          {
+            "id": "skchr_ulpia_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_ulpia"
+          },
+          {
+            "id": "uniequip_003_ulpia"
+          }
+        ]
+      },
+      "浊心斯卡蒂": {
+        "skills": [
+          {
+            "id": "skchr_skadi2_1"
+          },
+          {
+            "id": "skchr_skadi2_2"
+          },
+          {
+            "id": "skchr_skadi2_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_skadi2"
+          },
+          {
+            "id": "uniequip_003_skadi2"
+          }
+        ]
+      },
+      "克莱门莎": {
+        "skills": [
+          {
+            "id": "skchr_clemnt_1"
+          },
+          {
+            "id": "skchr_clemnt_2"
+          },
+          {
+            "id": "skchr_clemnt_3"
+          }
+        ],
+        "modules": []
+      },
+      "水月": {
+        "skills": [
+          {
+            "id": "skchr_mizuki_1"
+          },
+          {
+            "id": "skchr_mizuki_2"
+          },
+          {
+            "id": "skchr_mizuki_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_004_mizuki"
+          },
+          {
+            "id": "uniequip_002_mizuki"
+          },
+          {
+            "id": "uniequip_003_mizuki"
+          }
+        ]
+      },
+      "砾": {
+        "skills": [
+          {
+            "id": "skchr_gravel_1"
+          },
+          {
+            "id": "skchr_gravel_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_gravel"
+          }
+        ]
+      },
+      "野鬃": {
+        "skills": [
+          {
+            "id": "skchr_wildmn_1"
+          },
+          {
+            "id": "skchr_wildmn_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_wildmn"
+          }
+        ]
+      },
+      "瑕光": {
+        "skills": [
+          {
+            "id": "skchr_blemsh_1"
+          },
+          {
+            "id": "skchr_blemsh_2"
+          },
+          {
+            "id": "skchr_blemsh_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_003_blemsh"
+          },
+          {
+            "id": "uniequip_002_blemsh"
+          }
+        ]
+      },
+      "远牙": {
+        "skills": [
+          {
+            "id": "skcom_quickattack[3]"
+          },
+          {
+            "id": "skchr_fartth_2"
+          },
+          {
+            "id": "skchr_fartth_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_fartth"
+          },
+          {
+            "id": "uniequip_003_fartth"
+          }
+        ]
+      },
+      "玛恩纳": {
+        "skills": [
+          {
+            "id": "skchr_mlynar_1"
+          },
+          {
+            "id": "skchr_mlynar_2"
+          },
+          {
+            "id": "skchr_mlynar_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_mlynar"
+          }
+        ]
+      },
+      "耀骑士临光": {
+        "skills": [
+          {
+            "id": "skchr_nearl2_1"
+          },
+          {
+            "id": "skchr_nearl2_2"
+          },
+          {
+            "id": "skchr_nearl2_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_nearl2"
+          },
+          {
+            "id": "uniequip_003_nearl2"
+          }
+        ]
+      },
+      "薇薇安娜": {
+        "skills": [
+          {
+            "id": "skchr_vvana_1"
+          },
+          {
+            "id": "skchr_vvana_2"
+          },
+          {
+            "id": "skchr_vvana_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_vvana"
+          },
+          {
+            "id": "uniequip_003_vvana"
+          }
+        ]
+      },
+      "复奏": {
+        "skills": [
+          {
+            "id": "skchr_liesel_1"
+          },
+          {
+            "id": "skchr_liesel_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_liesel"
+          }
+        ]
+      },
+      "奥斯塔": {
+        "skills": [
+          {
+            "id": "skcom_quickattack[3]"
+          },
+          {
+            "id": "skchr_aosta_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_aosta"
+          }
+        ]
+      },
+      "忍冬": {
+        "skills": [
+          {
+            "id": "skchr_vulpis_1"
+          },
+          {
+            "id": "skchr_vulpis_2"
+          },
+          {
+            "id": "skchr_vulpis_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_vulpis"
+          },
+          {
+            "id": "uniequip_003_vulpis"
+          }
+        ]
+      },
+      "伺夜": {
+        "skills": [
+          {
+            "id": "skchr_vigil_1"
+          },
+          {
+            "id": "skchr_vigil_2"
+          },
+          {
+            "id": "skchr_vigil_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_vigil"
+          },
+          {
+            "id": "uniequip_003_vigil"
+          }
+        ]
+      },
+      "铃兰": {
+        "skills": [
+          {
+            "id": "skchr_lisa_1"
+          },
+          {
+            "id": "skchr_lisa_2"
+          },
+          {
+            "id": "skchr_lisa_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_lisa"
+          },
+          {
+            "id": "uniequip_003_lisa"
+          }
+        ]
+      },
+      "贝洛内": {
+        "skills": [
+          {
+            "id": "skchr_demetr_1"
+          },
+          {
+            "id": "skchr_demetr_2"
+          },
+          {
+            "id": "skchr_demetr_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_demetr"
+          }
+        ]
+      },
+      "荒芜拉普兰德": {
+        "skills": [
+          {
+            "id": "skchr_whitw2_1"
+          },
+          {
+            "id": "skchr_whitw2_2"
+          },
+          {
+            "id": "skchr_whitw2_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_whitw2"
+          }
+        ]
+      },
+      "慕斯": {
+        "skills": [
+          {
+            "id": "skchr_frncat_1"
+          },
+          {
+            "id": "skchr_frncat_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_frncat"
+          }
+        ]
+      },
+      "水灯心": {
+        "skills": [
+          {
+            "id": "skchr_brigid_1"
+          },
+          {
+            "id": "skchr_brigid_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_brigid"
+          }
+        ]
+      },
+      "Miss.Christine": {
+        "skills": [
+          {
+            "id": "skchr_christ_1"
+          },
+          {
+            "id": "skchr_christ_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_christ"
+          }
+        ]
+      },
+      "涤火杰西卡": {
+        "skills": [
+          {
+            "id": "skchr_jesca2_1"
+          },
+          {
+            "id": "skchr_jesca2_2"
+          },
+          {
+            "id": "skchr_jesca2_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_jesca2"
+          },
+          {
+            "id": "uniequip_003_jesca2"
+          }
+        ]
+      },
+      "白铁": {
+        "skills": [
+          {
+            "id": "skchr_ironmn_1"
+          },
+          {
+            "id": "skchr_ironmn_2"
+          },
+          {
+            "id": "skchr_ironmn_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_ironmn"
+          },
+          {
+            "id": "uniequip_003_ironmn"
+          }
+        ]
+      },
+      "酒神": {
+        "skills": [
+          {
+            "id": "skchr_phatm2_1"
+          },
+          {
+            "id": "skchr_phatm2_2"
+          },
+          {
+            "id": "skchr_phatm2_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_phatm2"
+          }
+        ]
+      },
+      "维娜·维多利亚": {
+        "skills": [
+          {
+            "id": "skchr_siege2_1"
+          },
+          {
+            "id": "skchr_siege2_2"
+          },
+          {
+            "id": "skchr_siege2_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_siege2"
+          },
+          {
+            "id": "uniequip_003_siege2"
+          }
+        ]
+      },
+      "角峰": {
+        "skills": [
+          {
+            "id": "skchr_yak_1"
+          },
+          {
+            "id": "skchr_yak_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_yak"
+          }
+        ]
+      },
+      "哈洛德": {
+        "skills": [
+          {
+            "id": "skcom_heal_up[3]"
+          },
+          {
+            "id": "skchr_harold_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_harold"
+          }
+        ]
+      },
+      "斥罪": {
+        "skills": [
+          {
+            "id": "skchr_judge_1"
+          },
+          {
+            "id": "skchr_judge_2"
+          },
+          {
+            "id": "skchr_judge_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_judge"
+          },
+          {
+            "id": "uniequip_003_judge"
+          }
+        ]
+      },
+      "逻各斯": {
+        "skills": [
+          {
+            "id": "skchr_logos_1"
+          },
+          {
+            "id": "skchr_logos_2"
+          },
+          {
+            "id": "skchr_logos_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_logos"
+          },
+          {
+            "id": "uniequip_003_logos"
+          }
+        ]
+      },
+      "空弦": {
+        "skills": [
+          {
+            "id": "skchr_archet_1"
+          },
+          {
+            "id": "skchr_archet_2"
+          },
+          {
+            "id": "skchr_archet_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_004_archet"
+          },
+          {
+            "id": "uniequip_003_archet"
+          },
+          {
+            "id": "uniequip_002_archet"
+          }
+        ]
+      },
+      "迷迭香": {
+        "skills": [
+          {
+            "id": "skchr_rosmon_1"
+          },
+          {
+            "id": "skchr_rosmon_2"
+          },
+          {
+            "id": "skchr_rosmon_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_003_rosmon"
+          },
+          {
+            "id": "uniequip_002_rosmon"
+          }
+        ]
+      },
+      "真言": {
+        "skills": [
+          {
+            "id": "skchr_mantra_1"
+          },
+          {
+            "id": "skchr_mantra_2"
+          },
+          {
+            "id": "skchr_mantra_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_mantra"
+          }
+        ]
+      },
+      "灰喉": {
+        "skills": [
+          {
+            "id": "skchr_swllow_1"
+          },
+          {
+            "id": "skchr_swllow_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_swllow"
+          }
+        ]
+      },
+      "吉星": {
+        "skills": [
+          {
+            "id": "skchr_kichi_1"
+          },
+          {
+            "id": "skchr_kichi_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_kichi"
+          }
+        ]
+      },
+      "妮芙": {
+        "skills": [
+          {
+            "id": "skchr_nymph_1"
+          },
+          {
+            "id": "skchr_nymph_2"
+          },
+          {
+            "id": "skchr_nymph_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_nymph"
+          },
+          {
+            "id": "uniequip_003_nymph"
+          }
+        ]
+      },
+      "W": {
+        "skills": [
+          {
+            "id": "skchr_cqbw_1"
+          },
+          {
+            "id": "skchr_cqbw_2"
+          },
+          {
+            "id": "skchr_cqbw_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_cqbw"
+          },
+          {
+            "id": "uniequip_003_cqbw"
+          }
+        ]
+      },
+      "霍尔海雅": {
+        "skills": [
+          {
+            "id": "skchr_heyak_1"
+          },
+          {
+            "id": "skchr_heyak_2"
+          },
+          {
+            "id": "skchr_heyak_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_004_heyak"
+          },
+          {
+            "id": "uniequip_002_heyak"
+          },
+          {
+            "id": "uniequip_003_heyak"
+          }
+        ]
+      },
+      "云迹": {
+        "skills": [
+          {
+            "id": "skchr_ctrail_1"
+          },
+          {
+            "id": "skchr_ctrail_2"
+          }
+        ],
+        "modules": []
+      },
+      "隐德来希": {
+        "skills": [
+          {
+            "id": "skchr_etlchi_1"
+          },
+          {
+            "id": "skchr_etlchi_2"
+          },
+          {
+            "id": "skchr_etlchi_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_etlchi"
+          },
+          {
+            "id": "uniequip_003_etlchi"
+          }
+        ]
+      },
+      "伊桑": {
+        "skills": [
+          {
+            "id": "skchr_ethan_1"
+          },
+          {
+            "id": "skchr_ethan_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_ethan"
+          }
+        ]
+      },
+      "深靛": {
+        "skills": [
+          {
+            "id": "skchr_indigo_1"
+          },
+          {
+            "id": "skchr_indigo_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_indigo"
+          }
+        ]
+      },
+      "卡达": {
+        "skills": [
+          {
+            "id": "skcom_atk_up[2]"
+          },
+          {
+            "id": "skchr_cammou_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_cammou"
+          }
+        ]
+      },
+      "蛇屠箱": {
+        "skills": [
+          {
+            "id": "skcom_def_up[2]"
+          },
+          {
+            "id": "skchr_snakek_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_snakek"
+          }
+        ]
+      },
+      "罗比菈塔": {
+        "skills": [
+          {
+            "id": "skchr_robrta_1"
+          },
+          {
+            "id": "skchr_robrta_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_robrta"
+          }
+        ]
+      },
+      "摆渡人": {
+        "skills": [
+          {
+            "id": "skchr_varkis_1"
+          },
+          {
+            "id": "skchr_varkis_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_varkis"
+          }
+        ]
+      },
+      "塞雷娅": {
+        "skills": [
+          {
+            "id": "skchr_demkni_1"
+          },
+          {
+            "id": "skchr_demkni_2"
+          },
+          {
+            "id": "skchr_demkni_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_demkni"
+          },
+          {
+            "id": "uniequip_003_demkni"
+          }
+        ]
+      },
+      "遥": {
+        "skills": [
+          {
+            "id": "skchr_haruka_1"
+          },
+          {
+            "id": "skchr_haruka_2"
+          },
+          {
+            "id": "skchr_haruka_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_haruka"
+          }
+        ]
+      },
+      "魔王": {
+        "skills": [
+          {
+            "id": "skchr_cetsyr_1"
+          },
+          {
+            "id": "skchr_cetsyr_2"
+          },
+          {
+            "id": "skchr_cetsyr_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_cetsyr"
+          }
+        ]
+      },
+      "波登可": {
+        "skills": [
+          {
+            "id": "skchr_podego_1"
+          },
+          {
+            "id": "skchr_podego_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_podego"
+          }
+        ]
+      },
+      "史尔特尔": {
+        "skills": [
+          {
+            "id": "skchr_surtr_1"
+          },
+          {
+            "id": "skchr_surtr_2"
+          },
+          {
+            "id": "skchr_surtr_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_surtr"
+          },
+          {
+            "id": "uniequip_003_surtr"
+          }
+        ]
+      },
+      "承曦格雷伊": {
+        "skills": [
+          {
+            "id": "skcom_quickattack[3]"
+          },
+          {
+            "id": "skchr_greyy2_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_greyy2"
+          }
+        ]
+      },
+      "锡人": {
+        "skills": [
+          {
+            "id": "skchr_tinman_1"
+          },
+          {
+            "id": "skchr_tinman_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_tinman"
+          }
+        ]
+      },
+      "溯光星源": {
+        "skills": [
+          {
+            "id": "skchr_halo2_1"
+          },
+          {
+            "id": "skchr_halo2_2"
+          },
+          {
+            "id": "skchr_halo2_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_003_halo2"
+          },
+          {
+            "id": "uniequip_002_halo2"
+          }
+        ]
+      },
+      "宴": {
+        "skills": [
+          {
+            "id": "skchr_utage_1"
+          },
+          {
+            "id": "skchr_utage_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_utage"
+          }
+        ]
+      },
+      "山": {
+        "skills": [
+          {
+            "id": "skchr_f12yin_1"
+          },
+          {
+            "id": "skchr_f12yin_2"
+          },
+          {
+            "id": "skchr_f12yin_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_003_f12yin"
+          },
+          {
+            "id": "uniequip_002_f12yin"
+          }
+        ]
+      },
+      "锏": {
+        "skills": [
+          {
+            "id": "skchr_blkkgt_1"
+          },
+          {
+            "id": "skchr_blkkgt_2"
+          },
+          {
+            "id": "skchr_blkkgt_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_blkkgt"
+          },
+          {
+            "id": "uniequip_003_blkkgt"
+          }
+        ]
+      },
+      "老鲤": {
+        "skills": [
+          {
+            "id": "skchr_lmlee_1"
+          },
+          {
+            "id": "skchr_lmlee_2"
+          },
+          {
+            "id": "skchr_lmlee_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_lmlee"
+          },
+          {
+            "id": "uniequip_003_lmlee"
+          }
+        ]
+      },
+      "淬羽赫默": {
+        "skills": [
+          {
+            "id": "skchr_slent2_1"
+          },
+          {
+            "id": "skchr_slent2_2"
+          },
+          {
+            "id": "skchr_slent2_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_slent2"
+          },
+          {
+            "id": "uniequip_003_slent2"
+          }
+        ]
+      },
+      "夏栎": {
+        "skills": [
+          {
+            "id": "skchr_quercu_1"
+          },
+          {
+            "id": "skchr_quercu_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_quercu"
+          }
+        ]
+      },
+      "杰克": {
+        "skills": [
+          {
+            "id": "skchr_jaksel_1"
+          },
+          {
+            "id": "skchr_jaksel_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_jaksel"
+          }
+        ]
+      },
+      "赫德雷": {
+        "skills": [
+          {
+            "id": "skchr_hodrer_1"
+          },
+          {
+            "id": "skchr_hodrer_2"
+          },
+          {
+            "id": "skchr_hodrer_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_hodrer"
+          },
+          {
+            "id": "uniequip_003_hodrer"
+          }
+        ]
+      },
+      "夜莺": {
+        "skills": [
+          {
+            "id": "skcom_heal_up[3]"
+          },
+          {
+            "id": "skchr_cgbird_2"
+          },
+          {
+            "id": "skchr_cgbird_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_cgbird"
+          },
+          {
+            "id": "uniequip_003_cgbird"
+          }
+        ]
+      },
+      "霜叶": {
+        "skills": [
+          {
+            "id": "skchr_frostl_1"
+          },
+          {
+            "id": "skchr_frostl_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_frostl"
+          }
+        ]
+      },
+      "乌有": {
+        "skills": [
+          {
+            "id": "skchr_nothin_1"
+          },
+          {
+            "id": "skchr_nothin_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_nothin"
+          }
+        ]
+      },
+      "历阵锐枪芬": {
+        "skills": [
+          {
+            "id": "skchr_fang2_1"
+          },
+          {
+            "id": "skchr_fang2_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_fang2"
+          }
+        ]
+      },
+      "渡桥": {
+        "skills": [
+          {
+            "id": "skchr_mitm_1"
+          },
+          {
+            "id": "skchr_mitm_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_mitm"
+          }
+        ]
+      },
+      "Mon3tr": {
+        "skills": [
+          {
+            "id": "skchr_monstr_1"
+          },
+          {
+            "id": "skchr_monstr_2"
+          },
+          {
+            "id": "skchr_monstr_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_monstr"
+          }
+        ]
+      },
+      "凯瑟琳": {
+        "skills": [
+          {
+            "id": "skchr_cathy_1"
+          },
+          {
+            "id": "skchr_cathy_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_cathy"
+          }
+        ]
+      },
+      "可露希尔": {
+        "skills": [
+          {
+            "id": "skchr_closur_1"
+          },
+          {
+            "id": "skchr_closur_2"
+          },
+          {
+            "id": "skchr_closur_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_closur"
+          }
+        ]
+      },
+      "矩": {
+        "skills": [
+          {
+            "id": "skchr_ju_1"
+          },
+          {
+            "id": "skchr_ju_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_ju"
+          }
+        ]
+      },
+      "拜松": {
+        "skills": [
+          {
+            "id": "skcom_def_up[3]"
+          },
+          {
+            "id": "skchr_bison_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_bison"
+          }
+        ]
+      },
+      "褐果": {
+        "skills": [
+          {
+            "id": "skchr_chnut_1"
+          },
+          {
+            "id": "skchr_chnut_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_chnut"
+          }
+        ]
+      },
+      "风丸": {
+        "skills": [
+          {
+            "id": "skchr_kazema_1"
+          },
+          {
+            "id": "skchr_kazema_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_kazema"
+          }
+        ]
+      },
+      "鸿雪": {
+        "skills": [
+          {
+            "id": "skchr_bgsnow_1"
+          },
+          {
+            "id": "skchr_bgsnow_2"
+          },
+          {
+            "id": "skchr_bgsnow_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_003_bgsnow"
+          },
+          {
+            "id": "uniequip_002_bgsnow"
+          }
+        ]
+      },
+      "仇白": {
+        "skills": [
+          {
+            "id": "skchr_qiubai_1"
+          },
+          {
+            "id": "skchr_qiubai_2"
+          },
+          {
+            "id": "skchr_qiubai_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_qiubai"
+          },
+          {
+            "id": "uniequip_003_qiubai"
+          }
+        ]
+      },
+      "星极": {
+        "skills": [
+          {
+            "id": "skchr_astesi_1"
+          },
+          {
+            "id": "skchr_astesi_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_astesi"
+          }
+        ]
+      },
+      "焰尾": {
+        "skills": [
+          {
+            "id": "skchr_flamtl_1"
+          },
+          {
+            "id": "skchr_flamtl_2"
+          },
+          {
+            "id": "skchr_flamtl_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_003_flamtl"
+          },
+          {
+            "id": "uniequip_002_flamtl"
+          }
+        ]
+      },
+      "瑰盐": {
+        "skills": [
+          {
+            "id": "skchr_rosesa_1"
+          },
+          {
+            "id": "skchr_rosesa_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_rosesa"
+          }
+        ]
+      },
+      "烈夏": {
+        "skills": [
+          {
+            "id": "skcom_quickattack[3]"
+          },
+          {
+            "id": "skchr_leto_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_leto"
+          }
+        ]
+      },
+      "至简": {
+        "skills": [
+          {
+            "id": "skcom_quickattack[3]"
+          },
+          {
+            "id": "skchr_malist_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_malist"
+          }
+        ]
+      },
+      "陨星": {
+        "skills": [
+          {
+            "id": "skchr_meteo_1"
+          },
+          {
+            "id": "skchr_meteo_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_meteo"
+          }
+        ]
+      },
+      "机械师": {
+        "skills": [
+          {
+            "id": "skchr_mcnist_1"
+          },
+          {
+            "id": "skchr_mcnist_2"
+          },
+          {
+            "id": "skchr_mcnist_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_mcnist"
+          }
+        ]
+      },
+      "异客": {
+        "skills": [
+          {
+            "id": "skchr_pasngr_1"
+          },
+          {
+            "id": "skchr_pasngr_2"
+          },
+          {
+            "id": "skchr_pasngr_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_004_pasngr"
+          },
+          {
+            "id": "uniequip_002_pasngr"
+          },
+          {
+            "id": "uniequip_003_pasngr"
+          }
+        ]
+      },
+      "塔露拉": {
+        "skills": [
+          {
+            "id": "skchr_oxi_1"
+          },
+          {
+            "id": "skchr_oxi_2"
+          },
+          {
+            "id": "skchr_oxi_3"
+          }
+        ],
+        "modules": []
+      },
+      "真理": {
+        "skills": [
+          {
+            "id": "skchr_glassb_1"
+          },
+          {
+            "id": "skchr_glassb_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_glassb"
+          }
+        ]
+      },
+      "奥尔佳": {
+        "skills": [
+          {
+            "id": "skchr_alga_1"
+          },
+          {
+            "id": "skchr_alga_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_alga"
+          }
+        ]
+      },
+      "安洁莉娜": {
+        "skills": [
+          {
+            "id": "skchr_aglina_1"
+          },
+          {
+            "id": "skchr_aglina_2"
+          },
+          {
+            "id": "skchr_aglina_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_004_aglina"
+          },
+          {
+            "id": "uniequip_003_aglina"
+          },
+          {
+            "id": "uniequip_002_aglina"
+          }
+        ]
+      },
+      "夕": {
+        "skills": [
+          {
+            "id": "skchr_dusk_1"
+          },
+          {
+            "id": "skchr_dusk_2"
+          },
+          {
+            "id": "skchr_dusk_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_004_dusk"
+          },
+          {
+            "id": "uniequip_002_dusk"
+          },
+          {
+            "id": "uniequip_003_dusk"
+          }
+        ]
+      },
+      "冻河": {
+        "skills": [
+          {
+            "id": "skchr_tocka_1"
+          },
+          {
+            "id": "skchr_tocka_2"
+          },
+          {
+            "id": "skchr_tocka_3"
+          }
+        ],
+        "modules": []
+      },
+      "青枳": {
+        "skills": [
+          {
+            "id": "skcom_charge_cost[3]"
+          },
+          {
+            "id": "skchr_buildr_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_buildr"
+          }
+        ]
+      },
+      "铸铁": {
+        "skills": [
+          {
+            "id": "skcom_heal_self[3]"
+          },
+          {
+            "id": "skchr_sidero_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_sidero"
+          }
+        ]
+      },
+      "华法琳": {
+        "skills": [
+          {
+            "id": "skchr_bldsk_1"
+          },
+          {
+            "id": "skchr_bldsk_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_bldsk"
+          }
+        ]
+      },
+      "拉普兰德": {
+        "skills": [
+          {
+            "id": "skchr_whitew_1"
+          },
+          {
+            "id": "skchr_whitew_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_whitew"
+          }
+        ]
+      },
+      "蕾缪安": {
+        "skills": [
+          {
+            "id": "skchr_lemuen_1"
+          },
+          {
+            "id": "skchr_lemuen_2"
+          },
+          {
+            "id": "skchr_lemuen_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_lemuen"
+          }
+        ]
+      },
+      "星源": {
+        "skills": [
+          {
+            "id": "skchr_halo_1"
+          },
+          {
+            "id": "skchr_halo_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_halo"
+          }
+        ]
+      },
+      "寒檀": {
+        "skills": [
+          {
+            "id": "skcom_quickattack[3]"
+          },
+          {
+            "id": "skchr_sntlla_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_sntlla"
+          }
+        ]
+      },
+      "地灵": {
+        "skills": [
+          {
+            "id": "skcom_atk_up[2]"
+          },
+          {
+            "id": "skchr_skgoat_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_skgoat"
+          }
+        ]
+      },
+      "缪尔赛思": {
+        "skills": [
+          {
+            "id": "skchr_mlyss_1"
+          },
+          {
+            "id": "skchr_mlyss_2"
+          },
+          {
+            "id": "skchr_mlyss_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_004_mlyss"
+          },
+          {
+            "id": "uniequip_002_mlyss"
+          },
+          {
+            "id": "uniequip_003_mlyss"
+          }
+        ]
+      },
+      "阿米娅": {
+        "skills": [
+          {
+            "id": "skchr_amiya3_1"
+          },
+          {
+            "id": "skchr_amiya3_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_amiya3"
+          }
+        ]
+      },
+      "安哲拉": {
+        "skills": [
+          {
+            "id": "skcom_atk_up[3]"
+          },
+          {
+            "id": "skchr_cuttle_2"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_cuttle"
+          }
+        ]
+      },
+      "帕拉斯": {
+        "skills": [
+          {
+            "id": "skchr_pallas_1"
+          },
+          {
+            "id": "skchr_pallas_2"
+          },
+          {
+            "id": "skchr_pallas_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_pallas"
+          },
+          {
+            "id": "uniequip_003_pallas"
+          }
+        ]
+      },
+      "暴躁铁皮": {
+        "skills": [
+          {
+            "id": "skchr_acrbot_1"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_acrbot"
+          }
+        ]
+      },
+      "凯尔希": {
+        "skills": [
+          {
+            "id": "skchr_kalts_1"
+          },
+          {
+            "id": "skchr_kalts_2"
+          },
+          {
+            "id": "skchr_kalts_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_004_kalts"
+          },
+          {
+            "id": "uniequip_002_kalts"
+          },
+          {
+            "id": "uniequip_003_kalts"
+          }
+        ]
+      },
+      "陈": {
+        "skills": [
+          {
+            "id": "skchr_chen_1"
+          },
+          {
+            "id": "skchr_chen_2"
+          },
+          {
+            "id": "skchr_chen_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_chen"
+          },
+          {
+            "id": "uniequip_003_chen"
+          }
+        ]
+      },
+      "煌": {
+        "skills": [
+          {
+            "id": "skchr_huang_1"
+          },
+          {
+            "id": "skchr_huang_2"
+          },
+          {
+            "id": "skchr_huang_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_huang"
+          },
+          {
+            "id": "uniequip_003_huang"
+          }
+        ]
+      },
+      "假日威龙陈": {
+        "skills": [
+          {
+            "id": "skchr_chen2_1"
+          },
+          {
+            "id": "skchr_chen2_2"
+          },
+          {
+            "id": "skchr_chen2_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_chen2"
+          },
+          {
+            "id": "uniequip_003_chen2"
+          }
+        ]
+      },
+      "予愿安洁莉娜": {
+        "skills": [
+          {
+            "id": "skchr_aglna2_1"
+          },
+          {
+            "id": "skchr_aglna2_2"
+          },
+          {
+            "id": "skchr_aglna2_3"
+          }
+        ],
+        "modules": []
+      },
+      "焰影苇草": {
+        "skills": [
+          {
+            "id": "skcom_quickattack[3]"
+          },
+          {
+            "id": "skchr_reed2_2"
+          },
+          {
+            "id": "skchr_reed2_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_reed2"
+          },
+          {
+            "id": "uniequip_003_reed2"
+          }
+        ]
+      },
+      "百炼嘉维尔": {
+        "skills": [
+          {
+            "id": "skchr_gvial2_1"
+          },
+          {
+            "id": "skchr_gvial2_2"
+          },
+          {
+            "id": "skchr_gvial2_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_004_gvial2"
+          },
+          {
+            "id": "uniequip_002_gvial2"
+          },
+          {
+            "id": "uniequip_003_gvial2"
+          }
+        ]
+      },
+      "缄默德克萨斯": {
+        "skills": [
+          {
+            "id": "skchr_texas2_1"
+          },
+          {
+            "id": "skchr_texas2_2"
+          },
+          {
+            "id": "skchr_texas2_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_003_texas2"
+          },
+          {
+            "id": "uniequip_002_texas2"
+          }
+        ]
+      },
+      "麒麟R夜刀": {
+        "skills": [
+          {
+            "id": "skchr_yato2_1"
+          },
+          {
+            "id": "skchr_yato2_2"
+          },
+          {
+            "id": "skchr_yato2_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_yato2"
+          },
+          {
+            "id": "uniequip_003_yato2"
+          }
+        ]
+      },
+      "圣约送葬人": {
+        "skills": [
+          {
+            "id": "skchr_excu2_1"
+          },
+          {
+            "id": "skchr_excu2_2"
+          },
+          {
+            "id": "skchr_excu2_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_excu2"
+          },
+          {
+            "id": "uniequip_003_excu2"
+          }
+        ]
+      },
+      "琳琅诗怀雅": {
+        "skills": [
+          {
+            "id": "skchr_swire2_1"
+          },
+          {
+            "id": "skchr_swire2_2"
+          },
+          {
+            "id": "skchr_swire2_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_004_swire2"
+          },
+          {
+            "id": "uniequip_002_swire2"
+          },
+          {
+            "id": "uniequip_003_swire2"
+          }
+        ]
+      },
+      "维什戴尔": {
+        "skills": [
+          {
+            "id": "skchr_wisdel_1"
+          },
+          {
+            "id": "skchr_wisdel_2"
+          },
+          {
+            "id": "skchr_wisdel_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_wisdel"
+          }
+        ]
+      },
+      "能天使": {
+        "skills": [
+          {
+            "id": "skchr_angel_1"
+          },
+          {
+            "id": "skchr_angel_2"
+          },
+          {
+            "id": "skchr_angel_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_angel"
+          },
+          {
+            "id": "uniequip_003_angel"
+          }
+        ]
+      },
+      "新约能天使": {
+        "skills": [
+          {
+            "id": "skchr_angel2_1"
+          },
+          {
+            "id": "skchr_angel2_2"
+          },
+          {
+            "id": "skchr_angel2_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_angel2"
+          }
+        ]
+      },
+      "司霆惊蛰": {
+        "skills": [
+          {
+            "id": "skchr_leizi2_1"
+          },
+          {
+            "id": "skchr_leizi2_2"
+          },
+          {
+            "id": "skchr_leizi2_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_leizi2"
+          }
+        ]
+      },
+      "斩业星熊": {
+        "skills": [
+          {
+            "id": "skchr_hsgma2_1"
+          },
+          {
+            "id": "skchr_hsgma2_2"
+          },
+          {
+            "id": "skchr_hsgma2_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_hsgma2"
+          }
+        ]
+      },
+      "焰狐龙梓兰": {
+        "skills": [
+          {
+            "id": "skchr_orchd2_1"
+          },
+          {
+            "id": "skchr_orchd2_2"
+          },
+          {
+            "id": "skchr_orchd2_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_orchd2"
+          }
+        ]
+      },
+      "赤刃明霄陈": {
+        "skills": [
+          {
+            "id": "skchr_chen3_1"
+          },
+          {
+            "id": "skchr_chen3_2"
+          },
+          {
+            "id": "skchr_chen3_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_chen3"
+          }
+        ]
+      },
+      "凯尔希·思衡托": {
+        "skills": [
+          {
+            "id": "skchr_kalts2_1"
+          },
+          {
+            "id": "skchr_kalts2_2"
+          },
+          {
+            "id": "skchr_kalts2_3"
+          }
+        ],
+        "modules": []
+      },
+      "推进之王": {
+        "skills": [
+          {
+            "id": "skcom_charge_cost[3]"
+          },
+          {
+            "id": "skchr_siege_2"
+          },
+          {
+            "id": "skchr_siege_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_siege"
+          },
+          {
+            "id": "uniequip_003_siege"
+          }
+        ]
+      },
+      "伊芙利特": {
+        "skills": [
+          {
+            "id": "skchr_ifrit_1"
+          },
+          {
+            "id": "skchr_ifrit_2"
+          },
+          {
+            "id": "skchr_ifrit_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_003_ifrit"
+          },
+          {
+            "id": "uniequip_002_ifrit"
+          }
+        ]
+      },
+      "星熊": {
+        "skills": [
+          {
+            "id": "skchr_hsguma_1"
+          },
+          {
+            "id": "skchr_hsguma_2"
+          },
+          {
+            "id": "skchr_hsguma_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_003_hsguma"
+          },
+          {
+            "id": "uniequip_002_hsguma"
+          }
+        ]
+      },
+      "闪灵": {
+        "skills": [
+          {
+            "id": "skchr_shining_1"
+          },
+          {
+            "id": "skchr_shining_2"
+          },
+          {
+            "id": "skchr_shining_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_003_shining"
+          },
+          {
+            "id": "uniequip_002_shining"
+          }
+        ]
+      },
+      "弑君者": {
+        "skills": [
+          {
+            "id": "skchr_crosly_1"
+          },
+          {
+            "id": "skchr_crosly_2"
+          },
+          {
+            "id": "skchr_crosly_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_crosly"
+          },
+          {
+            "id": "uniequip_003_crosly"
+          }
+        ]
+      },
+      "银灰": {
+        "skills": [
+          {
+            "id": "skchr_svrash_1"
+          },
+          {
+            "id": "skchr_svrash_2"
+          },
+          {
+            "id": "skchr_svrash_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_svrash"
+          }
+        ]
+      },
+      "早露": {
+        "skills": [
+          {
+            "id": "skcom_atk_up[3]"
+          },
+          {
+            "id": "skchr_poca_2"
+          },
+          {
+            "id": "skchr_poca_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_poca"
+          },
+          {
+            "id": "uniequip_003_poca"
+          }
+        ]
+      },
+      "提丰": {
+        "skills": [
+          {
+            "id": "skcom_quickattack[3]"
+          },
+          {
+            "id": "skchr_typhon_2"
+          },
+          {
+            "id": "skchr_typhon_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_004_typhon"
+          },
+          {
+            "id": "uniequip_002_typhon"
+          },
+          {
+            "id": "uniequip_003_typhon"
+          }
+        ]
+      },
+      "刻俄柏": {
+        "skills": [
+          {
+            "id": "skchr_cerber_1"
+          },
+          {
+            "id": "skchr_cerber_2"
+          },
+          {
+            "id": "skchr_cerber_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_cerber"
+          },
+          {
+            "id": "uniequip_003_cerber"
+          }
+        ]
+      },
+      "年": {
+        "skills": [
+          {
+            "id": "skchr_nian_1"
+          },
+          {
+            "id": "skchr_nian_2"
+          },
+          {
+            "id": "skchr_nian_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_nian"
+          },
+          {
+            "id": "uniequip_003_nian"
+          }
+        ]
+      },
+      "令": {
+        "skills": [
+          {
+            "id": "skchr_ling_1"
+          },
+          {
+            "id": "skchr_ling_2"
+          },
+          {
+            "id": "skchr_ling_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_ling"
+          }
+        ]
+      },
+      "重岳": {
+        "skills": [
+          {
+            "id": "skchr_chyue_1"
+          },
+          {
+            "id": "skchr_chyue_2"
+          },
+          {
+            "id": "skchr_chyue_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_chyue"
+          },
+          {
+            "id": "uniequip_003_chyue"
+          }
+        ]
+      },
+      "望": {
+        "skills": [
+          {
+            "id": "skchr_wang_1"
+          },
+          {
+            "id": "skchr_wang_2"
+          },
+          {
+            "id": "skchr_wang_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_wang"
+          }
+        ]
+      },
+      "莫斯提马": {
+        "skills": [
+          {
+            "id": "skcom_atk_up[3]"
+          },
+          {
+            "id": "skchr_mostma_2"
+          },
+          {
+            "id": "skchr_mostma_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_003_mostma"
+          },
+          {
+            "id": "uniequip_002_mostma"
+          }
+        ]
+      },
+      "风笛": {
+        "skills": [
+          {
+            "id": "skcom_quickattack[3]"
+          },
+          {
+            "id": "skchr_bpipe_2"
+          },
+          {
+            "id": "skchr_bpipe_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_bpipe"
+          },
+          {
+            "id": "uniequip_003_bpipe"
+          }
+        ]
+      },
+      "阿": {
+        "skills": [
+          {
+            "id": "skchr_haak_1"
+          },
+          {
+            "id": "skchr_haak_2"
+          },
+          {
+            "id": "skchr_haak_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_haak"
+          },
+          {
+            "id": "uniequip_003_haak"
+          }
+        ]
+      },
+      "塑心": {
+        "skills": [
+          {
+            "id": "skchr_cello_1"
+          },
+          {
+            "id": "skchr_cello_2"
+          },
+          {
+            "id": "skchr_cello_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_cello"
+          },
+          {
+            "id": "uniequip_003_cello"
+          }
+        ]
+      },
+      "麦哲伦": {
+        "skills": [
+          {
+            "id": "skchr_mgllan_1"
+          },
+          {
+            "id": "skchr_mgllan_2"
+          },
+          {
+            "id": "skchr_mgllan_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_mgllan"
+          },
+          {
+            "id": "uniequip_003_mgllan"
+          }
+        ]
+      },
+      "傀影": {
+        "skills": [
+          {
+            "id": "skchr_phatom_1"
+          },
+          {
+            "id": "skchr_phatom_2"
+          },
+          {
+            "id": "skchr_phatom_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_004_phatom"
+          },
+          {
+            "id": "uniequip_002_phatom"
+          },
+          {
+            "id": "uniequip_003_phatom"
+          }
+        ]
+      },
+      "菲亚梅塔": {
+        "skills": [
+          {
+            "id": "skchr_phenxi_1"
+          },
+          {
+            "id": "skchr_phenxi_2"
+          },
+          {
+            "id": "skchr_phenxi_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_004_phenxi"
+          },
+          {
+            "id": "uniequip_003_phenxi"
+          },
+          {
+            "id": "uniequip_002_phenxi"
+          }
+        ]
+      },
+      "泥岩": {
+        "skills": [
+          {
+            "id": "skcom_def_up[3]"
+          },
+          {
+            "id": "skchr_mudrok_2"
+          },
+          {
+            "id": "skchr_mudrok_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_mudrok"
+          },
+          {
+            "id": "uniequip_003_mudrok"
+          }
+        ]
+      },
+      "黑": {
+        "skills": [
+          {
+            "id": "skchr_shwaz_1"
+          },
+          {
+            "id": "skchr_shwaz_2"
+          },
+          {
+            "id": "skchr_shwaz_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_shwaz"
+          },
+          {
+            "id": "uniequip_003_shwaz"
+          }
+        ]
+      },
+      "嵯峨": {
+        "skills": [
+          {
+            "id": "skcom_charge_cost[3]"
+          },
+          {
+            "id": "skchr_saga_2"
+          },
+          {
+            "id": "skchr_saga_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_003_saga"
+          },
+          {
+            "id": "uniequip_002_saga"
+          }
+        ]
+      },
+      "澄闪": {
+        "skills": [
+          {
+            "id": "skchr_gdglow_1"
+          },
+          {
+            "id": "skchr_gdglow_2"
+          },
+          {
+            "id": "skchr_gdglow_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_gdglow"
+          },
+          {
+            "id": "uniequip_003_gdglow"
+          }
+        ]
+      },
+      "止颂": {
+        "skills": [
+          {
+            "id": "skchr_lessng_1"
+          },
+          {
+            "id": "skchr_lessng_2"
+          },
+          {
+            "id": "skchr_lessng_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_lessng"
+          },
+          {
+            "id": "uniequip_003_lessng"
+          }
+        ]
+      },
+      "号角": {
+        "skills": [
+          {
+            "id": "skchr_horn_1"
+          },
+          {
+            "id": "skchr_horn_2"
+          },
+          {
+            "id": "skchr_horn_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_004_horn"
+          },
+          {
+            "id": "uniequip_002_horn"
+          },
+          {
+            "id": "uniequip_003_horn"
+          }
+        ]
+      },
+      "多萝西": {
+        "skills": [
+          {
+            "id": "skchr_doroth_1"
+          },
+          {
+            "id": "skchr_doroth_2"
+          },
+          {
+            "id": "skchr_doroth_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_003_doroth"
+          },
+          {
+            "id": "uniequip_002_doroth"
+          }
+        ]
+      },
+      "缇缇": {
+        "skills": [
+          {
+            "id": "skchr_titi_1"
+          },
+          {
+            "id": "skchr_titi_2"
+          },
+          {
+            "id": "skchr_titi_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_titi"
+          }
+        ]
+      },
+      "林": {
+        "skills": [
+          {
+            "id": "skchr_lin_1"
+          },
+          {
+            "id": "skchr_lin_2"
+          },
+          {
+            "id": "skchr_lin_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_lin"
+          },
+          {
+            "id": "uniequip_003_lin"
+          }
+        ]
+      },
+      "伊内丝": {
+        "skills": [
+          {
+            "id": "skchr_ines_1"
+          },
+          {
+            "id": "skchr_ines_2"
+          },
+          {
+            "id": "skchr_ines_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_ines"
+          }
+        ]
+      },
+      "莱伊": {
+        "skills": [
+          {
+            "id": "skchr_ray_1"
+          },
+          {
+            "id": "skchr_ray_2"
+          },
+          {
+            "id": "skchr_ray_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_ray"
+          },
+          {
+            "id": "uniequip_003_ray"
+          }
+        ]
+      },
+      "左乐": {
+        "skills": [
+          {
+            "id": "skchr_zuole_1"
+          },
+          {
+            "id": "skchr_zuole_2"
+          },
+          {
+            "id": "skchr_zuole_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_zuole"
+          },
+          {
+            "id": "uniequip_003_zuole"
+          }
+        ]
+      },
+      "艾拉": {
+        "skills": [
+          {
+            "id": "skchr_ela_1"
+          },
+          {
+            "id": "skchr_ela_2"
+          },
+          {
+            "id": "skchr_ela_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_ela"
+          }
+        ]
+      },
+      "阿斯卡纶": {
+        "skills": [
+          {
+            "id": "skchr_ascln_1"
+          },
+          {
+            "id": "skchr_ascln_2"
+          },
+          {
+            "id": "skchr_ascln_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_ascln"
+          },
+          {
+            "id": "uniequip_003_ascln"
+          }
+        ]
+      },
+      "娜仁图亚": {
+        "skills": [
+          {
+            "id": "skchr_narant_1"
+          },
+          {
+            "id": "skchr_narant_2"
+          },
+          {
+            "id": "skchr_narant_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_narant"
+          },
+          {
+            "id": "uniequip_003_narant"
+          }
+        ]
+      },
+      "玛露西尔": {
+        "skills": [
+          {
+            "id": "skchr_marcil_1"
+          },
+          {
+            "id": "skchr_marcil_2"
+          },
+          {
+            "id": "skchr_marcil_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_marcil"
+          }
+        ]
+      },
+      "丰川祥子": {
+        "skills": [
+          {
+            "id": "skchr_oblvns_1"
+          },
+          {
+            "id": "skchr_oblvns_2"
+          },
+          {
+            "id": "skchr_oblvns_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_oblvns"
+          }
+        ]
+      },
+      "信仰搅拌机": {
+        "skills": [
+          {
+            "id": "skchr_rmixer_1"
+          },
+          {
+            "id": "skchr_rmixer_2"
+          },
+          {
+            "id": "skchr_rmixer_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_rmixer"
+          },
+          {
+            "id": "uniequip_003_rmixer"
+          }
+        ]
+      },
+      "电弧": {
+        "skills": [
+          {
+            "id": "skchr_radian_1"
+          },
+          {
+            "id": "skchr_radian_2"
+          },
+          {
+            "id": "skchr_radian_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_radian"
+          },
+          {
+            "id": "uniequip_003_radian"
+          }
+        ]
+      },
+      "娜斯提": {
+        "skills": [
+          {
+            "id": "skchr_nasti_1"
+          },
+          {
+            "id": "skchr_nasti_2"
+          },
+          {
+            "id": "skchr_nasti_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_nasti"
+          }
+        ]
+      },
+      "结城理": {
+        "skills": [
+          {
+            "id": "skchr_makoto_1"
+          },
+          {
+            "id": "skchr_makoto_2"
+          },
+          {
+            "id": "skchr_makoto_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_makoto"
+          }
+        ]
+      },
+      "谬因": {
+        "skills": [
+          {
+            "id": "skchr_aphris_1"
+          },
+          {
+            "id": "skchr_aphris_2"
+          },
+          {
+            "id": "skchr_aphris_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_aphris"
+          }
+        ]
+      },
+      "珊比": {
+        "skills": [
+          {
+            "id": "skchr_thumpy_1"
+          },
+          {
+            "id": "skchr_thumpy_2"
+          },
+          {
+            "id": "skchr_thumpy_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_thumpy"
+          }
+        ]
+      },
+      "国度": {
+        "skills": [
+          {
+            "id": "skchr_dminon_1"
+          },
+          {
+            "id": "skchr_dminon_2"
+          },
+          {
+            "id": "skchr_dminon_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_dminon"
+          }
+        ]
+      },
+      "死芒": {
+        "skills": [
+          {
+            "id": "skchr_necras_1"
+          },
+          {
+            "id": "skchr_necras_2"
+          },
+          {
+            "id": "skchr_necras_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_necras"
+          }
+        ]
+      },
+      "灰烬": {
+        "skills": [
+          {
+            "id": "skchr_ash_1"
+          },
+          {
+            "id": "skchr_ash_2"
+          },
+          {
+            "id": "skchr_ash_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_003_ash"
+          },
+          {
+            "id": "uniequip_002_ash"
+          }
+        ]
+      },
+      "琴柳": {
+        "skills": [
+          {
+            "id": "skcom_assist_cost[3]"
+          },
+          {
+            "id": "skchr_sleach_2"
+          },
+          {
+            "id": "skchr_sleach_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_sleach"
+          },
+          {
+            "id": "uniequip_003_sleach"
+          }
+        ]
+      },
+      "郁金香": {
+        "skills": [
+          {
+            "id": "skchr_acpion_1"
+          },
+          {
+            "id": "skchr_acpion_2"
+          },
+          {
+            "id": "skchr_acpion_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_acpion"
+          }
+        ]
+      },
+      "Sharp": {
+        "skills": [
+          {
+            "id": "skchr_acguad_1"
+          },
+          {
+            "id": "skchr_acguad_2"
+          },
+          {
+            "id": "skchr_acguad_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_acguad"
+          }
+        ]
+      },
+      "Mechanist": {
+        "skills": [
+          {
+            "id": "skchr_acfend_1"
+          },
+          {
+            "id": "skchr_acfend_2"
+          },
+          {
+            "id": "skchr_acfend_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_acfend"
+          }
+        ]
+      },
+      "Stormeye": {
+        "skills": [
+          {
+            "id": "skchr_acnipe_1"
+          },
+          {
+            "id": "skchr_acnipe_2"
+          },
+          {
+            "id": "skchr_acnipe_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_acnipe"
+          }
+        ]
+      },
+      "Pith": {
+        "skills": [
+          {
+            "id": "skchr_acast_1"
+          }
+        ],
+        "modules": []
+      },
+      "Touch": {
+        "skills": [
+          {
+            "id": "skchr_acmedc_1"
+          },
+          {
+            "id": "skchr_acmedc_2"
+          },
+          {
+            "id": "skchr_acmedc_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_acmedc"
+          }
+        ]
+      },
+      "Raidian": {
+        "skills": [
+          {
+            "id": "skchr_acsupo_1"
+          },
+          {
+            "id": "skchr_acsupo_2"
+          },
+          {
+            "id": "skchr_acsupo_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_acsupo"
+          }
+        ]
+      },
+      "Misery": {
+        "skills": [
+          {
+            "id": "skchr_acspec_1"
+          },
+          {
+            "id": "skchr_acspec_2"
+          },
+          {
+            "id": "skchr_acspec_3"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_acspec"
+          }
+        ]
+      },
+      "领主·Sharp": {
+        "skills": [
+          {
+            "id": "skchr_sharp2_1"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_sharp2"
+          }
+        ]
+      },
+      "Pith（优等生）": {
+        "skills": [
+          {
+            "id": "skchr_pithst_1"
+          }
+        ],
+        "modules": [
+          {
+            "id": "uniequip_002_pithst"
+          }
+        ]
+      }
+    }
   }
 }

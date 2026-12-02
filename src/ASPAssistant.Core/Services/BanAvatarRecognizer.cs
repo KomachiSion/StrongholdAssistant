@@ -37,7 +37,7 @@ public sealed class BanAvatarRecognizer
     {
         _ocr = ocr;
         // 自选干员只在编队选择页显示禁用，不参与禁用列表头像匹配。
-        _operators = operators.Where(o => o.Obtain is null && !o.Diy).ToArray();
+        _operators = operators.Where(o => o.HasShopAppearance && !o.Diy).ToArray();
         foreach (var op in _operators)
         {
             var variants = new List<double[]>();
@@ -89,7 +89,7 @@ public sealed class BanAvatarRecognizer
                 .OrderByDescending(g => g.Text.Box.Y).FirstOrDefault();
             var vector = Vector(source, box);
             int tier = ReadTier(source, box, scale);
-            var scores = _operators.Where(o => o.Tier == tier && (group.Name == null || o.CoreCovenants.Contains(group.Name) || o.AdditionalCovenants.Contains(group.Name)))
+            var scores = _operators.Where(o => o.Tier == tier && (group.Name == null || o.CoreCovenants.Contains(group.Name) || o.AdditionalCovenants.Contains(group.Name) || o.PreviousCovenants.Contains(group.Name)))
                 .Select(o => (o.Name, Score: _templates[o.Name].Max(t => vector.Zip(t, (a, b) => a * b).Sum())))
                 .OrderByDescending(s => s.Score).ToArray();
             double score = scores.Length == 0 ? 0 : scores[0].Score;

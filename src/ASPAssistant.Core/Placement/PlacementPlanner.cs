@@ -323,6 +323,7 @@ public sealed class PlacementPlanner
 
     private static readonly Regex CapPattern = new(@"至多叠加(\d+)层");
     private static readonly Regex AmountPattern = new(@"层数\+(\d+)");
+    private static readonly Regex SellPricePattern = new(@"^售出价格为(\d+)");
     private static readonly Regex OncePattern = new(@"<获得时>.*?层数\+(\d+)");
     private static readonly Regex SelfFrontPattern = new(@"自身(以|及)?及?身前一格干员已激活的盟约层数\+");
     private static readonly Regex SelfFrontAmount = new(@"身前一格干员已激活的盟约层数\+(\d+)");
@@ -497,6 +498,10 @@ public sealed class PlacementPlanner
         public required string[] StackCovenants;
         public required double StackPerRound;
         public required double StackAmount;
+        public required int SellPrice;
+        public string[] AttackLayerBonds = [];
+        public int AttackLayerStep;
+        public double AttackLayerBonus;
     }
 
     private OpInfo? BuildInfo(PlacementCandidate c, int potential = 5)
@@ -518,6 +523,8 @@ public sealed class PlacementPlanner
             : skill.SpCost <= 8 ? 7 : skill.SpCost <= 20 ? 4 : skill.SpCost <= 40 ? 2 : 1;
         double selfFront = SelfFrontOverrides.TryGetValue(c.Name, out var sf) ? sf
             : SelfFrontPattern.IsMatch(trait) ? Number(SelfFrontAmount, trait) : 0;
+        var stack = c.IsElite ? p.EliteStack ?? p.Stack : p.Stack;
+        var attackLayers = Regex.Match(trait, @"((?:【[^】]+】)+)每叠加(\d+)层，本干员攻击力\+(\d+)%");
         var offsets = Faces.Select(f => range.Offsets(f).ToArray()).ToArray();
         var info = new OpInfo
         {
@@ -543,7 +550,7 @@ public sealed class PlacementPlanner
             Medic = p.Profession == "医疗" && p.SubProfession != "咒愈师",
             Trait = trait,
             Cap = cap,
-            StacksLayers = !once && Regex.IsMatch(trait, @"层数\+\d|叠加"),
+            StacksLayers = (!once || stack?.Kind is "covenant" or "self" or "additional") && Regex.IsMatch(trait, @"层数\+\d|叠加"),
             OnceAmount = once ? Number(OncePattern, trait) : 0,
             TriggersPerRound = cap > 0 ? cap / amount : trait.Contains("<战斗中>") ? 4 : 1,
             SkillCasts = casts,
@@ -554,11 +561,19 @@ public sealed class PlacementPlanner
             BenchOk = trait.Contains("整备区也生效"),
             SkillBlock = c.Name != "帕拉斯" && skill is not null && SkillBlockPattern.IsMatch(skill.Description),
             AntiAir = !p.IsMelee || p.SubProfession == "领主",
-            StackKind = p.Stack?.Kind ?? "",
-            StackCovenants = [.. p.Stack?.Covenants ?? []],
-            StackPerRound = p.Stack?.PerRound ?? 0,
-            StackAmount = p.Stack?.Amount ?? 0,
+            StackKind = stack?.Kind ?? "",
+            StackCovenants = [.. stack?.Covenants ?? []],
+            StackPerRound = stack?.PerRound ?? 0,
+            StackAmount = stack?.Amount ?? 0,
+            // 当前六阶的普通和精锐基础售价均为 1；铸铁、温蒂等由棋子特质指定固定售价。
+            SellPrice = (int)Number(SellPricePattern, trait, 1),
         };
+        if (attackLayers.Success)
+        {
+            info.AttackLayerBonds = Regex.Matches(attackLayers.Groups[1].Value, "【([^】]+)】").Select(m => m.Groups[1].Value).ToArray();
+            info.AttackLayerStep = int.Parse(attackLayers.Groups[2].Value);
+            info.AttackLayerBonus = int.Parse(attackLayers.Groups[3].Value) / 100.0;
+        }
         if (p.Deployment?.For(c.IsElite) is { } deployment)
         {
             info.RedeployCost = deployment.Cost[Math.Clamp(potential, 0, 5)];
@@ -1035,14 +1050,14 @@ public sealed class PlacementPlanner
         /// Per operator, weighted over the streams: skills cast, stuns around it, enemies fallen in its range; and the
         /// damage everyone dealt, in enemies' worth of HP.
         /// </summary>
-        private sealed record SimEvents(Dictionary<string, double> Casts, Dictionary<string, double> Stuns, Dictionary<string, double> Kills)
+        private sealed record SimEvents(Dictionary<string, double> Deployments, Dictionary<string, double> Casts, Dictionary<string, double> Stuns, Dictionary<string, double> Kills)
         {
             public double DamageInEnemies { get; set; }
         }
 
         private static SimEvents EventsOf(IEnumerable<(RoundStream Stream, double Weight, SimResult Result)> runs)
         {
-            var ev = new SimEvents([], [], []);
+            var ev = new SimEvents([], [], [], []);
             static void Add(Dictionary<string, double> to, IReadOnlyDictionary<string, int> from, double w)
             {
                 foreach (var (k, c) in from) to[k] = to.GetValueOrDefault(k) + w * c;
@@ -1055,6 +1070,7 @@ public sealed class PlacementPlanner
                 double meanHp = others.Count > 0 ? others.Average(s => s.Profile.Hp)
                     : stream.Spawns.Count > 0 ? stream.Spawns.Average(s => s.Profile.Hp) : 1;
                 ev.DamageInEnemies += w * r.Damage.Values.Sum() / Math.Max(1, meanHp);
+                Add(ev.Deployments, r.Deployments, w);
                 Add(ev.Casts, r.Casts, w);
                 Add(ev.Stuns, r.StunsAround, w);
                 Add(ev.Kills, r.KillsInRange, w);
@@ -1192,6 +1208,10 @@ public sealed class PlacementPlanner
                     (I.Covenants.Contains(bond) || I.Covenants.Contains("调和"));
                 var (atk, hp, def) = BaseCovenantBuffs(n, v.Cell, pl, cov);
                 bool elite = _candidates[n].IsElite;
+                bool siracusaUpper = CoreMember("叙拉古") && CoreCount("叙拉古") >= 6;
+                int siracusaLayers = _options.CovenantLayers.GetValueOrDefault("叙拉古");
+                int kjeragLayers = _options.CovenantLayers.GetValueOrDefault("谢拉格");
+                if (I.Name == "杰克") { atk *= elite ? 1.5 : 1.25; hp *= elite ? 1.5 : 1.25; }
                 if (elite && eliteCount >= 2) atk += .30;
                 var aura = auras.GetValueOrDefault(n) ?? new AuraSum();
                 var tal = I.Talent;
@@ -1201,6 +1221,8 @@ public sealed class PlacementPlanner
                 // 面板已含规划估分的层数近似；实算盟约时先去掉同一笔倍率。
                 if (cov.Active.Contains("伊比利亚") && I.Covenants.Contains("伊比利亚"))
                     powerUp /= 1 + .004 * _options.CovenantLayers.GetValueOrDefault("伊比利亚");
+                if (cov.Active.Contains("谢拉格") && I.Covenants.Contains("谢拉格"))
+                    powerUp /= 1 + .004 * kjeragLayers;
                 if (cov.Active.Contains("叙拉古") && I.Covenants.Contains("叙拉古"))
                     powerUp /= 1 + .007 * _options.CovenantLayers.GetValueOrDefault("叙拉古");
                 if (CoreMember("卡西米尔"))
@@ -1234,11 +1256,16 @@ public sealed class PlacementPlanner
                     IberiaDot = CoreMember("伊比利亚") ? .11 + .0006 * _options.CovenantLayers.GetValueOrDefault("伊比利亚") : 0,
                     UrsusBlockDamage = CoreMember("乌萨斯") && CoreCount("乌萨斯") >= 6
                         ? .50 + .0025 * _options.CovenantLayers.GetValueOrDefault("乌萨斯") : 0,
-                    SiracusaAspd = CoreMember("叙拉古") ? 25 + .8 * _options.CovenantLayers.GetValueOrDefault("叙拉古") : 0,
-                    SiracusaWindow = 32 + .4 * _options.CovenantLayers.GetValueOrDefault("叙拉古"),
-                    SiracusaPulse = CoreMember("叙拉古") && CoreCount("叙拉古") >= 6
-                        ? 800 + 10 * _options.CovenantLayers.GetValueOrDefault("叙拉古") : 0,
-                    SiracusaStatusSeconds = 1 + .0018 * _options.CovenantLayers.GetValueOrDefault("叙拉古"),
+                    SiracusaAspd = CoreMember("叙拉古") ? 25 + .8 * siracusaLayers : 0,
+                    SiracusaWindow = 32 + .4 * siracusaLayers,
+                    SiracusaPulse = siracusaUpper && _options.Strategy?.Kind == "siracusaStatus" ? 1400 + 12 * siracusaLayers : 0,
+                    SiracusaStatusSeconds = Math.Min(100, 1.5 + .003 * siracusaLayers),
+                    SiracusaFearDamage = siracusaUpper && _options.Strategy?.Kind != "siracusaStatus" ? 5000 + 50 * siracusaLayers : 0,
+                    KjeragStormSeconds = CoreMember("谢拉格") && CoreCount("谢拉格") >= 6 && _options.Strategy?.Name != "不融信念"
+                        ? 20 + .1 * kjeragLayers : 0,
+                    KjeragColdScale = CoreMember("谢拉格") ? 1.35 + .01 * kjeragLayers : 1,
+                    FirstHitCold = I.Name == "极光" ? (elite ? 8 : 4) : 0,
+                    Weakness = I.Name == "杰克",
                     DocHeal = cov.Active.Contains("聚合") && I.Covenants.Contains("聚合")
                         ? .16 + .0012 * _options.CovenantLayers.GetValueOrDefault("聚合") : 0,
                     DocElement = .08 + .0006 * _options.CovenantLayers.GetValueOrDefault("聚合"),
@@ -1249,7 +1276,8 @@ public sealed class PlacementPlanner
                     IberiaUpper = CoreMember("伊比利亚") && CoreCount("伊比利亚") >= 6,
                     RemnantCells = I.Skill is { RemnantDamage: > 0 }
                         ? range.Where(cell => !taken.Contains(cell) && GarrisonMap.CanDeploy(Board.Map.At(cell), false)).ToArray() : [],
-                    ResIgnore = tal?.ResIgnore ?? 0, DamageScale = I.Skill is { RemnantDamage: > 0 } ? 1 : 1 + (tal?.Dmg ?? 0),
+                    ResIgnore = tal?.ResIgnore ?? 0,
+                    DamageScale = (I.Skill is { RemnantDamage: > 0 } ? 1 : 1 + (tal?.Dmg ?? 0)) * (CoreMember("谢拉格") ? 1.25 : 1),
                     ExtraArts = I.Skill is { RemnantDamage: > 0 } ? 0 : tal?.ExtraArts ?? 0,
                     DotDps = (tal?.DotDps ?? 0) + (tal?.DotScale ?? 0) * I.Atk * powerUp * atk, DotSeconds = tal?.DotSeconds ?? 3,
                     HitStuns = tal?.Control?.Kind == "stun", HitControlSeconds = tal?.Control?.Seconds ?? 0,
@@ -1258,6 +1286,7 @@ public sealed class PlacementPlanner
                     Sanctuary = Math.Min(0.8, 1 - (1 - (tal?.Sanctuary ?? 0)) * (1 - aura.Sanctuary)),
                     Dodge = Math.Min(0.8, 1 - (1 - (tal?.Dodge ?? 0)) * (1 - aura.Dodge)),
                     Regen = ((tal?.Regen ?? 0) + aura.Regen) * I.Hp * toughUp * hp + (tal?.RegenFlat ?? 0) + aura.RegenFlat,
+                    ElementBurstRegen = tal?.ElementBurstRegen ?? 0,
                     SpPerSecond = (tal?.Sp ?? 0) + aura.Sp,
                     Pattern = I.Pattern,
                     SkillRange = I.SkillOffsets is { } so
@@ -1354,7 +1383,8 @@ public sealed class PlacementPlanner
                             "all" => true,
                             "members" => a.Members?.Contains(info[dst].Name) == true,
                             "range" => range.Contains(dv.Cell),
-                            "around8" => self ? a.Self : Math.Max(Math.Abs(dv.Cell.Col - sv.Cell.Col), Math.Abs(dv.Cell.Row - sv.Cell.Row)) <= 1,
+                            "around8" or "around8Melee" => (a.Scope != "around8Melee" || info[dst].Melee) &&
+                                (self ? a.Self : Math.Max(Math.Abs(dv.Cell.Col - sv.Cell.Col), Math.Abs(dv.Cell.Row - sv.Cell.Row)) <= 1),
                             "behind" => self ? a.Self : dv.Cell == new BoardCell(sv.Cell.Col - dc, sv.Cell.Row - dr),
                             "front" => self ? a.Self : dv.Cell == new BoardCell(sv.Cell.Col + dc, sv.Cell.Row + dr),
                             _ => false,
@@ -1414,7 +1444,6 @@ public sealed class PlacementPlanner
             if (Has("乌萨斯")) { atk *= 1.35; hp *= 1.10; }
             if (Has("莱塔尼亚")) atk *= 1.30;
             if (Has("维多利亚")) atk *= 1.25;
-            if (Has("谢拉格")) atk *= 1.25;
             if (Has("阿戈尔")) hp *= 1.35;
             if (Has("萨尔贡")) atk *= 1.05;
             if (Has("奥术")) atk *= 1.20;
@@ -1849,12 +1878,13 @@ public sealed class PlacementPlanner
                 }
                 if (nm == "凛御银灰")
                 {
-                    if (front is not null && info[front].Covenants.Any(c => c is "谢拉格" or "灵巧") && info[front].Cap > 0)
-                    {
-                        stk += info[front].Cap * 0.75 * 0.8 * cov.Lv(Act(front));
-                        Note(n, $"身前 {front} 叠层上限 {info[front].Cap:0.#}→{info[front].Cap * 1.75:0.#}");
-                    }
-                    else Note(n, "身前没有带上限的谢拉格 / 灵巧叠层干员，特质没用上");
+                    double bonus = _candidates[n].IsElite ? 1.5 : .75;
+                    foreach (var target in new[] { n, front })
+                        if (target != null && info[target].Cap > 0 && info[target].Covenants.Any(c => c is "谢拉格" or "灵巧"))
+                        {
+                            stk += info[target].Cap * bonus * .8 * cov.Lv(Act(target));
+                            Note(n, $"{target} 叠层上限 {info[target].Cap:0.#}→{info[target].Cap * (1 + bonus):0.#}");
+                        }
                 }
                 if (nm == "Mon3tr")
                 {
@@ -1915,7 +1945,10 @@ public sealed class PlacementPlanner
                 {
                     double kills = kev.Kills.GetValueOrDefault(n);
                     double layers = Math.Min(I.Cap > 0 ? I.Cap : double.MaxValue, Math.Max(1, I.StackAmount) * kills);
-                    stk += layers * cov.Lv(I.StackCovenants.Length > 0 ? I.StackCovenants.Where(cov.Active.Contains) : Act(n));
+                    if (I.Name == "冻河")
+                        stk += layers * cov.Lv(new[] { "乌萨斯" }.Where(cov.Active.Contains))
+                            + Math.Min(layers, I.Cap / 2) * cov.Lv(new[] { "迅捷" }.Where(cov.Active.Contains));
+                    else stk += layers * cov.Lv(I.StackCovenants.Length > 0 ? I.StackCovenants.Where(cov.Active.Contains) : Act(n));
                     Note(n, $"模拟范围内击倒 {kills:0.#} 个，叠层 {layers:0.#}");
                 }
                 else if (I.KillRange)
@@ -1937,7 +1970,7 @@ public sealed class PlacementPlanner
             foreach (var (n, v) in boardPl)
             {
                 var I = info[n];
-                if (I.KillRange || I.SelfFront > 0 || I.SelfBack > 0 || I.Name == "罗比菈塔" || I.StackKind is not ("covenant" or "self")) continue;
+                if (I.KillRange || I.SelfFront > 0 || I.SelfBack > 0 || I.Name == "罗比菈塔" || I.StackKind is not ("covenant" or "self" or "additional")) continue;
                 double perRound = I.StackPerRound;
                 // Stacking on casting a skill: as many casts as the simulated fight had (capped as the trait says).
                 if (_events is { } ev && I.Trait.Contains("开启技能时") && I.StackAmount > 0)
@@ -1945,6 +1978,11 @@ public sealed class PlacementPlanner
                     double c = ev.Casts.GetValueOrDefault(n);
                     perRound = Math.Min(I.Cap > 0 ? I.Cap : double.MaxValue, I.StackAmount * c);
                     if (notes is not null) Note(n, $"模拟开技能 {c:0.#} 次，叠层 {perRound:0.#}");
+                }
+                if (I.Trait.Contains("<战斗中>部署时"))
+                {
+                    double deployments = _events?.Deployments.GetValueOrDefault(n) ?? 1;
+                    perRound = Math.Min(I.Cap > 0 ? I.Cap : double.MaxValue, I.StackAmount * deployments);
                 }
                 double own = I.Trait.Contains("休整期结束时") ? RoundEndValue(I, n, v.Cell, v.Facing, boardPl, atBoard, cov)
                     : perRound * cov.Lv(I.StackKind == "self" ? Act(n) : I.StackCovenants.Where(cov.Active.Contains));
@@ -1988,7 +2026,13 @@ public sealed class PlacementPlanner
             }
             double maxLv = cov.LayerValue.Values.DefaultIfEmpty(0).Max();
             foreach (var n in _pool.Where(n => !boardPl.ContainsKey(n)))
-                if (info[n].BenchOk) stk += 6 * maxLv;
+                if (info[n].BenchOk)
+                {
+                    var member = info[n];
+                    if (member.StackKind == "additional") stk += member.StackAmount * AdditionalLayers(cov);
+                    else if (member.StackKind == "covenant") stk += member.StackAmount * cov.Lv(member.StackCovenants.Where(cov.Active.Contains));
+                    else if (member.Trait.Contains("层数最多")) stk += Number(AmountPattern, member.Trait) * maxLv;
+                }
 
             bd.Combat = comb;
             bd.Stack = stk;
@@ -2029,6 +2073,13 @@ public sealed class PlacementPlanner
                         else if (stat == Stat.Hp) hp *= 1 + per * layers;
                     buffs[n] = (atk, hp);
                 }
+            }
+            foreach (var n in names)
+            {
+                var op = Info[n];
+                if (op.AttackLayerStep == 0) continue;
+                int steps = op.AttackLayerBonds.Sum(c => _options.CovenantLayers.GetValueOrDefault(c)) / op.AttackLayerStep;
+                buffs[n] = (buffs[n].Atk * (1 + steps * op.AttackLayerBonus), buffs[n].Hp);
             }
             if (cov.Active.Contains("突袭") && _options.CovenantLayers.GetValueOrDefault("突袭") >= 50)
                 foreach (var n in names) buffs[n] = (buffs[n].Atk * 1.5, buffs[n].Hp);
@@ -2095,16 +2146,26 @@ public sealed class PlacementPlanner
             return (fight, info ?? Info, devours, stack);
         }
 
-        /// <summary>
-        /// Layers one round-end trait of <paramref name="source"/> adds, as if held by <paramref name="holder"/>
-        /// standing at <paramref name="cell"/> (塞雷娅 copies the trait of the operator in front of her).
-        /// </summary>
+        private double AdditionalLayers(CovenantContext cov) =>
+            cov.Lv(cov.Active.Where(c => _owner._covenants[c].BondType == "REGULAR"));
+
+        /// <summary>结算休整期结束时的层数，包括塞雷娅复制的身前干员特质。</summary>
         private double RoundEndValue(OpInfo source, string holder, BoardCell cell, Facing facing,
             Dictionary<string, (BoardCell Cell, Facing Facing)> pl, Dictionary<BoardCell, string> at, CovenantContext cov)
         {
             IEnumerable<string> ActOf(string n) => Info[n].Covenants.Where(cov.Active.Contains);
             var t = source.Trait;
             double amount = source.StackAmount > 0 ? source.StackAmount : Number(AmountPattern, t, 1);
+            if (source.StackKind == "additional") return amount * AdditionalLayers(cov);
+            if (t.Contains("场上所有干员售出价格"))
+            {
+                // 没有累计售价的观测时，对宴、海沫使用基础售价。
+                int price = pl.Keys.Sum(n => Info[n].SellPrice);
+                int multiplier = t.Contains("售出价格2倍") ? 2 : 1;
+                return Math.Min(source.Cap, multiplier * price) * cov.Lv(source.StackCovenants.Where(cov.Active.Contains));
+            }
+            if (source.Name == "焰尾") return (_pool.Count - pl.Count) * amount *
+                (cov.Lv(new[] { "卡西米尔" }.Where(cov.Active.Contains)) + .5 * cov.Lv(new[] { "迅捷" }.Where(cov.Active.Contains)));
             if (source.Name == "涤火杰西卡" || t.Contains("携带装备的干员"))
                 return 2 * pl.Count * cov.Lv(new[] { "维多利亚", "坚守" }.Where(cov.Active.Contains)); // full: everyone equipped
             if (t.Contains("不同阶的【维多利亚】"))

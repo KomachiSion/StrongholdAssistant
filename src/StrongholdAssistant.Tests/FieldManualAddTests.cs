@@ -154,8 +154,13 @@ public sealed class FieldManualAddTests(Xunit.Abstractions.ITestOutputHelper out
         Assert.Empty(tracker.State!.Units);
     }
 
-    [Fact]
-    public async Task ManualAddPublishesPlacementWithAutoRecognitionDisabled()
+    [Theory]
+    [InlineData("慕斯")]
+    [InlineData("截云")]
+    [InlineData("镜匠")]
+    [InlineData("诗怀雅")]
+    [InlineData("历阵锐枪芬")]
+    public async Task ManualAddPublishesPlacementWithAutoRecognitionDisabled(string name)
     {
         const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
         var directory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
@@ -175,11 +180,15 @@ public sealed class FieldManualAddTests(Xunit.Abstractions.ITestOutputHelper out
                 if (kind == "field") fields++;
                 if (kind == "placement" && value is PlacementResult result) placement.TrySetResult(result);
             };
-            var state = api.SetFieldOperator(Board, "慕斯");
+            var state = api.SetFieldOperator(Board, name);
             var result = await placement.Task.WaitAsync(TimeSpan.FromSeconds(30));
             Assert.Equal(1, fields);
             Assert.Equal(state.UpdatedAt, result.BasedOn);
-            Assert.Equal(operators.Single(o => o.Name == "慕斯").Tier, Assert.Single(state.Units).Tier);
+            Assert.Equal(operators.Single(o => o.Name == name).Tier, Assert.Single(state.Units).Tier);
+            var move = Assert.Single(result.Moves);
+            Assert.Equal(name, move.Operator);
+            Assert.Empty(result.Skipped);
+            output.WriteLine($"{name}：{move.To.Zone} ({move.To.Col},{move.To.Row}) {move.Facing}");
         }
         finally { if (Directory.Exists(directory)) Directory.Delete(directory, true); }
     }

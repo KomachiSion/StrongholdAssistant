@@ -13,7 +13,7 @@ public sealed partial class FieldTracker
     { _bannedCandidates = banned.ToHashSet(); _customCandidates = custom?.ToHashSet(); }
 
     private IEnumerable<string> MatchCandidates() => _identityOperators
-        .Where(p => (p.Obtain is null || _strategyName is null
+        .Where(p => (p.Obtain is null || !p.InShopPool || _strategyName is null
                 && Regex.IsMatch(p.Obtain, "策略「(.+?)」第\\s*(\\d+)\\s*回合赠送"))
             && !_bannedCandidates.Contains(p.Name)
             && (!p.Diy || _customCandidates is null || _customCandidates.Contains(p.Name)))

@@ -78,7 +78,7 @@ def scope_of(before: str, groups: Groups) -> tuple[str, list[str] | None]:
     if any(k in before for k in ("全场友方", "所有友方单位", "所有干员", "全场", "所有场上干员", "场上干员")):
         return "all", None
     if re.search(r"周围(?:8|八)格", before) and ("干员" in before or "友方" in before):
-        return "around8", None
+        return ("around8Melee" if "近战友方" in before else "around8"), None
     if "身后" in before:
         return "behind", None
     if "身前一格" in before:
@@ -125,7 +125,7 @@ STUN_PLAIN = re.compile(r"(?:并)?(晕眩|束缚)目标" + NUM + "秒")
 DOT_FLAT = re.compile(r"(?:在" + NUM + r"秒内)?每秒受到" + NUM + r"点法术伤害(?:[^，；。]*?持续" + NUM + "秒)?")
 DOT_SCALE = re.compile(r"每秒受到相当于[^，；。]*?攻击力" + NUM + r"%的法术伤害(?:[^，；。]*?持续" + NUM + "秒)?")
 EXTRA = re.compile(r"(?:额外造成(?:一次)?|附带)相当于(?:自身)?攻击力" + NUM + r"%的(?:法术|神经|元素)?(?:伤害|损伤)")
-DEF_FLAT = re.compile(r"无视(?:攻击)?(?:目标|其|敌人)?(?:的)?" + NUM + r"(?:点)?防御力?")
+DEF_FLAT = re.compile(r"无视(?:攻击)?(?:目标|其|敌人)?(?:的)?" + NUM + r"(?:点)?的?防御力?")
 DEF_RATIO = re.compile(r"无视(?:攻击)?(?:目标|其|敌人)?(?:的)?" + NUM + r"%的?防御力")
 RES_IGNORE = re.compile(r"无视(?:攻击)?目标" + NUM + r"法术抗性|法术抗性-" + NUM)
 FRAGILE = re.compile(NUM + r"%的?脆弱")
@@ -167,6 +167,10 @@ def parse_talent(text: str, groups: Groups) -> tuple[dict, list[dict], list[str]
             continue
         if sentence == "攻击时同时攻击两个目标":
             own["targets"] = 2
+            continue
+        if m := re.fullmatch(r"自身处于元素损伤爆发期间，每秒回复自身" + NUM + r"%的最大生命值，(若为狂躁损伤爆发，则改为.+)", sentence):
+            own["elementBurstRegen"] = float(m.group(1)) / 100
+            notes.append(m.group(2))
             continue
         found = False
         # 攻击附带的效果（只对自身）

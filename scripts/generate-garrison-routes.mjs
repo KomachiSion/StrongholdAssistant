@@ -1,5 +1,6 @@
 // 来源：Kengxxiao/ArknightsGameData zh_CN；只读取本地 JSON，不执行来源文件。
 // node scripts/generate-garrison-routes.mjs <关卡目录> <activity_table.json> [输出文件]
+import selectSeason from './gamedata/season.cjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -62,25 +63,27 @@ export function actions(level) {
 }
 
 export function generate(directory, activityFile, bossFile = 'data/bosses.json') {
-  const activity = read(activityFile).activity.AUTOCHESS.act3autochess.V3_1;
+  const { act, version, data: activity } = selectSeason(read(activityFile));
+  const prefix = "level_" + act + "_";
   const bosses = read(bossFile).bosses.map(b => b.enemyId);
   const bossKey = key => bosses.find(id => key === id || key.startsWith(id + '_')); 
   const maps = Object.keys(activity.stageDatasDict).sort().map(id => ({
-    id: id.replace('act3autochess_', ''), level: read(path.join(directory, `level_${id}.json`))
+    id: id.replace(act + '_', ''), level: read(path.join(directory, `level_${id}.json`))
   }));
-  const levels = Object.fromEntries(fs.readdirSync(directory).sort()
-    .filter(f => /^level_act3autochess_(\d+|h\d+(?:_\d+)?(?:_s)?)\.json$/i.test(f))
-    .map(f => [f.slice(20, -5).toLowerCase(), read(path.join(directory, f))]));
+  const battleFiles = Object.values(activity.battleDataDict).flatMap(rounds =>
+    Object.values(rounds).flat().map(entry => entry.levelId.split('/').at(-1).toLowerCase()));
+  const levels = Object.fromEntries([...new Set(battleFiles)].filter(name => name.startsWith(prefix)).sort()
+    .map(name => [name.slice(prefix.length), read(path.join(directory, name + '.json'))]));
   const battles = Object.fromEntries(Object.entries(activity.battleDataDict).map(([mode, rounds]) => [mode,
     Object.fromEntries(Object.entries(rounds).map(([round, entries]) => [round, entries.map(e => ({
-      bossId: e.bossId, level: e.levelId.split('/').at(-1).replace('level_act3autochess_', '').toLowerCase()
+      bossId: e.bossId, level: e.levelId.split('/').at(-1).replace(prefix, '').toLowerCase()
     }))]))]));
   const bossIds = {};
   for (const rounds of Object.values(battles)) for (const entries of Object.values(rounds)) for (const entry of entries) {
     if (!entry.bossId || !levels[entry.level]) continue;
     for (const a of actions(levels[entry.level])) if (bossKey(a.key)) bossIds[entry.bossId] = bossKey(a.key);
   }
-  const output = { source: 'Kengxxiao/ArknightsGameData zh_CN act3autochess V3_1', battles, bossIds, snaps: {}, maps: {} };
+  const output = { source: ['Kengxxiao/ArknightsGameData zh_CN', act, version].join(' '), battles, bossIds, snaps: {}, maps: {} };
   for (const map of maps) {
     const data = map.level.mapData;
     // 阻隔工事与射击台改变所在格的地面通行；其他预置机关不作为静态路障。

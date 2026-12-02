@@ -8,8 +8,7 @@ namespace ASPAssistant.Core.Placement;
 
 /// <summary>
 /// data/garrison_spawns.json (路标档案馆 卫戍协议出怪预览 + enemy_database): which enemies each round actually brings.
-/// A run draws 3 of the 9 enemy types; every round brings one of them, as one of that type's groups (normal / elite /
-/// special enemies filling the round's template), on the upper and lower gates, flying or on the ground.
+/// 每局由开局抽到的三类特训敌人与常驻的特异怪组组成出怪池，难度禁用表仍然生效。
 /// </summary>
 public sealed class GarrisonSpawnStore
 {
@@ -55,8 +54,22 @@ public sealed class GarrisonSpawnStore
     private sealed record AttackData(EnemyAttackClip? Clip, bool? Arts, bool NoAttack);
     private sealed record AttackFile(Dictionary<string, AttackData> Entries);
     private Dictionary<string, AttackData> _attackData = [];
+    internal EnemyNameCatalog Names { get; }
 
-    private GarrisonSpawnStore(Data data) => _data = data;
+    private GarrisonSpawnStore(Data data, EnemyNameCatalog.Entry[]? catalog = null)
+    {
+        _data = data;
+        catalog ??= data.Enemies.Select(e => new EnemyNameCatalog.Entry(e.Key, e.Value.Name)).ToArray();
+        // 同 ID 的属性表名称与图鉴名可能不同。候选与模拟采用图鉴名，面板可用两种名字识别。
+        var aliases = new List<(string, string)>();
+        foreach (var entry in catalog)
+        {
+            if (!data.Enemies.TryGetValue(entry.Id, out var enemy) || enemy.Name == entry.Name) continue;
+            aliases.Add((enemy.Name, entry.Name));
+            data.Enemies[entry.Id] = enemy with { Name = entry.Name };
+        }
+        Names = new(catalog, aliases);
+    }
 
     public static GarrisonSpawnStore Parse(string json) => new(JsonSerializer.Deserialize<Data>(json, Options)!);
 
@@ -64,7 +77,10 @@ public sealed class GarrisonSpawnStore
     {
         var path = Path.Combine(dataDirectory, "garrison_spawns.json");
         if (!File.Exists(path)) return null;
-        var store = Parse(File.ReadAllText(path));
+        var catalogPath = Path.Combine(dataDirectory, "enemies.json");
+        var catalog = File.Exists(catalogPath)
+            ? JsonSerializer.Deserialize<EnemyNameCatalog.Entry[]>(File.ReadAllText(catalogPath), Options) : null;
+        var store = new GarrisonSpawnStore(JsonSerializer.Deserialize<Data>(File.ReadAllText(path), Options)!, catalog);
         var attackPath = Path.Combine(dataDirectory, "enemy_attack_parameters.json");
         if (File.Exists(attackPath))
             store._attackData = JsonSerializer.Deserialize<AttackFile>(File.ReadAllText(attackPath), Options)!.Entries;
@@ -98,10 +114,17 @@ public sealed class GarrisonSpawnStore
         return (b[0], b[1], b[2], b[3]);
     }
 
+    private IEnumerable<Group> AvailableGroups(Group[] groups, string? mode, IReadOnlyCollection<string> types)
+    {
+        var codes = types.Select(TypeCode).OfType<string>().ToHashSet();
+        if (codes.Count > 0) codes.Add("SPECIAL");
+        var off = _data.Inactive?.GetValueOrDefault(ModeId(mode)) ?? [];
+        return groups.Where(g => !off.Contains(g.Key) && (codes.Count == 0 || codes.Contains(g.Type)));
+    }
+
     /// <summary>
-    /// The streams the round may bring: for each type the run drew (all types when none are known), each of that type's
-    /// groups this round, weighted so each type counts the same and its groups by their draw chance. Rounds 14 / 15 bring
-    /// their endgame stage (the boss when known). Enemies carry the mode's buff for the round.
+    /// 各可出现的类型均分权重，同类型内部按怪组概率分配。特训类型未读到时考虑全部类型。
+    /// 第 14、15 回合使用终局关卡；敌人均带有对应模式与回合的加成。
     /// </summary>
     public IReadOnlyList<RoundStream> Streams(int round, string? mode, IReadOnlyCollection<string> types, string? bossKey = null)
     {
@@ -109,18 +132,13 @@ public sealed class GarrisonSpawnStore
         var result = new List<RoundStream>();
         if (_data.Rounds.TryGetValue(round.ToString(), out var groups) && groups.Length > 0)
         {
-            var codes = types.Select(TypeCode).OfType<string>().Distinct().ToList();
-            // Groups whose special enemy the mode leaves out never come (easier modes drop the harder ones).
-            var off = _data.Inactive?.GetValueOrDefault(ModeId(mode)) is { } keys ? keys.ToHashSet() : [];
-            groups = [.. groups.Where(g => !off.Contains(g.Key))];
-            var pick = codes.Count > 0 ? groups.Where(g => codes.Contains(g.Type)).ToList() : [.. groups];
-            if (pick.Count == 0) pick = [.. groups];
-            foreach (var type in pick.GroupBy(g => g.Type))
+            var byType = AvailableGroups(groups, mode, types).GroupBy(g => g.Type).ToArray();
+            foreach (var type in byType)
             {
                 double total = type.Sum(g => g.Prob);
                 foreach (var g in type)
                     result.Add(new RoundStream($"{TypeNames.GetValueOrDefault(g.Type, g.Type)}·{g.Name}", g.Type,
-                        g.Prob / Math.Max(1e-9, total) / pick.Select(x => x.Type).Distinct().Count(), g.Flying,
+                        g.Prob / Math.Max(1e-9, total) / byType.Length, g.Flying,
                         Spawns(g.Acts, buff)));
             }
         }
@@ -148,10 +166,8 @@ public sealed class GarrisonSpawnStore
         }
         else
         {
-            var off = _data.Inactive?.GetValueOrDefault(mode) ?? [];
-            var codes = types.Select(TypeCode).OfType<string>().ToHashSet();
-            acts = (_data.Rounds.GetValueOrDefault(round.ToString()) ?? [])
-                .Where(g => !off.Contains(g.Key) && (codes.Count == 0 || codes.Contains(g.Type))).SelectMany(g => g.Acts);
+            acts = AvailableGroups(_data.Rounds.GetValueOrDefault(round.ToString()) ?? [], mode, types)
+                .SelectMany(g => g.Acts);
         }
         return acts.Select(a => _data.Enemies.GetValueOrDefault(a.Enemy)?.Name).OfType<string>()
             .Distinct().Order(StringComparer.Ordinal).ToArray();

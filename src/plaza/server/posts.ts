@@ -1,4 +1,5 @@
 import type { AdminPost, Post, PostLineup } from '../shared/api'
+import { gameVersionOf } from '../../ui/src/lib/share-version'
 import { catalog, decodeLineup, currentFingerprints } from './catalog'
 import { authenticate, type Context } from './auth'
 import { body, description, empty, fail, hasBlocked, hash, ipSource, iso, json, mask, needNickname, stmt, string, type Env } from './common'
@@ -14,7 +15,8 @@ const select = `SELECT p.*,u.nickname,u.email,
 export function toPost(p: PostRow): Post {
  return { id: p.id, code: p.code, lineup: JSON.parse(p.lineup) as PostLineup, description: p.description,
   author: { id: p.user_id, nickname: p.nickname }, createdAt: p.created_at, updatedAt: p.updated_at,
-  featured: !!p.featured, likes: p.likes, imports: p.imports, comments: p.comments, liked: !!p.liked, favorited: !!p.favorited, current: currentFingerprints.has(p.fingerprint) }
+  featured: !!p.featured, likes: p.likes, imports: p.imports, comments: p.comments, liked: !!p.liked, favorited: !!p.favorited,
+  current: currentFingerprints.has(p.fingerprint), gameVersion: gameVersionOf(p.fingerprint) }
 }
 export const toAdminPost = (p: PostRow): AdminPost => ({
  ...toPost(p), status: p.status, ...(p.status === 'hidden' && { hidden: true }), authorEmailMasked: mask(p.email),

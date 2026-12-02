@@ -23,7 +23,8 @@ function build(i: number, name: string, goals: { id: string; level: 1 | 2 }[], d
   return {
     id: `demo-${i}`,
     code: '',
-    lineup: { name, goals, members, equipment: i % 2 ? [eqs[i + 20]] : [], strategyId: strategies[(i * 9) % strategies.length] },
+    // 炎、萨尔贡两套当作 2.7.91 的旧版本帖（431）；炎那套带上已出池的「矩」
+    lineup: { name, goals, members: i === 1 ? [{ name: '矩' }, ...members] : members, equipment: i % 2 ? [eqs[i + 20]] : [], strategyId: strategies[(i * 9) % strategies.length] },
     description,
     author: { id: 'demo', nickname: ['罗德岛干员', '叙拉古家族成员', '炎客', '萨尔贡流沙', '雪境来客', '玩家114514'][i % 6] },
     createdAt: t,
@@ -35,6 +36,7 @@ function build(i: number, name: string, goals: { id: string; level: 1 | 2 }[], d
     liked: i === 2,
     favorited: i === 1,
     current: i !== 7,
+    gameVersion: i === 7 ? null : i === 1 || i === 3 ? '2.7.91' : '2.8.01',
   }
 }
 

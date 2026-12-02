@@ -39,7 +39,7 @@ public sealed class BoardRouteFilterTests(ITestOutputHelper output) : IDisposabl
     {
         var api = await Create(["FLY", "DOT"]);
         var streams = (await PlacementAdapter.LoadAsync(Data)).RoundStreams(5, null, false, api.Match.EnemyTypes, null);
-        var ground = streams.First(s => s.Spawns.All(e => !e.Flying));
+        var ground = streams.Single(s => s.Label == "特异·拳师囚犯");
         api.ApplyRoundEnemies(5, ground.Spawns.Select(e => e.Profile.Name).Distinct());
         var before = Routes();
         Assert.DoesNotContain(api.FilterBoardRoutes(before).Routes, r => r.Motion == "fly");

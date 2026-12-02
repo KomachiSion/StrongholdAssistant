@@ -123,8 +123,17 @@ public sealed class RoundEnemyReader(IOcrEngine ocr)
         if (_listPixels is not null && _listPixels.Zip(pixels, (a, b) => Math.Abs(a - b)).Average() < 2)
             return null;
         using var names = new Mat();
-        Cv2.InRange(list, Scalar.All(185), Scalar.All(255), names);
-        var texts = await ocr.RecognizeRegionAsync(names.ImEncode(".png"), 0, 0, width, height);
+        if (SmallHudText.NeedsEnlargement(image.Cols, image.Rows))
+        {
+            // 细笔画只有一两个像素，先在彩色名单上插值，保留灰色抗锯齿边缘。
+            int factor = (int)Math.Ceiling(1 / s);
+            using var contrast = new Mat();
+            list.ConvertTo(contrast, MatType.CV_8U, 1.8, -160);
+            Cv2.Resize(contrast, names, new CvSize(width * factor, height * factor), interpolation: InterpolationFlags.Cubic);
+            s *= factor;
+        }
+        else Cv2.InRange(list, Scalar.All(185), Scalar.All(255), names);
+        var texts = await ocr.RecognizeRegionAsync(names.ImEncode(".png"), 0, 0, names.Cols, names.Rows);
         _listPixels = pixels;
         return texts.Where(t => t.Box.X < 25 * s && t.Box.H >= 14 * s && t.Box.H <= 40 * s)
             .OrderBy(t => t.Box.Y).Select(t => t.Text.Trim()).Where(t => t.Length > 0).Distinct().ToArray();

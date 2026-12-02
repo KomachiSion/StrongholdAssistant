@@ -144,7 +144,7 @@ public sealed class BanScreenAnalyzer
             var enemy = await _enemyRecognizer.RecognizeAsync(shot, imgWidth, imgHeight);
             var read = await BanCovenantReader.ReadAsync(
                 _ocr, _ocrStrategy, shot, imgWidth, imgHeight,
-                _coreCovenantNames, _additionalCovenantNames);
+                _coreCovenantNames, _additionalCovenantNames, matchSmallIcons: SmallHudText.NeedsEnlargement(rawWidth, rawHeight));
 
             // 标题判定已经包含在上面那次 OCR 里（省掉一次独立的检测调用）；
             // 只有标题缺失时才用检测器区分“不是信息页”和“信息页被滚动”。
@@ -174,6 +174,8 @@ public sealed class BanScreenAnalyzer
                 AnalysisFailed?.Invoke($"本次信息未完整读出（核心 {read.Core.Count}、附加 {read.Additional.Count}、未命名 {unnamed}），未替换现有结果；请保持页面完整可见后重试。");
                 return;
             }
+            if (enemy is null && SmallHudText.NeedsEnlargement(rawWidth, rawHeight))
+                enemy = await _enemyRecognizer.ReadSmallInformationAsync(shot, imgWidth, imgHeight);
             if (enemy is null && read.UsedLineOcr)
                 enemy = await _enemyRecognizer.ReadInformationLinesAsync(shot, imgWidth, imgHeight);
             var hasEnemy = enemy is not null && enemy.BossName.Length > 0 && enemy.EnemyTypes.Count > 0;

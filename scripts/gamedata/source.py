@@ -26,7 +26,7 @@ def current(activity):
     return act, version
 
 
-def fetch(cache, commit):
+def fetch(cache, commit, *, with_client=False):
     # 固定提交可以离线复跑；分支名每次重新解析。
     sha = None
     if re.fullmatch("[0-9a-f]{7,40}", commit):
@@ -35,9 +35,17 @@ def fetch(cache, commit):
             cached = saved.read_text().strip()
             if cached.startswith(commit):
                 sha = cached
-    if not sha:
+    client = None
+    if not sha or (with_client and not (cache / sha[:7] / "client.txt").is_file()):
         with urlopen(f"{API}/commits/{quote(commit, safe='')}", timeout=60) as response:
-            sha = json.load(response)["sha"]
+            metadata = json.load(response)
+        sha = metadata["sha"]
+        title = metadata["commit"]["message"].partition("\n")[0]
+        match = re.search(r"\bClient:\s*(\d+\.\d+\.\d+)\b", title)
+        if match:
+            client = match[1]
+        elif with_client:
+            raise ValueError(f"上游提交标题缺少客户端版本：{title}")
     if not re.fullmatch("[0-9a-f]{40}", sha):
         raise ValueError("上游提交号无效")
     target = cache / sha[:7]
@@ -47,6 +55,8 @@ def fetch(cache, commit):
         raise ValueError(f"缓存短提交号冲突：{target.name}")
     if not record.exists():
         record.write_text(sha + "\n", encoding="ascii")
+    if client:
+        (target / "client.txt").write_text(client + "\n", encoding="ascii")
 
     def download(pair):
         remote, local = pair

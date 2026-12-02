@@ -23,6 +23,7 @@ SCRIPTS = ROOT / "scripts"
 PLAZA = Path("src/plaza/data/catalog.json")
 MOCK = Path("src/ui/src/lib/mock/catalog.json")
 HISTORY = Path("src/ui/src/lib/share-history.json")
+SHARE_VERSIONS = HISTORY.with_name("share-versions.json")
 VERSION = Path("scripts/gamedata/upstream.json")
 FILTER = "FullyQualifiedName~SklandParserTests|FullyQualifiedName~EveryCatalogEntryHasUniqueGameIdentifier|FullyQualifiedName~GeneratedRelationshipsAndBossHealthReachCatalog"
 
@@ -60,8 +61,8 @@ def generate(stage, old, new):
     python("build_combat_effects")
     python("build_garrison_terrain", boards)
     node("generate-garrison-routes.mjs", boards, activity)
-    node("GenerateCodexExtra/generate-enemies.mjs", new.source, boards, activity)
     python("build_garrison_spawns", "--activity", activity, "--enemy-db", new.source / "levels/enemydata/enemy_database.json")
+    node("GenerateCodexExtra/generate-enemies.mjs", new.source, boards, activity)
     node("generate-enemy-buffs.mjs", activity, data / "garrison_spawns.json")
     for name in ("prototypes", "summons"):
         node(f"generate-{name}.cjs", new.source / "excel")
@@ -74,7 +75,7 @@ def generate(stage, old, new):
     return conflicts
 
 
-def export(stage, details):
+def export(stage, details, client, season):
     ui = ROOT / "src/ui"
     if not (ui / "node_modules/typescript/package.json").exists():
         run("npm.cmd", "ci", "--prefix", ui, "--no-audit", "--no-fund")
@@ -89,8 +90,10 @@ def export(stage, details):
     mock["enemyBuffs"] = read(stage / "data/enemy_buffs.json")
     save(stage / MOCK, mock, indent=1)
     copy(ROOT / HISTORY, stage / HISTORY)
+    copy(ROOT / SHARE_VERSIONS, stage / SHARE_VERSIONS)
     details.append(run("node", SCRIPTS / "gamedata/share.cjs", ROOT / PLAZA, plaza,
-                       host_file, stage / MOCK, stage / HISTORY))
+                       host_file, stage / MOCK, stage / HISTORY, stage / SHARE_VERSIONS,
+                       ROOT / "data", stage / "data", client, season))
 
 
 def tests(stage, target):
@@ -108,7 +111,7 @@ def tests(stage, target):
 
 def changed_files(stage, output):
     files = [*stage.glob("data/*.json"), stage / PLAZA, stage / PLAZA.parent / "income-modes.json",
-             stage / MOCK, stage / HISTORY, stage / VERSION]
+             stage / MOCK, stage / HISTORY, stage / SHARE_VERSIONS, stage / VERSION]
     if output != ROOT:
         files += [p for p in (stage / "data").rglob("*") if p.is_file()]
     files.extend(p for p in (stage / "src/ui/public").rglob("*") if p.is_file())
@@ -184,7 +187,7 @@ def update(args, output):
         finally:
             timings.append(f"- {name}　{time.monotonic() - start:.1f} 秒")
     with step("下载并核实输入版本"):
-        source = args.source.resolve() if args.source else fetch(cache, args.commit)
+        source = args.source.resolve() if args.source else fetch(cache, args.commit, with_client=not args.dry_run)
         sha = (source / "commit.txt").read_text().strip()
         if not re.fullmatch("[0-9a-f]{40}", sha):
             raise ValueError("commit.txt 应为完整的上游 SHA")
@@ -228,7 +231,9 @@ def update(args, output):
                 details.append("预演，仅生成报告。")
             else:
                 with step("导出广场、同步预览、验证历史分享码"):
-                    export(stage, details)
+                    client_file = source / "client.txt"
+                    client = "" if args.source and not client_file.is_file() else client_file.read_text().strip()
+                    export(stage, details, client, season)
                 with step("目录关系与森空岛解析测试"):
                     details.append(tests(stage, stage / "test-bin"))
                 if not args.source:

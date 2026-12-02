@@ -8,6 +8,8 @@
   import LineupCard from './LineupCard.svelte'
   import LineupBreakdown from './LineupBreakdown.svelte'
   import Icon from './Icon.svelte'
+  import VersionNote from './VersionNote.svelte'
+  import { versionNotice } from '../lib/share-version'
 
   // 广场的底部面板，三种用途：看广场里的一个阵容（导入、点赞、看简介），发布本地阵容（写简介），站内消息（v0.9.3）。
   // 没登录时面板里直接给「登录」，没昵称时先起昵称
@@ -202,7 +204,8 @@
         <button class="x" onclick={close} aria-label="关闭"><Icon name="close" size={16} /></button>
       </header>
       <div class="scroll">
-      {#if !post.current}<p class="warn">这是旧赛季的阵容，数据对不上，只能看，不能导入。</p>{/if}
+      {#if !post.current}<p class="warn">这是旧赛季的阵容，数据对不上，只能看，不能导入。</p>
+      {:else}{@const notice = versionNotice(post.gameVersion, post.lineup)}{#if notice}<VersionNote {notice} post />{/if}{/if}
       <div class="preview">
         <LineupCard lineup={postToLineup(post)} menu={false} headOnly>
           {#snippet sub()}

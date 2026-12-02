@@ -1,6 +1,7 @@
 // 2026-11-15：从 CarlosDJY d3dc2f9 移植计算核心与测试，适配本项目输入和数据，保留原声明。
 // Added for ASP Assistant Regulation on 2026-11-14; see NOTICE.
 using System.Diagnostics;
+using System.Text.Json;
 
 
 using ASPAssistant.Core.Placement;
@@ -16,13 +17,34 @@ public class GarrisonSpawnTests(ITestOutputHelper output)
     private static readonly GarrisonSpawnStore Store = GarrisonSpawnStore.Load(Dir)!;
 
     [Fact]
-    public void OnlyTheRunsTypesComeAndEachTypeCountsTheSame()
+    public void CatalogCoversSpawnChildrenRouteBossesAndBounties()
     {
-        var streams = Store.Streams(5, null, ["飞行", "隐匿", "复苏"]);
-        streams.Select(s => s.Type).Distinct().Should().BeEquivalentTo(["FLY", "INVISIBLE", "REBORN"]);
+        using var enemies = JsonDocument.Parse(File.ReadAllText(Path.Combine(Dir, "enemies.json")));
+        using var spawns = JsonDocument.Parse(File.ReadAllText(Path.Combine(Dir, "garrison_spawns.json")));
+        using var routes = JsonDocument.Parse(File.ReadAllText(Path.Combine(Dir, "garrison_routes.json")));
+        using var bounties = JsonDocument.Parse(File.ReadAllText(Path.Combine(Dir, "bounties.json")));
+        var ids = enemies.RootElement.EnumerateArray().ToDictionary(e => e.GetProperty("id").GetString()!,
+            e => e.GetProperty("name").GetString()!);
+        var referenced = spawns.RootElement.GetProperty("enemies").EnumerateObject().Select(e => e.Name)
+            .Concat(routes.RootElement.GetProperty("bossIds").EnumerateObject().Select(e => e.Value.GetString()!))
+            .Concat(bounties.RootElement.EnumerateArray().Select(b => b.GetProperty("enemyId").GetString()!));
+        Assert.Empty(referenced.Except(ids.Keys));
+        Assert.All(ids.Values, name => Assert.Equal(name.Trim(), name));
+    }
+
+    [Fact]
+    public void DrawnTypesAndPermanentSpecialEachKeepTheirShare()
+    {
+        string[] types = ["飞行", "隐匿", "复苏"];
+        var streams = Store.Streams(8, "mode_multi_normal", types);
+        streams.Select(s => s.Type).Distinct().Should().BeEquivalentTo(["FLY", "INVISIBLE", "REBORN", "SPECIAL"]);
         streams.Sum(s => s.Weight).Should().BeApproximately(1, 1e-6);
         foreach (var type in streams.GroupBy(s => s.Type))
-            type.Sum(s => s.Weight).Should().BeApproximately(1.0 / 3, 1e-6);
+            type.Sum(s => s.Weight).Should().BeApproximately(0.25, 1e-6);
+        var possible = Store.PossibleEnemies(8, "mode_multi_normal", types, [], null);
+        possible.Should().BeEquivalentTo(streams.SelectMany(s => s.Spawns).Select(s => s.Profile.Name).Distinct());
+        possible.Should().Contain("传奇重犯").And.NotContain("萨卡兹穿刺手");
+        Store.PossibleEnemies(8, "mode_multi_abyss", types, [], null).Should().Contain("萨卡兹穿刺手");
     }
 
     [Fact]

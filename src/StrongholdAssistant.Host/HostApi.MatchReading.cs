@@ -148,17 +148,16 @@ public sealed partial class HostApi
         {
             var previous = RoundEnemiesFor(round);
             var enemies = previous.Enemies.ToList();
-            var catalog = EnemyIdsByName();
-            foreach (var name in names)
+            foreach (var (name, id) in names.Select(_placementAdapter.ResolveEnemy))
             {
-                if (previous.Removed.Any(e => e.Name == name)) continue;
+                if (name.Length == 0 || previous.Removed.Any(e => e.Name == name)) continue;
                 int index = enemies.FindIndex(e => e.Name == name);
                 if (index >= 0) enemies[index] = enemies[index] with { Source = "read" };
                 else
                 {
                     int insert = enemies.FindLastIndex(e => e.Source == "read") + 1;
                     InsertRoundEnemyOrder(enemies, insert, name);
-                    enemies.Insert(insert, new(catalog.GetValueOrDefault(name), name));
+                    enemies.Insert(insert, new(id, name));
                 }
             }
             Match = Match with { RoundEnemies = previous with

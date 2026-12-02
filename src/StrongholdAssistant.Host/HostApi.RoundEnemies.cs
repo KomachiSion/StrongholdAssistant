@@ -5,10 +5,6 @@ public sealed partial class HostApi
     // 保留被移除的读到项在序列中的位置，恢复时仍能回到原来的相对顺序。
     private readonly List<string> _roundEnemyOrder = [];
 
-    private Dictionary<string, string> EnemyIdsByName() => Catalog.GetProperty("enemies").EnumerateArray()
-        .GroupBy(e => e.GetProperty("name").GetString()!)
-        .ToDictionary(g => g.Key, g => g.First().GetProperty("id").GetString()!);
-
     private RoundEnemies RoundEnemiesFor(int round)
     {
         if (Match.RoundEnemies is { } previous && previous.Round == round) return previous;
@@ -28,6 +24,8 @@ public sealed partial class HostApi
         {
             if (Match.Economy is not { } economy)
                 throw new InvalidOperationException("还不知道现在是第几回合，等助手读到回合数再补");
+            (name, var id) = _placementAdapter.ResolveEnemy(name);
+            if (name.Length == 0) return Match;
             var previous = RoundEnemiesFor(economy.Round);
             var enemies = previous.Enemies.ToList();
             var removed = previous.Removed.ToList();
@@ -44,7 +42,7 @@ public sealed partial class HostApi
                 }
                 else
                 {
-                    enemies.Add(new(EnemyIdsByName().GetValueOrDefault(name), name, "manual"));
+                    enemies.Add(new(id, name, "manual"));
                     _roundEnemyOrder.Add(name);
                 }
             }
@@ -67,9 +65,8 @@ public sealed partial class HostApi
         if (match.Economy is not { } economy) return null;
         var streams = _placementAdapter.RoundStreams(economy.Round, match.Mode?.Id, match.Solo, match.EnemyTypes, match.BossId);
         if (streams.Count == 0) return null;
-        var catalog = EnemyIdsByName();
         return new(economy.Round, streams.Select(s => new RoundEnemyGroup(s.Label, s.Weight,
             s.Spawns.GroupBy(e => e.Profile.Name).Select(g => new RoundEnemyOption(
-                catalog.GetValueOrDefault(g.Key), g.Key, g.Count())).ToArray())).ToArray());
+                _placementAdapter.ResolveEnemy(g.Key).Id, g.Key, g.Count())).ToArray())).ToArray());
     }
 }

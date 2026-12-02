@@ -171,7 +171,15 @@ public sealed class ShopReader(IOcrEngine engine, IReadOnlyList<string> catalogN
         }
         var texts = nameTexts
             .Where(t => t.Text.Trim() is not [< (char)128] || t.Box.W <= t.Box.H * 2).ToList();
-        if (!texts.Any(t => t.Text.Contains("收起", StringComparison.Ordinal) && t.Box.X + t.Box.W > width * 1.6))
+        bool opened = texts.Any(t => t.Text.Contains("收起", StringComparison.Ordinal) && t.Box.X + t.Box.W > width * 1.6);
+        if (!opened && theme == GameShopTheme.Closure && SmallHudText.NeedsEnlargement(source.Width, source.Height))
+        {
+            double unit = Math.Min(source.Width / 1920d, source.Height / 1080d) * k;
+            var control = new Rectangle(source.Width - (int)(202 * unit), source.Height - (int)(96 * unit),
+                (int)(108 * unit), (int)(48 * unit));
+            opened = await SmallHudText.ReadLineAsync(engine, source, control) == "收起";
+        }
+        if (!opened)
         {
             // 没找到「收起」时商店未打开，属于正常画面，不上报识别失败。
             _emptyReadings = 0;
@@ -192,6 +200,31 @@ public sealed class ShopReader(IOcrEngine engine, IReadOnlyList<string> catalogN
                 < height * 110.0 / (1080 * width)))
                 continue;
             items.Add(item);
+        }
+        if (theme == GameShopTheme.Closure && SmallHudText.NeedsEnlargement(source.Width, source.Height))
+        {
+            // 卡名约 7 px 高。白色名字条左侧有蓝色职业图标，只在该条上补读缺失的槽。
+            double unit = Math.Min(source.Width / 1920d, source.Height / 1080d) * k;
+            for (int slot = 0; slot < 6; slot++)
+            {
+                var card = ShopLayout.Card(slot, source.Width, source.Height, k, theme);
+                if (items.Any(i => card.Contains((float)((i.OcrRegion.X + i.OcrRegion.Width / 2) * source.Width),
+                        (float)((i.OcrRegion.Y + i.OcrRegion.Height / 2) * source.Height)))) continue;
+                int y = source.Height - (int)(60 * unit);
+                bool blueIcon = false;
+                for (int x = Math.Max(0, (int)card.Left); x < Math.Min(source.Width, card.Left + 28 * unit); x++)
+                {
+                    var c = source.GetPixel(x, y);
+                    if (c.B > c.R + 60) { blueIcon = true; break; }
+                }
+                if (!blueIcon) continue;
+                var box = new Rectangle((int)(card.Left + 43 * unit), source.Height - (int)Math.Round(78 * unit),
+                    (int)(144 * unit), (int)Math.Round(37 * unit));
+                var name = await SmallHudText.ReadLineAsync(engine, source, box);
+                if (_names.Contains(name))
+                    items.Add(new ShopItem { Name = name, OcrRegion = ((double)box.X / source.Width,
+                        (double)box.Y / source.Height, (double)box.Width / source.Width, (double)box.Height / source.Height) });
+            }
         }
         if (theme == GameShopTheme.Terminal)
         {

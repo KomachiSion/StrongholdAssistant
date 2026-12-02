@@ -51,7 +51,7 @@ public static class BanCovenantReader
     /// Reads both covenant panels. Falls back to name-box measurement when the icon grid
     /// cannot be detected at all.
     /// </summary>
-    public static async Task<BanCovenantReadResult> ReadAsync(
+    public static Task<BanCovenantReadResult> ReadAsync(
         IOcrEngine ocr,
         IOcrStrategy ocrStrategy,
         byte[] screenshot,
@@ -60,6 +60,18 @@ public static class BanCovenantReader
         IReadOnlyList<string> coreCovenantNames,
         IReadOnlyList<string> additionalCovenantNames,
         double greenThreshold = BanIconBrightness.BannedThreshold)
+        => ReadAsync(ocr, ocrStrategy, screenshot, imgWidth, imgHeight, coreCovenantNames,
+            additionalCovenantNames, matchSmallIcons: false, greenThreshold);
+
+    internal static async Task<BanCovenantReadResult> ReadAsync(
+        IOcrEngine ocr,
+        IOcrStrategy ocrStrategy,
+        byte[] screenshot,
+        int imgWidth,
+        int imgHeight,
+        IReadOnlyList<string> coreCovenantNames,
+        IReadOnlyList<string> additionalCovenantNames,
+        bool matchSmallIcons, double greenThreshold = BanIconBrightness.BannedThreshold)
     {
         var regions = ocrStrategy.GetScanRegions();
         var coreRegion = regions.FirstOrDefault(r => r.Name == CoreRegionName);
@@ -111,9 +123,9 @@ public static class BanCovenantReader
         }
 
         var coreTask = ReadSectionAsync(ocr, screenshot, pixels, imgWidth, imgHeight, coreRegion,
-            CoreHeaderText, coreCovenantNames, "Core", greenThreshold);
+            CoreHeaderText, coreCovenantNames, "Core", greenThreshold, matchSmallIcons);
         var additionalTask = ReadSectionAsync(ocr, screenshot, pixels, imgWidth, imgHeight, additionalRegion,
-            AdditionalHeaderText, additionalCovenantNames, "Additional", greenThreshold);
+            AdditionalHeaderText, additionalCovenantNames, "Additional", greenThreshold, matchSmallIcons);
 
         await Task.WhenAll(coreTask, additionalTask);
         var core = await coreTask;
@@ -135,7 +147,7 @@ public static class BanCovenantReader
     private static async Task<SectionRead> ReadSectionAsync(
         IOcrEngine ocr, byte[] screenshot, BanScreenPixels? pixels, int imgWidth, int imgHeight,
         OcrRegionDefinition region, string headerText,
-        IReadOnlyList<string> knownNames, string group, double greenThreshold)
+        IReadOnlyList<string> knownNames, string group, double greenThreshold, bool matchSmallIcons)
     {
         int rx = (int)(region.XPercent * imgWidth);
         int ry = (int)(region.YPercent * imgHeight);
@@ -196,6 +208,20 @@ public static class BanCovenantReader
             }
             if (filled.Count > 0)
                 AppLogger.Info("BanAnalyzer", $"{group}: slot OCR recovered {bound.Count}/{slots.Count} names");
+            // 文字须先独立确认本组过半的槽；严重模糊、整组名称缺失的画面继续拒识。
+            if (matchSmallIcons && sawHeader && pixels is not null && bound.Count > slots.Count / 2)
+            {
+                foreach (var row in slots.GroupBy(s => s.Row))
+                {
+                    double pitch = (row.Last().CenterX - row.First().CenterX) / (row.Count() - 1);
+                    foreach (var slot in row.Where(s => s.StateKnown && !bound.ContainsKey(s)))
+                    {
+                        var name = CovenantIconReader.Match(pixels, slot, pitch, knownNames, greenThreshold);
+                        if (name is not null && !bound.Values.Any(c => c.Name == name))
+                            bound[slot] = new(new(name, default), name, 3);
+                    }
+                }
+            }
             return ReadBoundSlots(bound, candidates, slots, group, greenThreshold)
                 with { Slots = slots.Count, SawHeader = sawHeader, UsedLineOcr = readLines };
         }

@@ -65,11 +65,23 @@ public sealed class EnemyRecognizer(IOcrEngine ocr, IOcrStrategy ocrStrategy, Bo
         return enemy is { EnemyTypes.Count: 3 } && bossData.Lookup(enemy.BossName) is not null ? enemy : null;
     }
 
-    private EnemyResult? ReadPanel(IReadOnlyList<OcrTextResult> texts, int imgWidth)
+    // 只在两块盟约都已完整确认的低分辨率信息页使用。扩大上下留白并避开地图和账号水印。
+    internal async Task<EnemyResult?> ReadSmallInformationAsync(byte[] screenshot, int width, int height)
+    {
+        double scale = GameUiScale.InformationBaseScale(width, height) * GameUiScale.Information(screenshot);
+        int x = (int)(width / 2d + 325 * scale), y = (int)(395 * scale);
+        var words = await ocr.RecognizeRegionAsync(screenshot, x, y, (int)(width * .98) - x,
+            Math.Min(height - y, (int)(452 * scale)));
+        var result = ReadPanel(words, width, smallHeading: true);
+        return result is { EnemyTypes.Count: 3 } && bossData.Lookup(result.BossName) is not null ? result : null;
+    }
+
+    private EnemyResult? ReadPanel(IReadOnlyList<OcrTextResult> texts, int imgWidth, bool smallHeading = false)
     {
         // 禁用列表样图中，金色标题的「方」被 OCR 读成「万」。
         var anchor = texts.FirstOrDefault(t => Regex.Replace(t.Text, @"\s+", "")
-            .Replace("敌万领袖", "敌方领袖").Contains("敌方领袖"));
+            .Replace("敌万领袖", "敌方领袖").Contains("敌方领袖")
+            || (smallHeading && Regex.IsMatch(t.Text.Trim(), @"^(敌方.袖|.方领袖)$")));
         if (anchor is null)
             return null;
 

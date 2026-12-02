@@ -45,6 +45,12 @@ public sealed class GameThemeDetector(IOcrEngine ocr)
         var texts = await ocr.RecognizeRegionAsync(png, left, 0, width - left * 2, topHeight);
         string heading = string.Concat(texts.Select(t => t.Text.Replace(" ", "")));
         if (heading.Contains("结算") || heading.Contains("加载")) return null;
+        if (!heading.Contains("回合") && SmallHudText.NeedsEnlargement(width, height))
+        {
+            var small = await SmallHudText.ReadRoundAsync(ocr, bitmap);
+            if (int.TryParse(small.Digits, out int round) && round is >= 1 and <= 20)
+                heading += "回合" + small.Phase;
+        }
         return _lastReading = heading.Contains("回合") && (heading.Contains("休息") || heading.Contains("休整")
             || heading.Contains("战斗") || heading.Contains("作战")) ? reading : null;
     }

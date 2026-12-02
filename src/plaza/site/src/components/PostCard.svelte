@@ -5,6 +5,7 @@
   import OpAvatar from './OpAvatar.svelte'
   import BondChip from './BondChip.svelte'
   import Icon from './Icon.svelte'
+  import { currentGameVersion } from '../../../../ui/src/lib/share-version'
 
   // 列表里的一张阵容卡，整张可点进详情
   let { post }: { post: Post } = $props()
@@ -24,6 +25,7 @@
     <b class="nm">{l.name}</b>
     {#if post.featured}<span class="feat"><Icon name="star" size={11} />精选</span>{/if}
     {#if !post.current}<span class="oldtag">旧赛季</span>{/if}
+    {#if post.current && post.gameVersion && post.gameVersion !== currentGameVersion}<span class="ver" title="按 {post.gameVersion} 的数据搭的，照常能导入；详情里看哪些干员在新版本变了">旧版本 · {post.gameVersion}</span>{/if}
     {#if l.stages?.length}<span class="stg" title="卡片上是成型阵容；前面还有 {l.stages.length} 个回合阶段">{l.stages.length + 1} 阶段</span>{/if}
   </div>
   <div class="by"><span class="who" role="link" tabindex="0" title="只看 {post.author.nickname} 发的阵容" onclick={byAuthor} onkeydown={(e) => e.key === 'Enter' && byAuthor(e)}>{post.author.nickname}</span> · {ago(post.createdAt)}</div>
@@ -133,6 +135,13 @@
     font-weight: 700;
     color: var(--gold-ink);
     background: var(--gold);
+  }
+  .ver {
+    flex: none;
+    font-size: 11px;
+    padding: 1px 6px;
+    color: var(--gold);
+    box-shadow: inset 0 0 0 1px rgb(var(--gold-rgb) / 0.6);
   }
   .oldtag {
     flex: none;

@@ -73,6 +73,12 @@ public sealed class EconomyReader(IOcrEngine ocr, GameShopTheme theme = GameShop
             var digits = await Read(_roundDigitsX.Value, roundLabel.Box.Y, (int)(52 * scale), roundLabel.Box.H, true);
             roundText = string.Join("", digits.Select(t => t.Text));
         }
+        if (roundText.Length == 0 && SmallHudText.NeedsEnlargement(width, height))
+        {
+            var small = await SmallHudText.ReadRoundAsync(ocr, bitmap);
+            roundText = small.Digits;
+            heading += small.Phase;
+        }
         int? round = Number(roundText);
         RoundRawText = string.Join(" | ", top.Select(t => t.Text)) + $"; digits={roundText}";
         if (round is < 1 or > 20) round = null;

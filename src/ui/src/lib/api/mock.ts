@@ -6,15 +6,7 @@ import boardData from '../mock/board.json'
 import bossBoards from '../mock/boss-boards.json'
 import intel from '../mock/enemy-intel.json'
 
-// 目录数据重新生成前先用这份收入来源（生成后以数据为准）
-const catalog = {
-  incomeSources: [
-    { name: '精打细算玩偶', trigger: 'equipment', kind: 'each', amount: 1, eliteAmount: 2 },
-    { name: '见钱眼开玩偶', trigger: 'equipment', kind: 'once', amount: 2, eliteAmount: 4 },
-    { name: '波登可', trigger: 'sell', kind: 'once', amount: 1, eliteAmount: 2 },
-  ],
-  ...raw,
-} as unknown as Catalog
+const catalog = raw as unknown as Catalog
 // 悬赏（任务 201）和本回合怪组（任务 200）：数据生成前用游戏数据里抽出来的一份；悬赏怪不在敌人目录里的先补上
 if (!catalog.bounties) catalog.bounties = intel.bounties as Catalog['bounties']
 for (const e of intel.enemies as Catalog['enemies']) if (!catalog.enemies.some((x) => x.id === e.id)) catalog.enemies.push(e)

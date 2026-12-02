@@ -7,10 +7,11 @@ import { Miniflare } from 'miniflare'
 import { exportJWK, generateKeyPair, SignJWT } from 'jose'
 
 const built = await build({
- stdin: { contents: "export * from './server/api'; export * from './server/catalog'; export { ipSource } from './server/common'; export { signMail } from './server/mail'", resolveDir: process.cwd(), loader: 'ts' },
+ stdin: { contents: "export * from './server/api'; export * from './server/catalog'; export { ipSource } from './server/common'; export { signMail } from './server/mail'; export { gameVersionOf, versionNotice, currentGameVersion } from '../ui/src/lib/share-version'", resolveDir: process.cwd(), loader: 'ts' },
  bundle: true, platform: 'neutral', format: 'esm', write: false, loader: { '.txt': 'text' },
 })
-const { handleRequest, catalog, encodeLineup, decodeLineup, fingerprint, covenantNames, ipSource, signMail } = await import('data:text/javascript;base64,' + Buffer.from(built.outputFiles[0].text).toString('base64'))
+const { handleRequest, catalog, encodeLineup, decodeLineup, fingerprint, covenantNames, ipSource, signMail,
+ gameVersionOf, versionNotice, currentGameVersion } = await import('data:text/javascript;base64,' + Buffer.from(built.outputFiles[0].text).toString('base64'))
 const originalFetch = globalThis.fetch
 let mf, db, env, privateKey, jwk
 const mails = new Map()
@@ -933,8 +934,32 @@ test('357 新干员能发帖，旧指纹帖子仍在当期列表且能导入', a
  assert.deepEqual(new Set(page.posts.filter(p => p.current).map(p => p.id)), new Set([recent.id, old.id]))
  assert.equal((await ok('/api/posts/' + old.id + '/import', { method: 'POST', body: { device: '旧码验收' } })).imports, 1)
 })
+test('431 同版本指纹共用版本号，跨版本的 SA4 帖子可导入并提示变更', async () => {
+ assert.equal(gameVersionOf(0x981d), gameVersionOf(0xf462))
+ assert.equal(gameVersionOf(0x3297), '2.8.01')
+ const user = await login()
+ const post = code => ok('/api/posts', { method: 'POST', token: user.token, body: { code, description: '' } })
+ // 用 430 更新前的目录编码，包含出池的矩、特质和盟约都变了的折光，以及升本计划。
+ const code = 'SA4-BPRiDOaXp-eJiOmYteWuuQACbQAAAAAA_wAAAAABAwQ'
+ const old = await post(code)
+ assert.equal(old.current, true)
+ assert.equal(old.gameVersion, '2.7.91')
+ const decoded = decodeLineup(code, catalog)
+ assert.equal(decoded.fingerprint, 0xf462)
+ assert.deepEqual(decoded.lineup.members, [{ name: '矩' }, { name: '折光' }])
+ assert.deepEqual(old.lineup.members, decoded.lineup.members)
+ assert.deepEqual(old.lineup.upgrades, [{ round: 3, level: 4 }])
+ assert.equal((await ok('/api/posts/' + old.id + '/import', { method: 'POST', body: { device: '跨版本验收' } })).imports, 1)
+ const notice = versionNotice(old.gameVersion, old.lineup)
+ assert.deepEqual(notice.removed, ['矩'])
+ assert.deepEqual(notice.effect.map(c => c.name), ['折光'])
+ assert.deepEqual(notice.covenant.map(c => c.name), ['折光'])
+
+ const recent = await post(encodeLineup(decoded.lineup, catalog))
+ assert.equal(recent.gameVersion, currentGameVersion)
+ assert.equal(versionNotice(recent.gameVersion, recent.lineup), null)
+})
 test('046 SA3 阶段、精锐技能模组原样返回', async () => {
- assert.equal(fingerprint, 0xf462)
  const user = await login(), original = lineup()
  const op = catalog.operators.find(o => o.skills?.length && o.modules?.length)
  const member = { name: op.name, elite: true, skill: op.skills[0].id, module: op.modules[0].id }
@@ -942,6 +967,7 @@ test('046 SA3 阶段、精锐技能模组原样返回', async () => {
  original.stages = [{ name: '过渡', fromRound: 1, toRound: 4, goals: original.goals, members: [member], equipment: [] }]
  const code = encodeLineup(original, catalog)
  assert.match(code, /^SA3-/)
+ assert.equal(decodeLineup(code, catalog).fingerprint, fingerprint)
  const post = await ok('/api/posts', { method: 'POST', token: user.token, body: { code, description: '' } })
  const detail = await ok('/api/posts/' + post.id)
  assert.deepEqual(detail.lineup.stages, original.stages)

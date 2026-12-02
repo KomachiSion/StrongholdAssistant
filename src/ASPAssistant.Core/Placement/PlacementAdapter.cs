@@ -46,6 +46,8 @@ public sealed class PlacementAdapter
     private SummonDefinition[] _summons = [];
     private HashSet<string> _prototypePicks = [];
 
+    public (string Name, string? Id) ResolveEnemy(string name) => _spawns.Names.Resolve(name);
+
     public string[] PossibleEnemies(int round, string mode, string[] types, string[] bosses, string? selectedBoss)
         => _spawns.PossibleEnemies(round, mode, types, bosses, selectedBoss);
 
@@ -185,10 +187,11 @@ public sealed class PlacementAdapter
             if (missing > 0) assumptions.Add($"{missing} 个盟约层数没读到，按 0 算");
         }
         var streams = RoundStreams(input.Round.Value, input.Mode, input.Solo, input.EnemyTypes, input.BossId);
-        if (input.RoundEnemyNames is { Length: > 0 } names)
+        if (input.RoundEnemyNames is { Length: > 0 } read)
         {
+            var names = read.Select(n => ResolveEnemy(n).Name).Where(n => n.Length > 0).Distinct().ToArray();
             var available = streams.SelectMany(s => s.Spawns).Select(e => e.Profile.Name).ToHashSet();
-            var ignored = names.Where(n => !available.Contains(n)).Distinct().ToArray();
+            var ignored = names.Where(n => !available.Contains(n)).ToArray();
             if (ignored.Length > 0) assumptions.Add($"{string.Join("、", ignored)} 不在本回合怪组里，没算进模拟");
             var included = names.Where(available.Contains).ToArray();
             if (included.Length > 0)

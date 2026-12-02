@@ -5,12 +5,14 @@
   import { app } from '../lib/state.svelte'
   import { api, type SklandGuide, type SklandRecord } from '../lib/api'
   import { decodeLineup } from '../lib/share'
+  import { gameVersionOf, versionNotice } from '../lib/share-version'
   import { plaza, postToLineup, type Post } from '../lib/plaza.svelte'
   import { recordTitle, recordToLineup, sklandLink, guideToLineup } from '../lib/skland'
   import { allStages, stageLabel, stageView } from '../lib/stages'
   import LineupCard from './LineupCard.svelte'
   import Icon from './Icon.svelte'
   import ErrorNote from './ErrorNote.svelte'
+  import VersionNote from './VersionNote.svelte'
 
   // 导入阵容：底部面板。粘贴分享码马上解码预览（整句转发的消息也行）；粘贴森空岛攻略链接就去读那篇攻略。
   // 名字可以先改，再导入或导入并设为目标
@@ -102,6 +104,10 @@
     app.importLineup(lineup!, asTarget)
   }
   const lineup = $derived(base ? { ...base, name: name.trim() || base.name } : null)
+  // 旧游戏版本的码（431）：照常导入，提示是哪个版本搭的、哪些干员变了。森空岛是当期数据，不提示
+  const notice = $derived(
+    sk || !base ? null : versionNotice(fromPost ? post!.gameVersion : result?.ok ? gameVersionOf(result.fingerprint) : null, base),
+  )
   const close = () => (app.importOpen = false)
 
   // 每次打开清空，并把光标放进输入框，直接 Ctrl+V
@@ -215,6 +221,8 @@
         </p>
       {/if}
     {/if}
+
+    {#if notice}<VersionNote {notice} post={!!fromPost} />{/if}
 
     {#if lineup}
       <label class="nm">

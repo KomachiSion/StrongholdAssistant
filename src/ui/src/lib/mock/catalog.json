@@ -19184,6 +19184,28 @@
    "description": "米诺斯公民自制的投石机。制作材料是普通的纸板，因此威力有限。因为放了太多石头，把机器推到地方得花费大量力气，这导致投石手在实际投掷时，常会因为劳累手抖而失去准头。"
   },
   {
+   "id": "enemy_10163_mnctur_2",
+   "name": "神勇的帕拉杜利斯",
+   "level": "ELITE",
+   "attackType": "",
+   "damage": [
+    "物理"
+   ],
+   "motion": "WALK",
+   "hp": 44000,
+   "atk": 1900,
+   "def": 1600,
+   "res": 30,
+   "attackTime": 4,
+   "speed": 0.8,
+   "weight": 5,
+   "abilities": [
+    "移动方向前方有我方单位时发起冲锋，击中我方单位时造成大量物理伤害",
+    "入戏状态下冲锋会越过我方单位，直至命中地形，随后自身会受到真实伤害并晕眩"
+   ],
+   "description": "两位米诺斯公民合演的英雄帕拉杜利斯。他们已是饰演帕拉杜利斯的熟手，配合更为熟练，在发起冲锋时也更能展现出帕拉杜利斯的英勇姿态。而且，在后方没有视野的公民发力导致两人撞墙时，前方的公民也已经习惯了这种头晕目眩的感觉。"
+  },
+  {
    "id": "enemy_1017_defdrn",
    "name": "御4",
    "level": "NORMAL",
@@ -19226,6 +19248,28 @@
     "周围敌人受到的物理和法术伤害降低"
    ],
    "description": "隶属于“二十二号仓库”安保公司的雇员。他每一次挥动拳头，心里都在默念自己重病孩子的名字。\r\n“你犯了错，士兵。你在集团军里混不下去了，但我们可以给你提供另一个机会……”"
+  },
+  {
+   "id": "enemy_10196_ubba_2",
+   "name": "搏命享受者",
+   "level": "ELITE",
+   "attackType": "",
+   "damage": [
+    "物理"
+   ],
+   "motion": "WALK",
+   "hp": 25000,
+   "atk": 750,
+   "def": 1100,
+   "res": 15,
+   "attackTime": 3,
+   "speed": 0.5,
+   "weight": 3,
+   "abilities": [
+    "警戒触发后，增加移动速度并在较大范围内寻找触发警戒的单位",
+    "周围敌人受到的物理和法术伤害降低"
+   ],
+   "description": "隶属于“二十二号仓库”安保公司的雇员。他每一次挥动拳头，都在想象下一刻血液飞溅到嘴中的味道。\r\n“你犯了错，士兵。你在集团军里……等等，你说你是故意的？什么叫退伍补助金没用，换成蛋白粉给你？”"
   },
   {
    "id": "enemy_1019_jshoot",
@@ -19292,7 +19336,7 @@
   },
   {
    "id": "enemy_10229_agactr_2",
-   "name": "炫目刀技厨师\r\n",
+   "name": "炫目刀技厨师",
    "level": "ELITE",
    "attackType": "",
    "damage": [
@@ -20164,6 +20208,49 @@
    "description": "一只畸变感染的、变异严重的巨岩蛛。巨岩蛛是岩蛛在萨尔贡地区独有的亚种，拥有巨大的球腹用于储存能量。"
   },
   {
+   "id": "enemy_1137_plasm",
+   "name": "畸变赘生物",
+   "level": "NORMAL",
+   "attackType": "",
+   "damage": [
+    "物理"
+   ],
+   "motion": "WALK",
+   "hp": 1000,
+   "atk": 150,
+   "def": 0,
+   "res": 0,
+   "attackTime": 2,
+   "speed": 1.9,
+   "weight": 0,
+   "abilities": [
+    "进入目标点损失1目标生命"
+   ],
+   "description": "在辐射变异与源石感染双重作用下诞生的扭曲生物。"
+  },
+  {
+   "id": "enemy_1138_tumor",
+   "name": "畸变恶性瘤",
+   "level": "NORMAL",
+   "attackType": "",
+   "damage": [
+    "物理"
+   ],
+   "motion": "WALK",
+   "hp": 1500,
+   "atk": 200,
+   "def": 0,
+   "res": 0,
+   "attackTime": 2,
+   "speed": 1.9,
+   "weight": 0,
+   "abilities": [
+    "进入目标点损失1目标生命",
+    "被阻挡时使阻挡单位攻击速度极大幅降低"
+   ],
+   "description": "在辐射变异与源石感染双重作用下诞生的变异生物，这种生物身上的恶性肿瘤还残留着大量有害物质。"
+  },
+  {
    "id": "enemy_1148_dssbr",
    "name": "底海滑动者",
    "level": "NORMAL",
@@ -20769,6 +20856,50 @@
    "description": "受岁相感染而生的器伥。千刀磨砻，方得一印，此类器伥性情怯懦，但又急于证明自己，常有出格举动。"
   },
   {
+   "id": "enemy_1196_msfyin",
+   "name": "木制瑞印",
+   "level": "NORMAL",
+   "attackType": "",
+   "damage": [
+    "无"
+   ],
+   "motion": "WALK",
+   "hp": 2,
+   "atk": 0,
+   "def": 0,
+   "res": 0,
+   "attackTime": 1,
+   "speed": 0.8,
+   "weight": 0,
+   "abilities": [
+    "无法被阻挡",
+    "需要2次伤害击倒"
+   ],
+   "description": "“磨砻”的本体，材质普通。"
+  },
+  {
+   "id": "enemy_1196_msfyin_2",
+   "name": "红木瑞印",
+   "level": "NORMAL",
+   "attackType": "",
+   "damage": [
+    "无"
+   ],
+   "motion": "WALK",
+   "hp": 3,
+   "atk": 0,
+   "def": 0,
+   "res": 0,
+   "attackTime": 1,
+   "speed": 0.8,
+   "weight": 0,
+   "abilities": [
+    "无法被阻挡",
+    "需要3次伤害击倒"
+   ],
+   "description": "“明鉴”的本体，花纹美观，材质坚硬。"
+  },
+  {
    "id": "enemy_1197_sfshu",
    "name": "俗心",
    "level": "NORMAL",
@@ -20811,6 +20942,50 @@
    "description": "受岁相感染而生的器伥。山川风物，浩然自在，此类器伥性情雅淡，为其他器伥所喜。"
   },
   {
+   "id": "enemy_1198_msfshu",
+   "name": "小说卷轴",
+   "level": "NORMAL",
+   "attackType": "",
+   "damage": [
+    "无"
+   ],
+   "motion": "WALK",
+   "hp": 3,
+   "atk": 0,
+   "def": 0,
+   "res": 0,
+   "attackTime": 1,
+   "speed": 0.9,
+   "weight": 0,
+   "abilities": [
+    "无法被阻挡",
+    "需要3次伤害击倒"
+   ],
+   "description": "“俗心”的本体，写世态书奇情。"
+  },
+  {
+   "id": "enemy_1198_msfshu_2",
+   "name": "诗画卷轴",
+   "level": "NORMAL",
+   "attackType": "",
+   "damage": [
+    "无"
+   ],
+   "motion": "WALK",
+   "hp": 4,
+   "atk": 0,
+   "def": 0,
+   "res": 0,
+   "attackTime": 1,
+   "speed": 0.9,
+   "weight": 0,
+   "abilities": [
+    "无法被阻挡",
+    "需要4次伤害击倒"
+   ],
+   "description": "“雅气”的本体，描山川绘春雪。"
+  },
+  {
    "id": "enemy_1199_sfjin",
    "name": "身观",
    "level": "ELITE",
@@ -20831,6 +21006,28 @@
     "被击倒后生成1个<青铜镜>"
    ],
    "description": "受岁相感染而生的器伥。妍媸善恶，自入自眼，此类器伥能够映照对方心中的隐秘，相比其他器伥，更易激起敌人怒火。"
+  },
+  {
+   "id": "enemy_1200_msfjin",
+   "name": "青铜镜",
+   "level": "NORMAL",
+   "attackType": "",
+   "damage": [
+    "无"
+   ],
+   "motion": "WALK",
+   "hp": 30,
+   "atk": 0,
+   "def": 0,
+   "res": 0,
+   "attackTime": 1,
+   "speed": 0.5,
+   "weight": 0,
+   "abilities": [
+    "无法被阻挡",
+    "需要30次伤害击倒"
+   ],
+   "description": "“身观”的本体，造型古拙。"
   },
   {
    "id": "enemy_1203_sfhu",
@@ -20919,6 +21116,28 @@
     "被击倒时未消耗的断刃会生成<铁矛头>（至少1个）。"
    ],
    "description": "受岁相感染而生的器伥。兵戈旧梦今又来，此类器伥记忆复苏，仿佛重回战场，彼此间一呼百应，战力倍增。"
+  },
+  {
+   "id": "enemy_1208_msfji",
+   "name": "铜矛头",
+   "level": "NORMAL",
+   "attackType": "",
+   "damage": [
+    "无"
+   ],
+   "motion": "WALK",
+   "hp": 25,
+   "atk": 0,
+   "def": 0,
+   "res": 0,
+   "attackTime": 1,
+   "speed": 0.7,
+   "weight": 0,
+   "abilities": [
+    "无法被阻挡",
+    "需要25次伤害击倒"
+   ],
+   "description": "“沉沙”的本体，表面锈蚀严重。"
   },
   {
    "id": "enemy_1209_sfden",
@@ -21050,6 +21269,94 @@
     "对“冰淇淋机”造成额外法术伤害"
    ],
    "description": "在寻路者队伍中主动肩负起信使职责的战士。身手矫健，行动敏捷，基于工作中累积的经验，擅长通过封锁敌人行动的方式进行作战。"
+  },
+  {
+   "id": "enemy_1220_dzoms",
+   "name": "大君之触",
+   "level": "NORMAL",
+   "attackType": "",
+   "damage": [
+    "物理"
+   ],
+   "motion": "WALK",
+   "hp": 1500,
+   "atk": 280,
+   "def": 100,
+   "res": 10,
+   "attackTime": 2.5,
+   "speed": 1,
+   "weight": 0,
+   "abilities": [
+    "重生造物（受到的物理和法术伤害大幅降低）",
+    "阻挡该敌人的单位阻挡数上限+1（最多+6）"
+   ],
+   "description": "血魔大君的源石技艺造物，灵活，且难以击倒。在传言中，大君能够夺取来自其他生物的血液，并赋予血液新的生命，使其为自己所操控。"
+  },
+  {
+   "id": "enemy_1220_dzoms_2",
+   "name": "仁慈之触",
+   "level": "NORMAL",
+   "attackType": "",
+   "damage": [
+    "物理"
+   ],
+   "motion": "WALK",
+   "hp": 1500,
+   "atk": 380,
+   "def": 100,
+   "res": 10,
+   "attackTime": 2.5,
+   "speed": 1,
+   "weight": 0,
+   "abilities": [
+    "重生造物（受到的物理和法术伤害大幅降低）",
+    "阻挡该敌人的单位阻挡数上限+1（最多+6）"
+   ],
+   "description": "血魔大君更精心的造物，灵活，且难以击倒。在传言中，大君能够夺取来自其他生物的血液，并赋予血液新的生命，使其为自己所操控。获得新生者，当感谢大君的仁慈。"
+  },
+  {
+   "id": "enemy_1221_dzomg",
+   "name": "大君之赐",
+   "level": "NORMAL",
+   "attackType": "",
+   "damage": [
+    "物理"
+   ],
+   "motion": "WALK",
+   "hp": 3000,
+   "atk": 680,
+   "def": 200,
+   "res": 20,
+   "attackTime": 4,
+   "speed": 0.7,
+   "weight": 3,
+   "abilities": [
+    "重生造物（受到的物理和法术伤害大幅降低）",
+    "阻挡该敌人的单位阻挡数上限+1（最多+6）"
+   ],
+   "description": "血魔大君的源石技艺造物，有着更强的生命力。生前强大的个体，经过大君赐福之力重塑之后，也将继续向敌人展现自己的强大。"
+  },
+  {
+   "id": "enemy_1221_dzomg_2",
+   "name": "慷慨之赐",
+   "level": "NORMAL",
+   "attackType": "",
+   "damage": [
+    "物理"
+   ],
+   "motion": "WALK",
+   "hp": 3000,
+   "atk": 800,
+   "def": 200,
+   "res": 20,
+   "attackTime": 4,
+   "speed": 0.7,
+   "weight": 3,
+   "abilities": [
+    "重生造物（受到的物理和法术伤害大幅降低）",
+    "阻挡该敌人的单位阻挡数上限+1（最多+6）"
+   ],
+   "description": "血魔大君的源石技艺造物，有着极强的生命力。生前强大的个体，经过大君赐福之力重塑之后，也将继续向敌人展现自己的强大。因此延续者，当感谢大君的慷慨。"
   },
   {
    "id": "enemy_1222_dpvt",
@@ -22600,6 +22907,27 @@
     "与我方处于同一直线上时进行直击：向目标方向发射1支造成法术伤害的弩箭并使目标晕眩"
    ],
    "description": "配发了量产型动能增强弩的狙击手。武器采购价格很高，但物有所值，充能后可对目标造成长时间的眩晕。"
+  },
+  {
+   "id": "enemy_1405_boomer_2",
+   "name": "无畏掷弹兵",
+   "level": "NORMAL",
+   "attackType": "",
+   "damage": [
+    "物理"
+   ],
+   "motion": "WALK",
+   "hp": 5000,
+   "atk": 550,
+   "def": 900,
+   "res": 60,
+   "attackTime": 2.8,
+   "speed": 0.7,
+   "weight": 3,
+   "abilities": [
+    "未被阻挡状态下首次受到伤害时，向上下左右各发出一枚爆破弹，之后移动速度提升且重量下降"
+   ],
+   "description": "战斗方式异于常人的特种战斗人员。其余兵种给他们起的诨名是“炮灰”，却不知自己在上级眼里也一样。"
   },
   {
    "id": "enemy_1406_chghmr",
@@ -26211,7 +26539,7 @@
    "name": "悬赏·特异III",
    "kind": "kill",
    "enemyId": "enemy_10229_agactr_2",
-   "enemyName": "炫目刀技厨师\r\n",
+   "enemyName": "炫目刀技厨师",
    "count": 1,
    "coin": 3,
    "rounds": 2,

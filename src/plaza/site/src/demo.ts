@@ -47,6 +47,7 @@ function build(i: number, name: string, goals: { id: string; level: 1 | 2 }[], d
     liked: i === 2,
     favorited: i === 1,
     current: i !== 5,
+    gameVersion: i === 5 ? null : i === 3 ? '2.7.91' : '2.8.01',
   }
 }
 
